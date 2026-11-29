@@ -441,7 +441,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 2,
           "levelMax": 4,
           "conditions": {
@@ -455,7 +455,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 2,
           "levelMax": 4,
           "conditions": {
@@ -608,7 +608,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 40,
           "levelMax": 40
         }
@@ -628,7 +628,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 2,
           "levelMax": 4,
           "conditions": {
@@ -642,7 +642,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 2,
           "levelMax": 4,
           "conditions": {
@@ -759,7 +759,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 40,
           "levelMax": 40,
           "conditions": {
@@ -852,7 +852,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 45,
           "levelMax": 45
         }
@@ -907,6 +907,12 @@
           "rate": 99.01,
           "levelMin": 9,
           "levelMax": 12
+        },
+        {
+          "species": "floatzel",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -924,7 +930,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 7,
           "levelMax": 10,
           "conditions": {
@@ -940,7 +946,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 7,
           "levelMax": 10,
           "conditions": {
@@ -1158,7 +1164,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 42,
           "levelMax": 42
         }
@@ -1318,7 +1324,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 32,
           "levelMax": 32
         }
@@ -1468,7 +1474,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 30,
           "levelMax": 30
         }
@@ -1602,9 +1608,20 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 16,
           "levelMax": 16
+        },
+        {
+          "species": "kricketune",
+          "methods": [
+            "alpha"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -1622,7 +1639,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 24,
           "levelMax": 27
         },
@@ -1643,6 +1660,18 @@
           "rate": 99.01,
           "levelMin": 11,
           "levelMax": 14
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "alpha"
+          ]
+        },
+        {
+          "species": "blissey",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -1704,6 +1733,18 @@
           "rate": 16.39,
           "levelMin": 25,
           "levelMax": 28
+        },
+        {
+          "species": "golbat",
+          "methods": [
+            "alpha"
+          ]
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -1861,9 +1902,20 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 60,
           "levelMax": 60
+        },
+        {
+          "species": "snorlax",
+          "methods": [
+            "alpha"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
         }
       ]
     },
@@ -2004,7 +2056,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 65,
           "levelMax": 65
         }
@@ -2024,7 +2076,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 42,
           "levelMax": 45
         },
@@ -2120,7 +2172,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 60,
           "levelMax": 60
         }
@@ -2286,6 +2338,17 @@
           "rate": 99.01,
           "levelMin": 13,
           "levelMax": 16
+        },
+        {
+          "species": "lopunny",
+          "methods": [
+            "alpha"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
         }
       ]
     },
@@ -2297,7 +2360,19 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
-      "encounters": [],
+      "encounters": [
+        {
+          "species": "scyther",
+          "methods": [
+            "alpha"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        }
+      ],
       "trainers": [
         {
           "name": "Lian (Mission 7)",
@@ -2476,7 +2551,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 52,
           "levelMax": 52
         }
@@ -2496,7 +2571,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 25,
           "levelMax": 27
         },
@@ -2505,7 +2580,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 23,
           "levelMax": 25,
           "conditions": {
@@ -2628,7 +2703,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 55,
           "levelMax": 55,
           "conditions": {
@@ -2642,7 +2717,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 50,
           "levelMax": 50,
           "conditions": {
@@ -2751,7 +2826,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 45,
           "levelMax": 45
         }
@@ -2765,7 +2840,14 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
-      "encounters": []
+      "encounters": [
+        {
+          "species": "onix",
+          "methods": [
+            "alpha"
+          ]
+        }
+      ]
     },
     {
       "id": "lake-valor",
@@ -2808,7 +2890,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 64,
           "levelMax": 64
         }
@@ -2978,6 +3060,12 @@
           "rate": 28.17,
           "levelMin": 25,
           "levelMax": 28
+        },
+        {
+          "species": "raichu",
+          "methods": [
+            "alpha"
+          ]
         }
       ],
       "trainers": [
@@ -3213,7 +3301,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 45,
           "levelMax": 45
         }
@@ -3359,6 +3447,23 @@
           "rate": 28.17,
           "levelMin": 33,
           "levelMax": 36
+        },
+        {
+          "species": "vespiquen",
+          "methods": [
+            "alpha"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "carnivine",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -3376,7 +3481,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 21,
           "levelMax": 23
         },
@@ -3584,7 +3689,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 45,
           "levelMax": 45
         },
@@ -3593,9 +3698,15 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 46,
           "levelMax": 46
+        },
+        {
+          "species": "pachirisu",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -3613,7 +3724,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 22,
           "levelMax": 24
         },
@@ -3745,7 +3856,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 58,
           "levelMax": 58
         }
@@ -3806,7 +3917,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 20,
           "levelMax": 22
         },
@@ -3906,7 +4017,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 41,
           "levelMax": 41
         }
@@ -3926,7 +4037,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 30,
           "levelMax": 32
         },
@@ -4053,7 +4164,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 50,
           "levelMax": 50
         },
@@ -4062,7 +4173,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 47,
           "levelMax": 47
         },
@@ -4071,7 +4182,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 65,
           "levelMax": 65
         }
@@ -4131,9 +4242,15 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 69,
           "levelMax": 69
+        },
+        {
+          "species": "qwilfish-hisui",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -4227,7 +4344,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 61,
           "levelMax": 61
         }
@@ -4358,7 +4475,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 56,
           "levelMax": 56
         }
@@ -4469,7 +4586,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 60,
           "levelMax": 60
         },
@@ -4478,7 +4595,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 61,
           "levelMax": 61
         }
@@ -4700,7 +4817,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 45,
           "levelMax": 45
         }
@@ -4797,7 +4914,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 46,
           "levelMax": 46
         }
@@ -4884,6 +5001,12 @@
           "rate": 16.39,
           "levelMin": 31,
           "levelMax": 34
+        },
+        {
+          "species": "tentacruel",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -5127,7 +5250,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 50,
           "levelMax": 50
         }
@@ -5255,7 +5378,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 50,
           "levelMax": 50
         },
@@ -5264,9 +5387,15 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 40,
           "levelMax": 40
+        },
+        {
+          "species": "drapion",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -5547,6 +5676,12 @@
           "rate": 32.89,
           "levelMin": 29,
           "levelMax": 32
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -5697,7 +5832,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 37,
           "levelMax": 40,
           "conditions": {
@@ -5835,7 +5970,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 65,
           "levelMax": 65,
           "conditions": {
@@ -6060,7 +6195,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 50,
           "levelMax": 50
         }
@@ -6107,7 +6242,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 51,
           "levelMax": 51
         }
@@ -6236,6 +6371,12 @@
           "rate": 99.01,
           "levelMin": 41,
           "levelMax": 44
+        },
+        {
+          "species": "ambipom",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -6500,7 +6641,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 69,
           "levelMax": 69
         }
@@ -6885,9 +7026,15 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 55,
           "levelMax": 55
+        },
+        {
+          "species": "rhyperior",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -7013,6 +7160,12 @@
           "rate": 99.01,
           "levelMin": 20,
           "levelMax": 23
+        },
+        {
+          "species": "gabite",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -7112,7 +7265,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 61,
           "levelMax": 61,
           "conditions": {
@@ -7158,6 +7311,18 @@
           "rate": 49.5,
           "levelMin": 29,
           "levelMax": 32
+        },
+        {
+          "species": "gliscor",
+          "methods": [
+            "alpha"
+          ]
+        },
+        {
+          "species": "probopass",
+          "methods": [
+            "alpha"
+          ]
         }
       ],
       "trainers": [
@@ -7264,7 +7429,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 60,
           "levelMax": 60
         }
@@ -7338,7 +7503,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 52,
           "levelMax": 52
         }
@@ -7449,7 +7614,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 60,
           "levelMax": 60
         }
@@ -7555,6 +7720,12 @@
           "rate": 98.04,
           "levelMin": 29,
           "levelMax": 32
+        },
+        {
+          "species": "goodra-hisui",
+          "methods": [
+            "alpha"
+          ]
         }
       ],
       "trainers": [
@@ -7666,7 +7837,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 62,
           "levelMax": 62,
           "conditions": {
@@ -7807,7 +7978,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 55,
           "levelMax": 55
         }
@@ -8015,7 +8186,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 60,
           "levelMax": 60
         }
@@ -8171,7 +8342,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 65,
           "levelMax": 65
         }
@@ -8623,7 +8794,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 70,
           "levelMax": 70,
           "conditions": {
@@ -8835,9 +9006,15 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 68,
           "levelMax": 68
+        },
+        {
+          "species": "sneasel-hisui",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -9068,7 +9245,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 70,
           "levelMax": 70
         },
@@ -9077,7 +9254,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 65,
           "levelMax": 65
         }
@@ -9303,7 +9480,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 62,
           "levelMax": 62
         },
@@ -9312,9 +9489,15 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 68,
           "levelMax": 68
+        },
+        {
+          "species": "swinub",
+          "methods": [
+            "alpha"
+          ]
         }
       ]
     },
@@ -9550,7 +9733,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 85,
           "levelMax": 85
         }
@@ -9651,7 +9834,7 @@
           "methods": [
             "walk"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 49,
           "levelMax": 52
         },
@@ -9755,7 +9938,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 70,
           "levelMax": 70
         },
@@ -9764,7 +9947,7 @@
           "methods": [
             "alpha"
           ],
-          "rate": 100.0,
+          "rate": 100,
           "levelMin": 65,
           "levelMax": 65
         }
