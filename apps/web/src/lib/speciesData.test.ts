@@ -218,9 +218,10 @@ describe('special-condition requirement labels', () => {
     expect(evolutionOptionsFor('sneasel', 40).find((o) => o.to === 'weavile')!.requirement).toBe(
       'Level up holding Razor Claw at night',
     );
-    // Hisuian Sneasel → Sneasler: same item, DURING THE DAY.
+    // Hisuian Sneasel → Sneasler: USE the same item DURING THE DAY (PLA; PokeAPI
+    // records it as use-item, which is how the game actually does it).
     expect(evolutionOptionsFor('sneasel', 40).find((o) => o.to === 'sneasler')!.requirement).toBe(
-      'Level up holding Razor Claw during the day',
+      'Use Razor Claw during the day',
     );
     // Gligar → Gliscor: Razor Fang AT NIGHT.
     expect(evolutionOptionsFor('gligar', 40).find((o) => o.to === 'gliscor')!.requirement).toBe(
