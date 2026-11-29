@@ -186,6 +186,13 @@ for (const file of readdirSync(join(root, 'games')).filter((f) => f.endsWith('.j
   for (const a of data.areas) {
     for (const e of a.encounters ?? []) referencedSpecies.add(e.species);
     for (const t of a.trainers ?? []) for (const p of t.team) referencedSpecies.add(p.species);
+    const rev = a.encountersRevision;
+    if (rev) {
+      if (Number.isNaN(Date.parse(rev.at))) problems.push(`area ${a.id}: encountersRevision.at "${rev.at}" is not a date`);
+      for (const s of rev.added)
+        if (!(a.encounters ?? []).some((e) => e.species === s))
+          problems.push(`area ${a.id}: encountersRevision adds "${s}" but it is not in the area's encounters`);
+    }
   }
   for (const s of data.specials ?? []) referencedSpecies.add(s.species);
   const questIds = new Set();

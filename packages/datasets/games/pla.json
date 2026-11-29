@@ -435,6 +435,15 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "shinx",
+          "staravia"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "drifloon",
@@ -639,6 +648,14 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "staravia"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "drifloon",
@@ -889,6 +906,16 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "buizel",
+          "starly",
+          "drifloon"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "geodude",
@@ -1066,6 +1093,14 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "munchlax"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "stantler",
@@ -1395,6 +1430,14 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "staraptor"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "kricketot",
@@ -1701,6 +1744,20 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "machop",
+          "machoke",
+          "chansey",
+          "happiny",
+          "zubat",
+          "starly",
+          "staravia"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "gyarados",
@@ -1798,6 +1855,15 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "shinx",
+          "luxio"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "machop",
@@ -2059,6 +2125,14 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "qwilfish-hisui"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "aipom",
@@ -2324,6 +2398,14 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "cherrim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "scyther",
@@ -2709,6 +2791,15 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "sudowoodo",
+          "bonsly"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "roselia",
@@ -2894,6 +2985,15 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "carnivine",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "rhyhorn",
@@ -3008,6 +3108,15 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "carnivine",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "onix",
@@ -3037,6 +3146,20 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "onix",
+          "combee",
+          "vespiquen",
+          "gastly",
+          "haunter",
+          "carnivine",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "whiscash",
@@ -3201,6 +3324,18 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "pikachu",
+          "pichu",
+          "wormadam-sandy",
+          "haunter",
+          "roselia"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "psyduck",
@@ -3380,6 +3515,15 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "togetic",
+          "onix"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "graveler",
@@ -3485,6 +3629,15 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "onix",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "stunky",
@@ -3626,6 +3779,17 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "paras",
+          "parasect",
+          "togetic",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "petilil",
@@ -3820,6 +3984,16 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "wormadam-sandy",
+          "cherubi",
+          "cherrim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "hippopotas",
@@ -4081,6 +4255,16 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "turtwig",
+          "grotle",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "yanma",
@@ -4261,6 +4445,17 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "hippopotas",
+          "gastly",
+          "haunter",
+          "hippowdon"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "geodude",
@@ -4336,6 +4531,17 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "bidoof",
+          "bibarel",
+          "paras",
+          "parasect"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "teddiursa",
@@ -4645,6 +4851,22 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "octillery",
+          "graveler",
+          "tentacool",
+          "tentacruel",
+          "basculin-white-striped",
+          "burmy",
+          "wormadam-trash",
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "sealeo",
@@ -4786,6 +5008,18 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "mothim",
+          "burmy",
+          "wormadam-trash",
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "magmar",
@@ -4969,6 +5203,17 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "golduck",
+          "piplup",
+          "prinplup",
+          "murkrow"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "bibarel",
@@ -5192,6 +5437,18 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "pikachu",
+          "paras",
+          "murkrow",
+          "burmy",
+          "geodude"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "parasect",
@@ -5459,6 +5716,16 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "remoraid",
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "skorupi",
@@ -5922,6 +6189,18 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "drifblim",
+          "mantyke",
+          "starly",
+          "staravia",
+          "mothim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "skorupi",
@@ -6100,6 +6379,16 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "tangela",
+          "eevee",
+          "mothim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "glameow",
@@ -6404,6 +6693,15 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "aipom",
@@ -6559,6 +6857,15 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "burmy",
+          "wormadam-trash"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "dusclops",
@@ -6734,6 +7041,14 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "honchkrow"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "staravia",
@@ -6965,6 +7280,15 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "burmy",
@@ -7034,6 +7358,15 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "aipom",
@@ -7350,6 +7683,17 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "machop",
+          "machoke",
+          "gligar",
+          "graveler"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "electabuzz",
@@ -7522,6 +7866,15 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "bronzor",
+          "bronzong"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "nosepass",
@@ -7882,6 +8235,15 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "bronzong",
+          "magnezone"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "gligar",
@@ -8132,6 +8494,20 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "scyther",
+          "gligar",
+          "sneasel-hisui",
+          "cherubi",
+          "cherrim",
+          "gyarados",
+          "bronzong"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "nosepass",
@@ -8255,6 +8631,19 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "sneasel-hisui",
+          "magnezone",
+          "burmy",
+          "wormadam-sandy",
+          "bonsly",
+          "sudowoodo"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "onix",
@@ -8633,6 +9022,22 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "stunky",
+          "skuntank",
+          "croagunk",
+          "toxicroak",
+          "goomy",
+          "sliggoo-hisui",
+          "graveler",
+          "burmy",
+          "wormadam-sandy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "bronzong",
@@ -8735,6 +9140,17 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "magnezone",
+          "cherubi",
+          "cherrim",
+          "magikarp"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "clefairy",
@@ -9247,6 +9663,14 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "braviary-hisui"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "rufflet",
@@ -9372,6 +9796,16 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "glameow",
+          "purugly",
+          "stantler"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "gligar",
@@ -9618,6 +10052,16 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "aipom",
+          "burmy",
+          "wormadam-trash"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "snorunt",
@@ -9933,6 +10377,21 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "eevee",
+          "bidoof",
+          "snover",
+          "abomasnow",
+          "aipom",
+          "burmy",
+          "wormadam-trash",
+          "snorunt"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "bergmite",
@@ -10131,6 +10590,14 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "ambipom"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "bergmite",
@@ -10379,6 +10846,16 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "misdreavus",
+          "zorua-hisui",
+          "zoroark-hisui"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "swinub",
@@ -10638,6 +11115,14 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "eevee"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "aipom",
@@ -10963,6 +11448,14 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "aipom"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "crobat",

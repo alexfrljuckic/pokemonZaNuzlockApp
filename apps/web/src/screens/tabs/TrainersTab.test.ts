@@ -1,48 +1,45 @@
 import { describe, expect, it } from 'vitest';
 import type { EngineContext } from '@nuzlocke/engine';
-import { groupAvgLevel, groupLevelLabel, trainerGroups } from './TrainersTab';
+import { aceLevel, trainerList } from './TrainersTab';
 
-// Minimal ctx: trainerGroups only reads ctx.dataset.areas[].trainers[].team[].level
+// Minimal ctx: trainerList only reads ctx.dataset.areas[].trainers[].team[].level
 // (and optional conditions.version).
 const mkCtx = (areas: unknown[]) => ({ dataset: { areas } }) as unknown as EngineContext;
-const trainer = (levels: number[], extra: Record<string, unknown> = {}) => ({
-  name: 't',
+const trainer = (name: string, levels: number[], extra: Record<string, unknown> = {}) => ({
+  name,
   team: levels.map((level) => ({ species: 'bidoof', level })),
   ...extra,
 });
-const entry = (levels: number[]) => ({ t: trainer(levels), index: 0 }) as never;
 
-describe('trainerGroups ordering', () => {
-  it('orders areas by average team level, not dataset order, dropping empty areas', () => {
+describe('trainerList ordering', () => {
+  it('orders every trainer by its highest-level Pokémon, not by area', () => {
     const ctx = mkCtx([
-      { id: 'late', name: 'Late', trainers: [trainer([40, 42])] }, // avg 41 — listed first in data
-      { id: 'early', name: 'Early', trainers: [trainer([5, 7])] }, // avg 6
-      { id: 'mid', name: 'Mid', trainers: [trainer([20])] }, // avg 20
+      { id: 'a', name: 'A', trainers: [trainer('a-late', [30, 41]), trainer('a-early', [5])] },
+      { id: 'b', name: 'B', trainers: [trainer('b-mid', [20, 18])] },
       { id: 'none', name: 'None', trainers: [] },
     ]);
-    expect(trainerGroups(ctx, 'x').map((g) => g.area.id)).toEqual(['early', 'mid', 'late']);
+    expect(trainerList(ctx, 'x').map((e) => e.t.name)).toEqual(['a-early', 'b-mid', 'a-late']);
   });
 
-  it('only counts version-applicable trainers when averaging', () => {
+  it('keeps dataset order (area, then trainer) on ties and keeps each index', () => {
     const ctx = mkCtx([
-      {
-        id: 'a',
-        name: 'A',
-        trainers: [
-          trainer([50], { conditions: { version: ['shield'] } }),
-          trainer([10]),
-        ],
-      },
+      { id: 'a', name: 'A', trainers: [trainer('a0', [10]), trainer('a1', [10])] },
+      { id: 'b', name: 'B', trainers: [trainer('b0', [10])] },
     ]);
-    // In 'sword' the shield-only lv50 trainer is excluded → avg is 10.
-    expect(groupAvgLevel(trainerGroups(ctx, 'sword')[0].trainers)).toBe(10);
+    expect(trainerList(ctx, 'x').map((e) => `${e.area.id}#${e.index}`)).toEqual(['a#0', 'a#1', 'b#0']);
+  });
+
+  it('drops trainers from the other version', () => {
+    const ctx = mkCtx([
+      { id: 'a', name: 'A', trainers: [trainer('shield-only', [50], { conditions: { version: ['shield'] } }), trainer('both', [10])] },
+    ]);
+    expect(trainerList(ctx, 'sword').map((e) => e.t.name)).toEqual(['both']);
   });
 });
 
-describe('groupLevelLabel', () => {
-  it('formats a range, a single level, or empty', () => {
-    expect(groupLevelLabel([entry([5, 9])])).toBe('Lv 5–9');
-    expect(groupLevelLabel([entry([7])])).toBe('Lv 7');
-    expect(groupLevelLabel([])).toBe('');
+describe('aceLevel', () => {
+  it('is the highest team level, 0 for an empty team', () => {
+    expect(aceLevel(trainer('t', [5, 9, 7]) as never)).toBe(9);
+    expect(aceLevel(trainer('t', []) as never)).toBe(0);
   });
 });

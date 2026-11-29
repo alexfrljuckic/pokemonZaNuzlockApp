@@ -59,6 +59,21 @@ export interface Area {
   /** Fixed overworld item pickups (display-only route intel; sourced —
    * shop stock, renewables and quest rewards excluded). */
   items?: AreaItem[];
+  /** Set when this area's encounter table changed after release (e.g. missing
+   * spawns restored). Active runs that already used the area before `at` get a
+   * one-time choice to reroll against the new pool or keep their result. */
+  encountersRevision?: EncountersRevision;
+}
+
+export interface EncountersRevision {
+  /** stable id, unique per revision of this area (e.g. "2026-11-ign") */
+  id: string;
+  /** ISO timestamp; encounters first used before this predate the change */
+  at: string;
+  /** species this revision added to the area */
+  added: string[];
+  /** short human note on what changed / the source */
+  note?: string;
 }
 
 export interface AreaItem {
@@ -252,6 +267,7 @@ export type RunEvent =
   /** Open-world roll: the app picked which species is this area's one legal
    * catch. The species is chosen when the event is created (never re-rolled on
    * replay), so state stays deterministic. reroll: true spends a reroll. */
+  | { seq: number; at: string; type: 'encounter_pool_update_handled'; payload: { areaId: string; revisionId: string; /** true = undo the area's encounter (and any Pokémon from it) so it can be rerolled */ reroll: boolean } }
   | { seq: number; at: string; type: 'encounter_rolled'; payload: { areaId: string; species: string; reroll?: boolean } }
   | { seq: number; at: string; type: 'special_claimed'; payload: { specialId: string; species: string; pokemonId: string; nickname?: string; level?: number; shiny?: boolean; /** set when this claim uses up that area's encounter (quest-reward rule 'area-encounter') */ areaId?: string } }
   | { seq: number; at: string; type: 'special_reset'; payload: { specialId: string } }
@@ -319,6 +335,12 @@ export interface RunState {
   /** areaId -> the rolled target species ('random-encounter-roll' rule) and
    * how many rerolls have been spent on it. Cleared by encounter_reset. */
   encounterRolls: Record<string, { species: string; rerollsUsed: number }>;
+  /** areaId -> `at` of the first roll/resolve/area-claim since the area was
+   * last reset — compared against an area's encountersRevision.at. */
+  encounterUsedAt: Record<string, string>;
+  /** `${areaId}@${revisionId}` encounter-table updates the player has answered
+   * (rerolled or kept); each is offered once. */
+  poolUpdatesHandled: string[];
   milestonesCleared: string[];
   questsCompleted: string[];
   /** User-designated next boss (open-order games like SV) — the level cap keys

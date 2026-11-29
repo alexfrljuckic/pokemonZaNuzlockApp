@@ -13,6 +13,7 @@ import { ItemsHere } from '../../components/routes/ItemsHere';
 import { SpecialsHere } from '../../components/routes/SpecialsHere';
 import { TrainersHere } from '../../components/routes/TrainersHere';
 import { QuestsHere } from '../../components/routes/QuestsHere';
+import { PoolUpdateNotice, PoolUpdatesBanner } from '../../components/routes/PoolUpdateNotice';
 
 const zoneIdOf = (area: Area): string | null =>
   area.tags.find((t) => t.startsWith('zone:'))?.slice('zone:'.length) ?? null;
@@ -122,6 +123,7 @@ export function RoutesTab({
             <StarterPicker runId={runId} state={state} starters={starters} gameId={ctx.dataset.gameId} onChange={onChange} />
           </div>
         )}
+        <PoolUpdatesBanner state={state} ctx={ctx} runId={runId} onOpenArea={setOpenAreaId} />
         <AreaList
           areas={areas}
           state={state}
@@ -191,6 +193,13 @@ export function RoutesTab({
       ? 'More in the Grand Underground'
       : 'Other areas';
 
+  // Banner shortcut: jump to the area's zone (zone games) and open it.
+  function openUpdatedArea(areaId: string) {
+    const a = areas.find((x) => x.id === areaId);
+    if (a && zoneMode) setActiveZone(zoneIdOf(a));
+    setOpenAreaId(areaId);
+  }
+
   function selectZone(zoneId: string) {
     setActiveZone((cur) => (cur === zoneId ? null : zoneId));
     setOpenAreaId(null);
@@ -206,6 +215,8 @@ export function RoutesTab({
           <StarterPicker runId={runId} state={state} starters={starters} gameId={ctx.dataset.gameId} onChange={onChange} />
         </div>
       )}
+
+      <PoolUpdatesBanner state={state} ctx={ctx} runId={runId} onOpenArea={openUpdatedArea} />
 
       {/* plain block wrappers everywhere except desktop portrait mode, where
           .route-stage-body becomes a map | side-content grid */}
@@ -269,6 +280,7 @@ export function RoutesTab({
               ✕
             </button>
           </div>
+          <PoolUpdateNotice area={selected} state={state} runId={runId} onChange={onChange} />
           {selectedOutcome ? (
             <div className="route-resolved-body">
               <p>

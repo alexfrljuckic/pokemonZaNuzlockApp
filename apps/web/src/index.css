@@ -4048,19 +4048,7 @@ button.link-danger:hover:not(:disabled) {
 
 
 /* Trainers tab: every documented trainer battle, grouped by area */
-.trainers-tab-area + .trainers-tab-area {
-  margin-top: 1.1rem;
-}
-.trainers-tab-area > .chart-heading {
-  margin-bottom: 0.45rem;
-}
-/* Level range beside an area name — conveys the by-team-level ordering. */
-.trainers-area-lv {
-  font-size: 0.78rem;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-.trainers-tab-area .milestone-card {
+.trainers-tab .milestone-card {
   scroll-margin-top: 1rem;
 }
 
@@ -4129,20 +4117,6 @@ button.link-danger:hover:not(:disabled) {
 .quests-search {
   flex: 1 1 14rem;
   max-width: 22rem;
-}
-.quests-area + .quests-area {
-  margin-top: 1.1rem;
-}
-.quests-area-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.45rem;
-}
-.quests-area-link {
-  font-size: 0.82rem;
-  padding: 0.25rem 0.6rem;
 }
 .quest-list {
   display: grid;
@@ -4268,4 +4242,57 @@ button.link-danger:hover:not(:disabled) {
 .link-button:hover .quest-num,
 .link-button:focus-visible .quest-num {
   text-decoration: underline;
+}
+
+/* One-time encounter-table update notice (area panel) + run-level banner */
+.pool-update-notice,
+.pool-updates-banner {
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.7rem;
+  background: color-mix(in srgb, var(--warning) 10%, var(--bg-inset));
+  border: 1px solid color-mix(in srgb, var(--warning) 55%, var(--border));
+  border-radius: 10px;
+}
+.pool-update-notice p,
+.pool-updates-banner p {
+  margin: 0 0 0.4rem;
+}
+.pool-update-added {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  margin-bottom: 0.4rem;
+}
+.pool-update-mon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+}
+.pool-update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.pool-update-once {
+  margin-top: 0.4rem !important;
+  font-size: 0.8rem;
+}
+.pool-updates-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.pool-update-tag {
+  font-size: 0.75rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--warning) 20%, transparent);
+  color: var(--warning-strong);
+}
+.quest-area-link {
+  align-self: flex-start;
+  font-size: 0.85rem;
+  text-align: left;
 }

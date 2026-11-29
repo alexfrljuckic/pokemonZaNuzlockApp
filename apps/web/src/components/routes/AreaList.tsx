@@ -1,4 +1,4 @@
-import { classifyEncounterPool, frontierAreas, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
+import { classifyEncounterPool, frontierAreas, poolUpdateOffer, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
 import { ConfirmAction } from '../ConfirmAction';
 import { AreaEncounter } from './AreaEncounter';
 import { CaughtHere } from './CaughtHere';
@@ -7,6 +7,7 @@ import { ItemsHere } from './ItemsHere';
 import { SpecialsHere } from './SpecialsHere';
 import { TrainersHere } from './TrainersHere';
 import { QuestsHere } from './QuestsHere';
+import { PoolUpdateNotice } from './PoolUpdateNotice';
 
 /** Flat expandable list of areas — the fallback for games without a map, and
  * the supplemental view for map-less areas (e.g. Grand Underground). */
@@ -53,6 +54,7 @@ export function AreaList({
               onClick={() => setOpenAreaId(openAreaId === area.id ? null : area.id)}
             >
               <span>{area.name}</span>
+              {poolUpdateOffer(state, area) && runId && <span className="pool-update-tag">🆕 updated</span>}
               {outcome && <span className={`outcome-${outcome}`}>{outcome}</span>}
               {!outcome && state.encounterRolls?.[area.id] && state.ruleset.rules['random-encounter-roll']?.enabled ? (
                 <span className="muted">🎲 {state.encounterRolls[area.id].species}</span>
@@ -60,6 +62,7 @@ export function AreaList({
                 !outcome && <span className="muted">{availableCount} available</span>
               )}
             </button>
+            {openAreaId === area.id && <PoolUpdateNotice area={area} state={state} runId={runId} onChange={onChange} />}
             {openAreaId === area.id &&
               (outcome ? (
                 <div className="route-resolved-body">

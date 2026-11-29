@@ -38,7 +38,8 @@ export const rewardSpecials = (q: Quest): { s: SpecialEncounter; reward: QuestRe
 
 const domIdFor = (questId: string) => `quest-${questId}`;
 
-/** Side quests (PLA requests) grouped by the area you pick them up in.
+/** Side quests (PLA requests), always in request-number order; each card
+ * names the area you pick it up in and links to it in Routes.
  * Completion is display-only; reward Pokémon are claimed under the
  * 'quest-reward-pokemon' rule. */
 export function QuestsTab({
@@ -94,9 +95,7 @@ export function QuestsTab({
     if (!needle) return true;
     return [String(q.number), q.name, q.giver ?? '', q.location, ...q.rewards].some((t) => t.toLowerCase().includes(needle));
   });
-  const groups = ctx.dataset.areas
-    .map((area) => ({ area, quests: visible.filter((q) => q.area === area.id) }))
-    .filter((g) => g.quests.length > 0);
+  const list = [...visible].sort((a, b) => a.number - b.number);
 
   return (
     <section>
@@ -104,7 +103,7 @@ export function QuestsTab({
         Quests ({doneCount}/{quests.length} done)
       </h2>
       <p className="muted">
-        Side requests, grouped by the area where you pick them up. Reward Pokémon {MODE_TEXT[mode]}
+        Side requests in number order, each with the area where you pick it up. Reward Pokémon {MODE_TEXT[mode]}
         {editable ? ' (change this in Rules)' : ''}.
       </p>
       <div className="quests-toolbar">
@@ -130,17 +129,8 @@ export function QuestsTab({
           onChange={(e) => setQuery(e.target.value)}
         />
       </div>
-      {groups.length === 0 && <p className="muted">No quests match.</p>}
-      {groups.map(({ area, quests: list }) => (
-        <div key={area.id} className="quests-area">
-          <div className="quests-area-head">
-            <h3 className="chart-heading">{area.name}</h3>
-            {onOpenArea && (
-              <button type="button" className="secondary quests-area-link" onClick={() => onOpenArea(area.id)}>
-                📍 Open in Routes
-              </button>
-            )}
-          </div>
+      {list.length === 0 && <p className="muted">No quests match.</p>}
+      {list.length > 0 && (
           <div className="quest-list">
             {list.map((q) => {
               const isDone = done(q.id);
@@ -174,6 +164,13 @@ export function QuestsTab({
                         {q.giver ? `${q.giver} · ` : ''}
                         {q.location}
                       </span>
+                      {onOpenArea ? (
+                        <button type="button" className="link-button quest-area-link" onClick={() => onOpenArea(q.area)}>
+                          📍 {areaName(q.area)}
+                        </button>
+                      ) : (
+                        <span className="muted quest-area-link">📍 {areaName(q.area)}</span>
+                      )}
                     </div>
                     {q.group === 'daybreak' && <span className="quest-badge">Daybreak</span>}
                   </div>
@@ -223,8 +220,7 @@ export function QuestsTab({
               );
             })}
           </div>
-        </div>
-      ))}
+      )}
     </section>
   );
 }
