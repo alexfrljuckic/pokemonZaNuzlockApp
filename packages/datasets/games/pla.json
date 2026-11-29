@@ -474,6 +474,23 @@
           "rate": 98.04,
           "levelMin": 2,
           "levelMax": 4
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
         }
       ],
       "trainers": [
@@ -769,6 +786,12 @@
               "sunny"
             ]
           }
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -913,6 +936,34 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "buizel",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -1167,6 +1218,12 @@
           "rate": 100,
           "levelMin": 42,
           "levelMax": 42
+        },
+        {
+          "species": "munchlax",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ],
       "trainers": [
@@ -1477,6 +1534,17 @@
           "rate": 100,
           "levelMin": 30,
           "levelMax": 30
+        },
+        {
+          "species": "staraptor",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
         }
       ]
     },
@@ -1672,6 +1740,53 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "machop",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "machoke",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chansey",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "happiny",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "zubat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -1744,6 +1859,23 @@
           "species": "magikarp",
           "methods": [
             "alpha"
+          ]
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "luxio",
+          "methods": [
+            "walk"
           ]
         }
       ]
@@ -2059,6 +2191,12 @@
           "rate": 100,
           "levelMin": 65,
           "levelMax": 65
+        },
+        {
+          "species": "qwilfish-hisui",
+          "methods": [
+            "surf"
+          ]
         }
       ]
     },
@@ -2349,6 +2487,12 @@
               "day"
             ]
           }
+        },
+        {
+          "species": "cherrim",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -2727,6 +2871,18 @@
               "evening"
             ]
           }
+        },
+        {
+          "species": "sudowoodo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bonsly",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -2829,6 +2985,18 @@
           "rate": 100,
           "levelMin": 45,
           "levelMax": 45
+        },
+        {
+          "species": "carnivine",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -2845,6 +3013,18 @@
           "species": "onix",
           "methods": [
             "alpha"
+          ]
+        },
+        {
+          "species": "carnivine",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
           ]
         }
       ]
@@ -2893,6 +3073,78 @@
           "rate": 100,
           "levelMin": 64,
           "levelMax": 64
+        },
+        {
+          "species": "onix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "combee",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "vespiquen",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "gastly",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "carnivine",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -3066,6 +3318,41 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pichu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "wormadam-sandy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "roselia",
+          "methods": [
+            "walk"
+          ]
         }
       ],
       "trainers": [
@@ -3175,6 +3462,18 @@
           "rate": 28.17,
           "levelMin": 25,
           "levelMax": 28
+        },
+        {
+          "species": "togetic",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "onix",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -3304,6 +3603,18 @@
           "rate": 100,
           "levelMin": 45,
           "levelMax": 45
+        },
+        {
+          "species": "onix",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -3463,6 +3774,40 @@
           "species": "carnivine",
           "methods": [
             "alpha"
+          ]
+        },
+        {
+          "species": "paras",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "parasect",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "togetic",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
           ]
         }
       ]
@@ -3707,6 +4052,24 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "wormadam-sandy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "cherubi",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "cherrim",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -3859,6 +4222,34 @@
           "rate": 100,
           "levelMin": 58,
           "levelMax": 58
+        },
+        {
+          "species": "turtwig",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "grotle",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -3888,6 +4279,40 @@
           "rate": 28.17,
           "levelMin": 27,
           "levelMax": 30
+        },
+        {
+          "species": "hippopotas",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gastly",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "hippowdon",
+          "methods": [
+            "walk"
+          ]
         }
       ],
       "trainers": [
@@ -4020,6 +4445,30 @@
           "rate": 100,
           "levelMin": 41,
           "levelMax": 41
+        },
+        {
+          "species": "bidoof",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bibarel",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "paras",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "parasect",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -4251,6 +4700,71 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "octillery",
+          "methods": [
+            "walk",
+            "surf"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "in-ore"
+          ]
+        },
+        {
+          "species": "tentacool",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "tentacruel",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "basculin-white-striped",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-trash",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -4347,6 +4861,46 @@
           "rate": 100,
           "levelMin": 61,
           "levelMax": 61
+        },
+        {
+          "species": "mothim",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-trash",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ],
       "trainers": [
@@ -4478,6 +5032,35 @@
           "rate": 100,
           "levelMin": 56,
           "levelMax": 56
+        },
+        {
+          "species": "golduck",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "piplup",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "prinplup",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "murkrow",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -4654,6 +5237,51 @@
           "rate": 99.01,
           "levelMin": 41,
           "levelMax": 44
+        },
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "paras",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "murkrow",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "in-ore"
+          ]
         }
       ]
     },
@@ -4917,6 +5545,36 @@
           "rate": 100,
           "levelMin": 46,
           "levelMax": 46
+        },
+        {
+          "species": "remoraid",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "walk",
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "walk",
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -5396,6 +6054,41 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "mantyke",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mothim",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -5535,6 +6228,24 @@
           "rate": 32.89,
           "levelMin": 27,
           "levelMax": 30
+        },
+        {
+          "species": "tangela",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "eevee",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mothim",
+          "methods": [
+            "walk"
+          ]
         }
       ],
       "trainers": [
@@ -5815,6 +6526,28 @@
           "rate": 65.79,
           "levelMin": 21,
           "levelMax": 24
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -5978,6 +6711,18 @@
               "night"
             ]
           }
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-trash",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -6198,6 +6943,17 @@
           "rate": 100,
           "levelMin": 50,
           "levelMax": 50
+        },
+        {
+          "species": "honchkrow",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -6245,6 +7001,28 @@
           "rate": 100,
           "levelMin": 51,
           "levelMax": 51
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -6377,6 +7155,28 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -6644,6 +7444,30 @@
           "rate": 100,
           "levelMin": 69,
           "levelMax": 69
+        },
+        {
+          "species": "machop",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "machoke",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gligar",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "in-ore"
+          ]
         }
       ]
     },
@@ -6812,6 +7636,18 @@
           "rate": 99.01,
           "levelMin": 39,
           "levelMax": 42
+        },
+        {
+          "species": "bronzor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bronzong",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -7166,6 +8002,18 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "bronzong",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magnezone",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -7323,6 +8171,53 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "scyther",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "gligar",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sneasel-hisui",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cherubi",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "cherrim",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "bronzong",
+          "methods": [
+            "walk"
+          ]
         }
       ],
       "trainers": [
@@ -7432,6 +8327,42 @@
           "rate": 100,
           "levelMin": 60,
           "levelMax": 60
+        },
+        {
+          "species": "sneasel-hisui",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magnezone",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-sandy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "bonsly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sudowoodo",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -7726,6 +8657,61 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "stunky",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "skuntank",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "croagunk",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toxicroak",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "goomy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sliggoo-hisui",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk",
+            "in-ore"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-sandy",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ],
       "trainers": [
@@ -7845,6 +8831,30 @@
               "night"
             ]
           }
+        },
+        {
+          "species": "magnezone",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cherubi",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "cherrim",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "surf"
+          ]
         }
       ]
     },
@@ -8345,6 +9355,12 @@
           "rate": 100,
           "levelMin": 65,
           "levelMax": 65
+        },
+        {
+          "species": "braviary-hisui",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -8472,6 +9488,24 @@
           "rate": 16.39,
           "levelMin": 49,
           "levelMax": 52
+        },
+        {
+          "species": "glameow",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "purugly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "stantler",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -8602,6 +9636,24 @@
           "rate": 49.5,
           "levelMin": 49,
           "levelMax": 52
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-trash",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ],
       "trainers": [
@@ -9015,6 +10067,59 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "eevee",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "bidoof",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "snover",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "abomasnow",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-trash",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "snorunt",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -9257,6 +10362,12 @@
           "rate": 100,
           "levelMin": 65,
           "levelMax": 65
+        },
+        {
+          "species": "ambipom",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -9498,6 +10609,24 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "misdreavus",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "zorua-hisui",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "zoroark-hisui",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -9736,6 +10865,12 @@
           "rate": 100,
           "levelMin": 85,
           "levelMax": 85
+        },
+        {
+          "species": "eevee",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -9950,6 +11085,12 @@
           "rate": 100,
           "levelMin": 65,
           "levelMax": 65
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     }
