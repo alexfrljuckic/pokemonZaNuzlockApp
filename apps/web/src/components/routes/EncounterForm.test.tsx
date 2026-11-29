@@ -262,3 +262,34 @@ describe('EncounterForm method grouping', () => {
     expect(dimmedBtn.querySelector('.encounter-slot-unavailable-tag')?.textContent).toContain('evolution line');
   });
 });
+
+describe('EncounterForm after the pool changes under it (open-world roll)', () => {
+  // Regression: the form mounted as a pre-roll preview picked the first
+  // species (Hippopotas); after the roll restricted the pool to Haunter the
+  // stale pick was still what "Caught" recorded.
+  it('never submits a species that is no longer selectable', async () => {
+    const calls: string[] = [];
+    const onResolve = (sp: string) => calls.push(sp);
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(<EncounterForm pool={[avail('hippopotas'), avail('haunter')]} onResolve={onResolve} preview />);
+    });
+    // roll lands on Haunter: same component instance, new pool
+    await act(async () => {
+      root.render(
+        <EncounterForm
+          pool={[{ ...dimmed('hippopotas'), reason: 'not-rolled' }, avail('haunter')]}
+          onResolve={onResolve}
+        />,
+      );
+    });
+    const caught = [...container.querySelectorAll('button')].find((b) => b.textContent === 'Caught')!;
+    await act(async () => {
+      caught.click();
+    });
+    expect(calls).toEqual(['haunter']);
+    expect(slotFor(container, 'haunter')?.className).toContain('selected');
+  });
+});

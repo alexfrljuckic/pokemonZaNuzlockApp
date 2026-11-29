@@ -252,7 +252,12 @@ export function EncounterForm({
   const firstAvailable =
     groups.flatMap((g) => g.entries).find((e) => !e.unavailable)?.species ?? '';
   const allDimmed = groups.length > 0 && !firstAvailable;
-  const [species, setSpecies] = useState(firstAvailable);
+  const [picked, setPicked] = useState(firstAvailable);
+  // Never submit a species that isn't selectable now (pool changed under us,
+  // e.g. a roll or a new dupe): fall back to the first selectable one.
+  const selectable = new Set(groups.flatMap((g) => g.entries).filter((e) => !e.unavailable).map((e) => e.species));
+  const species = selectable.has(picked) ? picked : firstAvailable;
+  const setSpecies = setPicked;
   const [nickname, setNickname] = useState('');
   const [level, setLevel] = useState('5');
   const [shiny, setShiny] = useState(false);
