@@ -211,7 +211,9 @@ function requirementLabel(e: Evolution, from: string, to: string, gameId?: strin
   if (curated) return curated;
 
   // Clean data-derived cases — already accurate and specific.
-  if (e.trigger === 'use-item' && e.item) return `Use ${pretty(e.item)}`;
+  // PLA's Sneasler: use a Razor Claw DURING THE DAY — keep the time qualifier.
+  if (e.trigger === 'use-item' && e.item)
+    return `Use ${pretty(e.item)}${e.timeOfDay ? ` ${timePhrase(e.timeOfDay)}` : ''}`;
   if (e.trigger === 'trade' && e.item) return `Trade holding ${pretty(e.item)}`;
   if ((e.trigger === 'level-up' || e.trigger == null) && e.minLevel) {
     return e.timeOfDay ? `Lv ${e.minLevel} ${timePhrase(e.timeOfDay)}` : `Lv ${e.minLevel}`;

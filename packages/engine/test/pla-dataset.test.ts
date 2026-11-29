@@ -116,3 +116,19 @@ describe('PLA dataset', () => {
     expect(species).toContain('braviary-hisui');
   });
 });
+
+describe('PLA movepools include move-tutor moves', () => {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const speciesData = JSON.parse(
+    readFileSync(join(here, '../../datasets/generated/species-data.json'), 'utf8'),
+  ) as { movesByGame: Record<string, Record<string, string[]>> };
+  const pla = speciesData.movesByGame.pla;
+
+  // Regression: species-data was generated before PokeAPI carried PLA's tutor
+  // learnsets, so pools held level-up moves only (Haunter had 7 moves and no
+  // Dazzling Gleam, which Zisu's tutor teaches it).
+  it('Haunter can learn Dazzling Gleam from the tutor', () => {
+    expect(pla.haunter).toContain('dazzling-gleam');
+    expect(pla.haunter.length).toBeGreaterThan(15);
+  });
+});
