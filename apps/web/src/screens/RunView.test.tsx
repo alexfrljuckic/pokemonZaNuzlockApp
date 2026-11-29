@@ -42,7 +42,7 @@ vi.mock('./tabs/RoutesTab', () => ({ RoutesTab: () => <div data-testid="panel-ro
 // one documented trainer so the Trainers tab shows
 vi.mock('./tabs/TrainersTab', () => ({
   TrainersTab: () => <div data-testid="panel-trainers" />,
-  trainerGroups: () => [{ area: { id: 'a1' }, trainers: [{ t: {}, index: 0 }] }],
+  trainerList: () => [{ area: { id: 'a1' }, t: {}, index: 0, ace: 1 }],
 }));
 vi.mock('./tabs/QuestsTab', () => ({ QuestsTab: () => <div data-testid="panel-quests" /> }));
 vi.mock('./tabs/TeamBoxTab', () => ({ TeamBoxTab: () => <div data-testid="panel-team" /> }));

@@ -1,6 +1,6 @@
 // Pure RunState selectors — derived reads shared by the app's views so the
 // same question is never re-implemented per screen. Engine stays pure TS.
-import type { Area, EngineContext, Milestone, PokemonInstance, RunEvent, RunState } from './types.js';
+import type { Area, EncountersRevision, EngineContext, Milestone, PokemonInstance, RunEvent, RunState } from './types.js';
 
 /** Current party members. */
 export function party(state: RunState): PokemonInstance[] {
@@ -264,4 +264,28 @@ export function formatDuration(ms: number | null): string {
   if (hours > 0) return `${hours}h ${minutes}m`;
   if (minutes > 0) return `${minutes}m`;
   return '<1m';
+}
+
+/**
+ * The encounter-table update an active run should be offered for this area,
+ * if any: the area has an `encountersRevision`, the run used the area's
+ * encounter before that revision landed, and the player hasn't answered it yet.
+ * Finished runs (victory / wiped / abandoned) are never offered one.
+ */
+export function poolUpdateOffer(state: RunState, area: Area): EncountersRevision | null {
+  const rev = area.encountersRevision;
+  if (!rev) return null;
+  if (state.status !== 'active' && state.status !== 'wiped-continuing') return null;
+  if (state.poolUpdatesHandled.includes(`${area.id}@${rev.id}`)) return null;
+  const usedAt = state.encounterUsedAt[area.id];
+  if (!usedAt || Date.parse(usedAt) >= Date.parse(rev.at)) return null;
+  return rev;
+}
+
+/** Every area with a pending encounter-table update for this run. */
+export function pendingPoolUpdates(state: RunState, ctx: EngineContext): { area: Area; revision: EncountersRevision }[] {
+  return ctx.dataset.areas.flatMap((area) => {
+    const revision = poolUpdateOffer(state, area);
+    return revision ? [{ area, revision }] : [];
+  });
 }

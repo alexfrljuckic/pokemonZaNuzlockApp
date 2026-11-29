@@ -435,6 +435,15 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "shinx",
+          "staravia"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "drifloon",
@@ -474,6 +483,23 @@
           "rate": 98.04,
           "levelMin": 2,
           "levelMax": 4
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
         }
       ],
       "trainers": [
@@ -622,6 +648,14 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "staravia"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "drifloon",
@@ -769,6 +803,12 @@
               "sunny"
             ]
           }
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -866,6 +906,16 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "buizel",
+          "starly",
+          "drifloon"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "geodude",
@@ -913,6 +963,34 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "buizel",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -1015,6 +1093,14 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "munchlax"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "stantler",
@@ -1167,6 +1253,12 @@
           "rate": 100,
           "levelMin": 42,
           "levelMax": 42
+        },
+        {
+          "species": "munchlax",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ],
       "trainers": [
@@ -1338,6 +1430,14 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "staraptor"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "kricketot",
@@ -1477,6 +1577,17 @@
           "rate": 100,
           "levelMin": 30,
           "levelMax": 30
+        },
+        {
+          "species": "staraptor",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
         }
       ]
     },
@@ -1633,6 +1744,20 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "machop",
+          "machoke",
+          "chansey",
+          "happiny",
+          "zubat",
+          "starly",
+          "staravia"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "gyarados",
@@ -1672,6 +1797,53 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "machop",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "machoke",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chansey",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "happiny",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "zubat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -1683,6 +1855,15 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "shinx",
+          "luxio"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "machop",
@@ -1744,6 +1925,23 @@
           "species": "magikarp",
           "methods": [
             "alpha"
+          ]
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "luxio",
+          "methods": [
+            "walk"
           ]
         }
       ]
@@ -1927,6 +2125,14 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "qwilfish-hisui"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "aipom",
@@ -2059,6 +2265,12 @@
           "rate": 100,
           "levelMin": 65,
           "levelMax": 65
+        },
+        {
+          "species": "qwilfish-hisui",
+          "methods": [
+            "surf"
+          ]
         }
       ]
     },
@@ -2186,6 +2398,14 @@
         "named-location",
         "zone:obsidian-fieldlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "cherrim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "scyther",
@@ -2349,6 +2569,12 @@
               "day"
             ]
           }
+        },
+        {
+          "species": "cherrim",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -2565,6 +2791,15 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "sudowoodo",
+          "bonsly"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "roselia",
@@ -2727,6 +2962,18 @@
               "evening"
             ]
           }
+        },
+        {
+          "species": "sudowoodo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bonsly",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -2738,6 +2985,15 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "carnivine",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "rhyhorn",
@@ -2829,6 +3085,18 @@
           "rate": 100,
           "levelMin": 45,
           "levelMax": 45
+        },
+        {
+          "species": "carnivine",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -2840,11 +3108,32 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "carnivine",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "onix",
           "methods": [
             "alpha"
+          ]
+        },
+        {
+          "species": "carnivine",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
           ]
         }
       ]
@@ -2857,6 +3146,20 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "onix",
+          "combee",
+          "vespiquen",
+          "gastly",
+          "haunter",
+          "carnivine",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "whiscash",
@@ -2893,6 +3196,78 @@
           "rate": 100,
           "levelMin": 64,
           "levelMax": 64
+        },
+        {
+          "species": "onix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "combee",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "vespiquen",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "gastly",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "carnivine",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -2949,6 +3324,18 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "pikachu",
+          "pichu",
+          "wormadam-sandy",
+          "haunter",
+          "roselia"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "psyduck",
@@ -3066,6 +3453,41 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pichu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "wormadam-sandy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "roselia",
+          "methods": [
+            "walk"
+          ]
         }
       ],
       "trainers": [
@@ -3093,6 +3515,15 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "togetic",
+          "onix"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "graveler",
@@ -3175,6 +3606,18 @@
           "rate": 28.17,
           "levelMin": 25,
           "levelMax": 28
+        },
+        {
+          "species": "togetic",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "onix",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -3186,6 +3629,15 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "onix",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "stunky",
@@ -3304,6 +3756,18 @@
           "rate": 100,
           "levelMin": 45,
           "levelMax": 45
+        },
+        {
+          "species": "onix",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -3315,6 +3779,17 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "paras",
+          "parasect",
+          "togetic",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "petilil",
@@ -3464,6 +3939,40 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "paras",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "parasect",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "togetic",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -3475,6 +3984,16 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "wormadam-sandy",
+          "cherubi",
+          "cherrim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "hippopotas",
@@ -3707,6 +4226,24 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "wormadam-sandy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "cherubi",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "cherrim",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -3718,6 +4255,16 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "turtwig",
+          "grotle",
+          "burmy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "yanma",
@@ -3859,6 +4406,34 @@
           "rate": 100,
           "levelMin": 58,
           "levelMax": 58
+        },
+        {
+          "species": "turtwig",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "grotle",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -3870,6 +4445,17 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "hippopotas",
+          "gastly",
+          "haunter",
+          "hippowdon"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "geodude",
@@ -3888,6 +4474,40 @@
           "rate": 28.17,
           "levelMin": 27,
           "levelMax": 30
+        },
+        {
+          "species": "hippopotas",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gastly",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "hippowdon",
+          "methods": [
+            "walk"
+          ]
         }
       ],
       "trainers": [
@@ -3911,6 +4531,17 @@
         "named-location",
         "zone:crimson-mirelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "bidoof",
+          "bibarel",
+          "paras",
+          "parasect"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "teddiursa",
@@ -4020,6 +4651,30 @@
           "rate": 100,
           "levelMin": 41,
           "levelMax": 41
+        },
+        {
+          "species": "bidoof",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bibarel",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "paras",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "parasect",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -4196,6 +4851,22 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "octillery",
+          "graveler",
+          "tentacool",
+          "tentacruel",
+          "basculin-white-striped",
+          "burmy",
+          "wormadam-trash",
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "sealeo",
@@ -4251,6 +4922,71 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "octillery",
+          "methods": [
+            "walk",
+            "surf"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "in-ore"
+          ]
+        },
+        {
+          "species": "tentacool",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "tentacruel",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "basculin-white-striped",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-trash",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -4272,6 +5008,18 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "mothim",
+          "burmy",
+          "wormadam-trash",
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "magmar",
@@ -4347,6 +5095,46 @@
           "rate": 100,
           "levelMin": 61,
           "levelMax": 61
+        },
+        {
+          "species": "mothim",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-trash",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ],
       "trainers": [
@@ -4415,6 +5203,17 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "golduck",
+          "piplup",
+          "prinplup",
+          "murkrow"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "bibarel",
@@ -4478,6 +5277,35 @@
           "rate": 100,
           "levelMin": 56,
           "levelMax": 56
+        },
+        {
+          "species": "golduck",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "piplup",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "prinplup",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "murkrow",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -4609,6 +5437,18 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "pikachu",
+          "paras",
+          "murkrow",
+          "burmy",
+          "geodude"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "parasect",
@@ -4654,6 +5494,51 @@
           "rate": 99.01,
           "levelMin": 41,
           "levelMax": 44
+        },
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "paras",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "murkrow",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "in-ore"
+          ]
         }
       ]
     },
@@ -4831,6 +5716,16 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "remoraid",
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "skorupi",
@@ -4917,6 +5812,36 @@
           "rate": 100,
           "levelMin": 46,
           "levelMax": 46
+        },
+        {
+          "species": "remoraid",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "walk",
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "walk",
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -5264,6 +6189,18 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "drifblim",
+          "mantyke",
+          "starly",
+          "staravia",
+          "mothim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "skorupi",
@@ -5396,6 +6333,41 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "mantyke",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mothim",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -5407,6 +6379,16 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "tangela",
+          "eevee",
+          "mothim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "glameow",
@@ -5535,6 +6517,24 @@
           "rate": 32.89,
           "levelMin": 27,
           "levelMax": 30
+        },
+        {
+          "species": "tangela",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "eevee",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mothim",
+          "methods": [
+            "walk"
+          ]
         }
       ],
       "trainers": [
@@ -5693,6 +6693,15 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "aipom",
@@ -5815,6 +6824,28 @@
           "rate": 65.79,
           "levelMin": 21,
           "levelMax": 24
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -5826,6 +6857,15 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "burmy",
+          "wormadam-trash"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "dusclops",
@@ -5978,6 +7018,18 @@
               "night"
             ]
           }
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-trash",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ]
     },
@@ -5989,6 +7041,14 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "honchkrow"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "staravia",
@@ -6198,6 +7258,17 @@
           "rate": 100,
           "levelMin": 50,
           "levelMax": 50
+        },
+        {
+          "species": "honchkrow",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -6209,6 +7280,15 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "burmy",
@@ -6245,6 +7325,28 @@
           "rate": 100,
           "levelMin": 51,
           "levelMax": 51
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -6256,6 +7358,15 @@
         "named-location",
         "zone:cobalt-coastlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "drifloon",
+          "drifblim"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "aipom",
@@ -6377,6 +7488,28 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "drifblim",
+          "methods": [
+            "surf"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
         }
       ]
     },
@@ -6550,6 +7683,17 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "machop",
+          "machoke",
+          "gligar",
+          "graveler"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "electabuzz",
@@ -6644,6 +7788,30 @@
           "rate": 100,
           "levelMin": 69,
           "levelMax": 69
+        },
+        {
+          "species": "machop",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "machoke",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gligar",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "in-ore"
+          ]
         }
       ]
     },
@@ -6698,6 +7866,15 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "bronzor",
+          "bronzong"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "nosepass",
@@ -6812,6 +7989,18 @@
           "rate": 99.01,
           "levelMin": 39,
           "levelMax": 42
+        },
+        {
+          "species": "bronzor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bronzong",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -7046,6 +8235,15 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "bronzong",
+          "magnezone"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "gligar",
@@ -7166,6 +8364,18 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "bronzong",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magnezone",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -7284,6 +8494,20 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "scyther",
+          "gligar",
+          "sneasel-hisui",
+          "cherubi",
+          "cherrim",
+          "gyarados",
+          "bronzong"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "nosepass",
@@ -7323,6 +8547,53 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "scyther",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "day"
+            ]
+          }
+        },
+        {
+          "species": "gligar",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sneasel-hisui",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cherubi",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "cherrim",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "surf"
+          ]
+        },
+        {
+          "species": "bronzong",
+          "methods": [
+            "walk"
+          ]
         }
       ],
       "trainers": [
@@ -7360,6 +8631,19 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "sneasel-hisui",
+          "magnezone",
+          "burmy",
+          "wormadam-sandy",
+          "bonsly",
+          "sudowoodo"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "onix",
@@ -7432,6 +8716,42 @@
           "rate": 100,
           "levelMin": 60,
           "levelMax": 60
+        },
+        {
+          "species": "sneasel-hisui",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magnezone",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-sandy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "bonsly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sudowoodo",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -7702,6 +9022,22 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "stunky",
+          "skuntank",
+          "croagunk",
+          "toxicroak",
+          "goomy",
+          "sliggoo-hisui",
+          "graveler",
+          "burmy",
+          "wormadam-sandy"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "bronzong",
@@ -7726,6 +9062,61 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "stunky",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "skuntank",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "croagunk",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toxicroak",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "goomy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sliggoo-hisui",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk",
+            "in-ore"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-sandy",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ],
       "trainers": [
@@ -7749,6 +9140,17 @@
         "named-location",
         "zone:coronet-highlands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "magnezone",
+          "cherubi",
+          "cherrim",
+          "magikarp"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "clefairy",
@@ -7845,6 +9247,30 @@
               "night"
             ]
           }
+        },
+        {
+          "species": "magnezone",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cherubi",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "cherrim",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "surf"
+          ]
         }
       ]
     },
@@ -8237,6 +9663,14 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "braviary-hisui"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "rufflet",
@@ -8345,6 +9779,12 @@
           "rate": 100,
           "levelMin": 65,
           "levelMax": 65
+        },
+        {
+          "species": "braviary-hisui",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -8356,6 +9796,16 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "glameow",
+          "purugly",
+          "stantler"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "gligar",
@@ -8472,6 +9922,24 @@
           "rate": 16.39,
           "levelMin": 49,
           "levelMax": 52
+        },
+        {
+          "species": "glameow",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "purugly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "stantler",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -8584,6 +10052,16 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "aipom",
+          "burmy",
+          "wormadam-trash"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "snorunt",
@@ -8602,6 +10080,24 @@
           "rate": 49.5,
           "levelMin": 49,
           "levelMax": 52
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-trash",
+          "methods": [
+            "shaking-tree"
+          ]
         }
       ],
       "trainers": [
@@ -8881,6 +10377,21 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "eevee",
+          "bidoof",
+          "snover",
+          "abomasnow",
+          "aipom",
+          "burmy",
+          "wormadam-trash",
+          "snorunt"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "bergmite",
@@ -9015,6 +10526,59 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "eevee",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "time": [
+              "night"
+            ]
+          }
+        },
+        {
+          "species": "bidoof",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "snover",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "abomasnow",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "wormadam-trash",
+          "methods": [
+            "shaking-tree"
+          ]
+        },
+        {
+          "species": "snorunt",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -9026,6 +10590,14 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "ambipom"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "bergmite",
@@ -9257,6 +10829,12 @@
           "rate": 100,
           "levelMin": 65,
           "levelMax": 65
+        },
+        {
+          "species": "ambipom",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -9268,6 +10846,16 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "misdreavus",
+          "zorua-hisui",
+          "zoroark-hisui"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "swinub",
@@ -9498,6 +11086,24 @@
           "methods": [
             "alpha"
           ]
+        },
+        {
+          "species": "misdreavus",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "zorua-hisui",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "zoroark-hisui",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -9509,6 +11115,14 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "eevee"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "aipom",
@@ -9736,6 +11350,12 @@
           "rate": 100,
           "levelMin": 85,
           "levelMax": 85
+        },
+        {
+          "species": "eevee",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     },
@@ -9828,6 +11448,14 @@
         "named-location",
         "zone:alabaster-icelands"
       ],
+      "encountersRevision": {
+        "id": "2026-11-restored-spawns",
+        "at": "2026-11-29T06:00:00Z",
+        "added": [
+          "aipom"
+        ],
+        "note": "Restored spawns missing since the November encounter-table rebuild, cross-checked against IGN and Game8."
+      },
       "encounters": [
         {
           "species": "crobat",
@@ -9950,6 +11578,12 @@
           "rate": 100,
           "levelMin": 65,
           "levelMax": 65
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ]
         }
       ]
     }

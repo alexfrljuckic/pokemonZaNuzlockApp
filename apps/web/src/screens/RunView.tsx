@@ -10,7 +10,7 @@ import { slugForTabLabel, tabLabelForSlug, type TabSlug } from '../lib/route';
 import { RunSummaryStrip } from '../components/RunSummaryStrip';
 import { SharePopover } from '../components/SharePopover';
 import { RoutesTab } from './tabs/RoutesTab';
-import { TrainersTab, trainerGroups } from './tabs/TrainersTab';
+import { TrainersTab, trainerList } from './tabs/TrainersTab';
 import { OpenTrainerContext } from '../lib/openTrainer';
 import { OpenQuestContext } from '../lib/openQuest';
 import { QuestsTab } from './tabs/QuestsTab';
@@ -183,7 +183,7 @@ export function RunView({
 
   const showWipeScreen = pendingWipeDecision(state);
   // Games with no documented trainer battles don't get a Trainers tab.
-  const trainerCount = trainerGroups(ctx, state.version).reduce((n, g) => n + g.trainers.length, 0);
+  const trainerCount = trainerList(ctx, state.version).length;
   const questCount = ctx.dataset.quests?.length ?? 0;
   const tabs = TABS.filter((t) => (t !== 'Trainers' || trainerCount > 0) && (t !== 'Quests' || questCount > 0));
   const openQuest = (id: string) => {

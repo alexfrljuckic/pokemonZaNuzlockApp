@@ -14,6 +14,8 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
     pokemon: {},
     encounterOutcomes: {},
     encounterRolls: {},
+    encounterUsedAt: {},
+    poolUpdatesHandled: [],
     milestonesCleared: [],
     questsCompleted: [],
     nextBossId: null,
@@ -35,6 +37,7 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
       }
       case 'encounter_resolved': {
         state.encounterOutcomes[ev.payload.areaId] = ev.payload.outcome;
+        state.encounterUsedAt[ev.payload.areaId] ??= ev.at;
         if (ev.payload.outcome === 'caught' && ev.payload.pokemonId) {
           // A full party (6) auto-boxes the new catch, like the games.
           const inParty = Object.values(state.pokemon).filter((q) => q.status === 'party').length;
@@ -52,6 +55,7 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
       }
       case 'encounter_rolled': {
         const prev = state.encounterRolls[ev.payload.areaId];
+        state.encounterUsedAt[ev.payload.areaId] ??= ev.at;
         state.encounterRolls[ev.payload.areaId] = {
           species: ev.payload.species,
           rerollsUsed: ev.payload.reroll ? (prev?.rerollsUsed ?? 0) + 1 : 0,
@@ -63,11 +67,16 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
         // again) and cascade-remove any Pokémon it produced — from party, box
         // or graveyard. Downstream events referencing a removed id no-op, since
         // every handler guards on the Pokémon still existing.
-        delete state.encounterOutcomes[ev.payload.areaId];
-        delete state.encounterRolls[ev.payload.areaId];
-        for (const [id, p] of Object.entries(state.pokemon)) {
-          if (p.origin?.areaId === ev.payload.areaId) delete state.pokemon[id];
-        }
+        resetArea(state, ev.payload.areaId);
+        break;
+      }
+      case 'encounter_pool_update_handled': {
+        // One-time answer to an area's encounter-table update: keep the
+        // result, or undo it exactly like encounter_reset so it can be rerolled.
+        const key = `${ev.payload.areaId}@${ev.payload.revisionId}`;
+        if (state.poolUpdatesHandled.includes(key)) break;
+        state.poolUpdatesHandled.push(key);
+        if (ev.payload.reroll) resetArea(state, ev.payload.areaId);
         break;
       }
       case 'special_claimed': {
@@ -85,8 +94,10 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
           ...(ev.payload.shiny ? { shiny: true } : {}),
         };
         // A quest reward claimed as the area's encounter uses that area up.
-        if (ev.payload.areaId && !state.encounterOutcomes[ev.payload.areaId])
+        if (ev.payload.areaId && !state.encounterOutcomes[ev.payload.areaId]) {
           state.encounterOutcomes[ev.payload.areaId] = 'caught';
+          state.encounterUsedAt[ev.payload.areaId] ??= ev.at;
+        }
         break;
       }
       case 'special_reset': {
@@ -96,8 +107,10 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
           if (p.origin?.specialId !== ev.payload.specialId) continue;
           delete state.pokemon[id];
           const areaId = p.origin.areaId;
-          if (areaId && !Object.values(state.pokemon).some((q) => q.origin?.areaId === areaId))
+          if (areaId && !Object.values(state.pokemon).some((q) => q.origin?.areaId === areaId)) {
             delete state.encounterOutcomes[areaId];
+            delete state.encounterUsedAt[areaId];
+          }
         }
         break;
       }
@@ -266,4 +279,13 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
   }
 
   return state;
+}
+
+function resetArea(state: RunState, areaId: string) {
+  delete state.encounterOutcomes[areaId];
+  delete state.encounterRolls[areaId];
+  delete state.encounterUsedAt[areaId];
+  for (const [id, p] of Object.entries(state.pokemon)) {
+    if (p.origin?.areaId === areaId) delete state.pokemon[id];
+  }
 }

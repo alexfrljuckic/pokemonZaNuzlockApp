@@ -80,6 +80,18 @@
               "type": "string"
             }
           },
+          "encountersRevision": {
+            "type": "object",
+            "description": "Set when this area's encounter table changed after release. Active runs that used the area before `at` get a one-time reroll-or-keep choice.",
+            "required": ["id", "at", "added"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "at": { "type": "string", "minLength": 10 },
+              "added": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+              "note": { "type": "string" }
+            }
+          },
           "encounters": {
             "type": "array",
             "items": {

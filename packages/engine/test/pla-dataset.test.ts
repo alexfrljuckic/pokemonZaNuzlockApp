@@ -115,6 +115,20 @@ describe('PLA dataset', () => {
     expect(species).not.toContain('golem-hisui');
     expect(species).toContain('braviary-hisui');
   });
+
+  it('keeps spawns that the spawn-table rebuild (#267) dropped', () => {
+    const at = (id: string) =>
+      dataset.areas.find((a) => a.id === id)!.encounters.map((e) => e.species);
+    for (const id of ['scarlet-bog', 'bolderoll-slope', 'lake-valor', 'celestica-trail']) {
+      expect(at(id), id).toContain('onix');
+    }
+    expect(at('sludge-mound')).toEqual(
+      expect.arrayContaining(['gastly', 'haunter', 'hippopotas', 'hippowdon']),
+    );
+    expect(at('droning-meadow')).toEqual(expect.arrayContaining(['turtwig', 'grotle']));
+    expect(at('spring-path')).toEqual(expect.arrayContaining(['piplup', 'prinplup']));
+    expect(at('lake-acuity')).toContain('braviary-hisui');
+  });
 });
 
 describe('PLA movepools include move-tutor moves', () => {

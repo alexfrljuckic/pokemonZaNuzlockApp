@@ -6,7 +6,7 @@ import { fetchSharedRun, subscribeToRunChanges, type SharedRun } from '../lib/sh
 import { RunSummaryStrip } from '../components/RunSummaryStrip';
 import { RunTimeline } from '../components/RunTimeline';
 import { MilestonesTab } from './tabs/MilestonesTab';
-import { TrainersTab, trainerGroups } from './tabs/TrainersTab';
+import { TrainersTab, trainerList } from './tabs/TrainersTab';
 import { QuestsTab } from './tabs/QuestsTab';
 import { RulesTab } from './tabs/RulesTab';
 import { StatsTab } from './tabs/StatsTab';
@@ -102,7 +102,7 @@ function SpectatorRun({
       <nav className="tabs" role="tablist" aria-label="Run sections">
         {TAB_SLUGS.filter(
           (slug) =>
-            (slug !== 'trainers' || trainerGroups(ctx, state.version).length > 0) &&
+            (slug !== 'trainers' || trainerList(ctx, state.version).length > 0) &&
             (slug !== 'quests' || (ctx.dataset.quests?.length ?? 0) > 0),
         ).map((slug) => (
           <button

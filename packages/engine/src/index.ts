@@ -10,6 +10,8 @@ export {
   catchRateSummary,
   runTiming,
   formatDuration,
+  poolUpdateOffer,
+  pendingPoolUpdates,
   type CrossRunStats,
   type AreaCatchRate,
   type CatchRateSummary,
