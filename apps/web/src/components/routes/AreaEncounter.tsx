@@ -103,7 +103,11 @@ export function AreaEncounter({
       {/* Before the roll, show the candidates read-only so the player can see
           what lives here; after the roll, the same form becomes interactive
           (only the rolled species is selectable). */}
+      {/* Keyed on the roll: the form picks its default species when it mounts,
+          so a roll/reroll must remount it or it keeps the pre-roll default
+          (first species in the area) and records the wrong Pokémon. */}
       <EncounterForm
+        key={`${needsRoll ? 'preview' : 'form'}:${roll.target ?? ''}`}
         pool={pool}
         scope={dupesScope(state)}
         gameId={ctx.dataset.gameId}
