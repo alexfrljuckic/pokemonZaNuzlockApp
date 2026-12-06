@@ -11,6 +11,7 @@ import {
   machineType,
   moveType,
   orderedMovesFor,
+  preEvolutionOf,
   typesFor,
 } from '../lib/speciesData';
 import { hasAbilitiesFor } from '../games';
@@ -260,19 +261,26 @@ function EvolvePanel({
   );
 }
 
-/** Undo for a misclick or wrong branch: pops the latest pre-evolution
- * species. The level is left alone — un-evolving corrects the pick, the
- * mon's actual level never went down (edit it manually if needed). */
+/** Step a mon down its evolution line. Two cases, one button:
+ *  - evolved THIS run → pop the recorded pre-evolution (a clean undo that nets
+ *    out of history with the evolution it reverses).
+ *  - caught already-evolved (no in-run evolution) → devolve to the dex
+ *    pre-evolution (override-aware), so you're free to walk a caught mon back
+ *    down its line or fix a mis-logged catch.
+ * Either way the level and nickname stay; re-evolve with the Evolve panel. */
 function UnevolveButton({
   p,
   runId,
+  gameId,
   onReverted,
 }: {
   p: PokemonInstance;
   runId: string;
+  gameId: string;
   onReverted: () => Promise<void>;
 }) {
-  const prev = p.preEvolutions?.[p.preEvolutions.length - 1];
+  const inRun = p.preEvolutions?.[p.preEvolutions.length - 1];
+  const prev = inRun ?? preEvolutionOf(p.species, gameId) ?? undefined;
   if (!prev) return null;
   // confirm-gated like every other destructive-ish one-click (UX audit P2)
   return (
@@ -282,7 +290,12 @@ function UnevolveButton({
       prompt={`Revert ${p.nickname} to ${prev}? The level stays as it is.`}
       ariaLabel={`Un-evolve ${p.nickname} to ${prev}`}
       onConfirm={async () => {
-        await appendEvent(runId, { type: 'pokemon_evolution_reverted', payload: { pokemonId: p.id } });
+        await appendEvent(
+          runId,
+          inRun
+            ? { type: 'pokemon_evolution_reverted', payload: { pokemonId: p.id } }
+            : { type: 'pokemon_devolved', payload: { pokemonId: p.id, toSpecies: prev } },
+        );
         await onReverted();
       }}
     />
@@ -431,7 +444,7 @@ export function MonCard({
           {editable ? (
             <>
               <EvolvePanel p={p} runId={runId} gameId={gameId} onEvolved={onChange} />
-              <UnevolveButton p={p} runId={runId} onReverted={onChange} />
+              <UnevolveButton p={p} runId={runId} gameId={gameId} onReverted={onChange} />
             </>
           ) : (
             nextEvo && <span className="poke-evo muted">↗ Evolves into {nextEvo}</span>

@@ -85,6 +85,19 @@ export function describeEvent(
         tone: 'neutral',
       };
     }
+    case 'pokemon_devolved': {
+      // A caught mon stepped down to a pre-evolution (no in-run evolution to
+      // pair with, so — unlike an un-evolve — it IS shown, otherwise the catch
+      // event would name a species the mon no longer is).
+      const p = pokemon?.[event.payload.pokemonId];
+      const who = p && p.nickname !== p.species ? `${p.nickname}` : 'A Pokémon';
+      return {
+        key: `${event.seq}`,
+        text: `${who === 'A Pokémon' ? 'Devolved into' : `${who} devolved into`} ${event.payload.toSpecies}`,
+        species: event.payload.toSpecies,
+        tone: 'neutral',
+      };
+    }
     // pokemon_evolution_reverted: intentionally NOT described — an un-evolve
     // is a correction, not history. visibleEvents() below nets the reverted
     // evolution out too, so the pair leaves no trace in any history view.

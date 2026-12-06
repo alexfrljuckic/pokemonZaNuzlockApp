@@ -191,6 +191,17 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
         }
         break;
       }
+      case 'pokemon_devolved': {
+        // Step a caught mon DOWN to a pre-evolution it never evolved through in
+        // this run (freedom to walk the line / fix a mis-logged catch). Sets the
+        // species outright; LEVEL and NICKNAME stay. No preEvolutions entry —
+        // there was no in-run evolution to undo, and a later Evolve records its
+        // own. The app computes the pre-evolution target (species-data +
+        // per-game overrides) and passes it in, so the fold stays pure.
+        const p = state.pokemon[ev.payload.pokemonId];
+        if (p && ev.payload.toSpecies !== p.species) p.species = ev.payload.toSpecies;
+        break;
+      }
       case 'faint': {
         const p = state.pokemon[ev.payload.pokemonId];
         if (p) {

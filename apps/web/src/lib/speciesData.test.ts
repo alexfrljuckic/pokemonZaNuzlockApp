@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { abilitiesFor, evolutionOptionsFor, expectedMovesAt, learnLevel, levelUpMovesFor, machineType, movesFor, resolveEvolutionTarget, resolveTrainerMoves, statsFor, typesFor } from './speciesData';
+import { abilitiesFor, evolutionOptionsFor, expectedMovesAt, learnLevel, levelUpMovesFor, machineType, movesFor, preEvolutionOf, resolveEvolutionTarget, resolveTrainerMoves, statsFor, typesFor } from './speciesData';
 
 // These run against the real generated species-data / machines-by-game
 // artifacts, locking the per-game → union fallback semantics the pickers
@@ -430,5 +430,29 @@ describe('Radical Red per-game stat/type/move overrides', () => {
     // PokeAPI entry — it's kept verbatim as a normalized slug (the picker is a
     // free-text combobox; abilities aren't referentially validated).
     expect(abilitiesFor('blaziken', 'radical-red')).toContain('striker');
+  });
+});
+
+describe('preEvolutionOf (devolve / reverse lookup)', () => {
+  it('returns the pre-evolution for a mid/final stage', () => {
+    expect(preEvolutionOf('ambipom')).toBe('aipom');
+    expect(preEvolutionOf('ivysaur')).toBe('bulbasaur');
+  });
+
+  it('is null for a base form', () => {
+    expect(preEvolutionOf('aipom')).toBeNull();
+    expect(preEvolutionOf('bulbasaur')).toBeNull();
+  });
+
+  it('is override-aware so Hisuian lines devolve correctly in PLA', () => {
+    // dewott → samurott-hisui in PLA (override), so samurott-hisui devolves to dewott
+    expect(preEvolutionOf('samurott-hisui', 'pla')).toBe('dewott');
+    expect(preEvolutionOf('decidueye-hisui', 'pla')).toBe('dartrix');
+    expect(preEvolutionOf('avalugg-hisui', 'pla')).toBe('bergmite');
+  });
+
+  it('resolves a suffixed parent via its own regional target', () => {
+    // growlithe-hisui → arcanine-hisui is a derived line with parent suffix
+    expect(preEvolutionOf('arcanine-hisui')).toBe('growlithe-hisui');
   });
 });
