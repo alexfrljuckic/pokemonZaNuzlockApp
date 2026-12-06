@@ -5,7 +5,7 @@
    degrade gracefully — the pickers stay free-text, previews just render nothing. */
 import raw from '@nuzlocke/datasets/generated/species-data.json';
 import machinesByGameRaw from '@nuzlocke/datasets/generated/machines-by-game.json';
-import { evolutionOverrideFor } from './evolutionOverrides';
+import { EVOLUTION_OVERRIDES, evolutionOverrideFor } from './evolutionOverrides';
 import { curatedEvolutionCondition } from './evolutionConditions';
 
 export interface Evolution {
@@ -263,6 +263,27 @@ export function evolutionOptionsFor(species: string, level: number, gameId?: str
       ready: !(e.trigger === 'level-up' && e.minLevel != null && level < e.minLevel),
     };
   });
+}
+
+/** The species that evolves INTO `species` in this game, or null when `species`
+ * is a base form — the reverse of evolutionOptionsFor. Per-game overrides win
+ * (so a Hisuian line devolves correctly: samurott-hisui → dewott in PLA), then
+ * the PokeAPI-derived lines with parent-suffix resolution (growlithe-hisui →
+ * arcanine-hisui, ambipom → aipom). Powers the devolve option for caught mons
+ * that never evolved in-run. */
+export function preEvolutionOf(species: string, gameId?: string): string | null {
+  if (gameId) {
+    const overrides = EVOLUTION_OVERRIDES[gameId];
+    if (overrides) {
+      for (const [from, rows] of Object.entries(overrides)) {
+        if (rows.some((r) => r.to === species)) return from;
+      }
+    }
+  }
+  for (const [from, steps] of Object.entries(data.evolutions)) {
+    if (steps.some((s) => resolveEvolutionTarget(from, s.to) === species)) return from;
+  }
+  return null;
 }
 
 /** Plain-language "evolves into X at Lv N / with item" summary, or null. */
