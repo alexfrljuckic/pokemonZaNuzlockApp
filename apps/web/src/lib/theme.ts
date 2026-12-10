@@ -17,6 +17,8 @@ export type ThemeId =
   | 'pla'
   | 'sv-scarlet'
   | 'sv-violet'
+  | 'xy-x'
+  | 'xy-y'
   | 'radical-red';
 
 const KEY = 'nuzlocke-theme';

@@ -25,7 +25,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchPage, readCached } from './lib/cache.mjs';
-import { mergeEncounters, slotKey } from './lib/merge.mjs';
+import { mergeEncounters, slotKey } from '../lib/merge.mjs';
 import { parseRaidTier, parseSpawnTables, parseSpeciesGrid, parseWildTera } from './lib/pokearth.mjs';
 
 const root = dirname(dirname(dirname(fileURLToPath(import.meta.url)))); // packages/datasets
