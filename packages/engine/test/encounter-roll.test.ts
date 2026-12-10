@@ -52,10 +52,35 @@ const available = (events: RunEvent[], a: Area = area) =>
   [...new Set(classifyEncounterPool(deriveState(events, ctx), a, ctx).filter((e) => e.available).map((e) => e.slot.species))];
 
 describe('random-encounter-roll', () => {
-  it('is on by default for PLA and Z-A only, with one reroll', () => {
+  it('is on by default for the open-world games (PLA, Z-A, SV) only, with one reroll', () => {
     expect(buildRuleset('standard', 'pla').rules['random-encounter-roll']).toEqual({ enabled: true, params: { rerolls: 1 } });
     expect(buildRuleset('standard', 'plza').rules['random-encounter-roll']?.enabled).toBe(true);
+    expect(buildRuleset('standard', 'sv').rules['random-encounter-roll']).toEqual({ enabled: true, params: { rerolls: 1 } });
     expect(buildRuleset('standard', 'bdsp').rules['random-encounter-roll']).toBeUndefined();
+    expect(buildRuleset('standard', 'swsh').rules['random-encounter-roll']).toBeUndefined();
+  });
+
+  it('SV: candidates respect version exclusives and need no spawn rates', () => {
+    const svArea: Area = {
+      id: 'south-province-area-one',
+      name: 'South Province (Area One)',
+      unlockAfter: null,
+      tags: [],
+      encounters: [
+        { species: 'lechonk', methods: ['walk'] },
+        { species: 'drifloon', methods: ['walk'], conditions: { version: ['scarlet'] } },
+        { species: 'misdreavus', methods: ['walk'], conditions: { version: ['violet'] } },
+      ],
+    };
+    const svCtx: EngineContext = {
+      dataset: { ...dataset, gameId: 'sv', versions: ['scarlet', 'violet'], areas: [svArea] },
+      speciesToLine: {},
+    };
+    const svStart = (version: string) =>
+      ev('run_started', { gameId: 'sv', version, ruleset: buildRuleset('standard', 'sv') });
+    const info = (version: string) => encounterRollInfo(deriveState([svStart(version)], svCtx), svArea, svCtx);
+    expect(info('scarlet')).toMatchObject({ enabled: true, candidates: ['lechonk', 'drifloon'] });
+    expect(info('violet')).toMatchObject({ enabled: true, candidates: ['lechonk', 'misdreavus'] });
   });
 
   it('before a roll: offers each distinct legal species once, nothing restricted yet', () => {
