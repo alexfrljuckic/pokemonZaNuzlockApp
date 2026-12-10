@@ -1421,6 +1421,25 @@ button.item-chip.item-picked .item-access {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+/* Shiny Clause bonus-catch panel: an expandable "add a shiny caught here"
+   affordance in the area panel, available even when the normal encounter is
+   locked. Reuses the encounter grid/fields/actions styles for the picker. */
+.shiny-clause-catch { margin-top: 0.75rem; }
+.shiny-clause-toggle {
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.65rem;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--highlight) 82%, var(--text));
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shiny-clause-toggle[aria-expanded='true'] { border-color: var(--highlight); }
+.shiny-clause-body { margin-top: 0.5rem; }
+.shiny-clause-body > p { margin: 0 0 0.5rem; font-size: 0.82rem; }
 /* Dupes-clause species: still shown so the player sees what lives here, but
    dimmed and non-catchable (the clause stands). Reason surfaces in the tag +
    title/aria-label. Uses theme vars only — no hardcoded colors. */

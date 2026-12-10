@@ -10,6 +10,7 @@ import { AreaList } from '../../components/routes/AreaList';
 import { CaughtHere } from '../../components/routes/CaughtHere';
 import { type Outcome } from '../../components/routes/EncounterForm';
 import { ItemsHere } from '../../components/routes/ItemsHere';
+import { ShinyClauseCatch } from '../../components/routes/ShinyClauseCatch';
 import { SpecialsHere } from '../../components/routes/SpecialsHere';
 import { TrainersHere } from '../../components/routes/TrainersHere';
 import { QuestsHere } from '../../components/routes/QuestsHere';
@@ -90,6 +91,17 @@ export function RoutesTab({
       },
     });
     setOpenAreaId(null);
+    await onChange();
+  }
+
+  // Shiny Clause bonus catch: adds a shiny from this area WITHOUT using up its
+  // first encounter, so it works even when the area is resolved or the species
+  // is a dupe. Stays on this area's panel (doesn't close it).
+  async function shinyClauseCatch(area: Area, species: string, nickname: string, level: number) {
+    await appendEvent(runId, {
+      type: 'encounter_resolved',
+      payload: { areaId: area.id, species, outcome: 'caught', pokemonId: crypto.randomUUID(), nickname, level, shiny: true, shinyClause: true },
+    });
     await onChange();
   }
 
@@ -310,6 +322,13 @@ export function RoutesTab({
               onSkip={() => resolve(selected, '', 'skipped')}
             />
           )}
+          <ShinyClauseCatch
+            area={selected}
+            state={state}
+            ctx={ctx}
+            runId={runId}
+            onCatch={(sp, nick, lvl) => shinyClauseCatch(selected, sp, nick, lvl)}
+          />
           <SpecialsHere areaId={selected.id} runId={runId} state={state} ctx={ctx} onChange={onChange} />
           <TrainersHere area={selected} version={state.version} gameId={ctx.dataset.gameId} state={state} runId={runId} onChange={onChange} />
           <QuestsHere area={selected} state={state} ctx={ctx} />
