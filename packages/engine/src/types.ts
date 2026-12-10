@@ -243,6 +243,10 @@ export interface RuleDef {
   /** Rules the engine can't verify are tracked, displayed, and acknowledged — never enforced */
   enforcement: 'enforced' | 'honor';
   defaultEnabled: boolean;
+  /** Toggle rules added after runs already existed: an ABSENT rule means the
+   * legacy behaviour, which is ON (never "off"). The Rules tab reads this so a
+   * legacy run shows the rule as ticked, matching what the engine applies. */
+  absentMeansOn?: boolean;
   defaultParams: Record<string, unknown>;
   hooks: RuleHook[];
 }

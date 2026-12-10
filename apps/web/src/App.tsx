@@ -219,6 +219,7 @@ function OwnerApp({ route }: { route: Route }) {
       <ErrorBoundary run={activeRun} onReset={closeRun}>
         {activeRun ? (
           <RunView
+            key={activeRun.id}
             run={activeRun}
             session={session}
             tab={route.screen === 'run' ? route.tab : 'routes'}

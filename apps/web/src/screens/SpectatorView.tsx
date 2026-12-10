@@ -26,7 +26,10 @@ export function SpectatorView({
   const [shared, setShared] = useState<SharedRun | null | 'loading'>('loading');
 
   async function refresh() {
-    setShared(await fetchSharedRun(token));
+    const next = await fetchSharedRun(token);
+    // A failed refetch (network blip) returns null too — once a run has loaded,
+    // keep showing it rather than flipping to "link revoked". Revocation shows on reload.
+    setShared((prev) => (next === null && prev !== 'loading' && prev !== null ? prev : next));
   }
 
   useEffect(() => {

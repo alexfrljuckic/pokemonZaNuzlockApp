@@ -39,6 +39,10 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
         // A Shiny Clause catch is a BONUS: it adds the Pokémon but does NOT use
         // up the area's first-encounter, so it works even in an already-resolved
         // area and never blocks the normal encounter.
+        // A second resolution of an already-resolved area (a double-tap, or two
+        // devices' events merged) is ignored — first by seq wins. Re-rolling an
+        // area goes through encounter_reset, which clears the outcome first.
+        if (!ev.payload.shinyClause && state.encounterOutcomes[ev.payload.areaId]) break;
         if (!ev.payload.shinyClause) {
           state.encounterOutcomes[ev.payload.areaId] = ev.payload.outcome;
           state.encounterUsedAt[ev.payload.areaId] ??= ev.at;
@@ -88,6 +92,9 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
         // A gift/starter/fossil/static is claimed → creates a Pokémon tagged
         // with its specialId. A special counts as "claimed" iff a Pokémon with
         // that origin.specialId exists (derive from state, no separate field).
+        // A special is claimed once: a duplicate claim (double-click / merged
+        // devices) is ignored until special_reset removes the first.
+        if (Object.values(state.pokemon).some((q) => q.origin?.specialId === ev.payload.specialId)) break;
         const inPartySp = Object.values(state.pokemon).filter((q) => q.status === 'party').length;
         state.pokemon[ev.payload.pokemonId] = {
           id: ev.payload.pokemonId,
@@ -134,7 +141,12 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
       }
       case 'moved': {
         const p = state.pokemon[ev.payload.pokemonId];
-        if (p && p.status !== 'dead') p.status = ev.payload.to;
+        if (p && p.status !== 'dead') {
+          // the party holds at most 6, like the games
+          const partyFull = Object.values(state.pokemon).filter((q) => q.status === 'party').length >= 6;
+          if (ev.payload.to === 'party' && p.status !== 'party' && partyFull) break;
+          p.status = ev.payload.to;
+        }
         break;
       }
       case 'pokemon_updated': {
@@ -209,13 +221,16 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
       }
       case 'faint': {
         const p = state.pokemon[ev.payload.pokemonId];
+        const wasAlive = p != null && p.status !== 'dead';
         if (p) {
           p.status = 'dead';
           p.death = { at: ev.at, cause: ev.payload.cause, killer: ev.payload.killer, milestoneId: ev.payload.milestoneId };
         }
         // Wipe detection: no living pokemon left at all.
         const anyAlive = Object.values(state.pokemon).some((q) => q.status !== 'dead');
-        if (!anyAlive && Object.keys(state.pokemon).length > 0) {
+        // Only the faint that takes the last living mon down is a wipe — a
+        // repeat faint of an already-dead mon must not log another one.
+        if (wasAlive && !anyAlive) {
           state.wipes.push({ at: ev.at });
         }
         break;

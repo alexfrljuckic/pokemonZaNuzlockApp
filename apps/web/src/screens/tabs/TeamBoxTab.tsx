@@ -100,7 +100,7 @@ export function TeamBoxTab({
               gameId={gameId}
               onChange={onChange}
               actions={editable ? [
-                { label: 'Party', onClick: () => move(p.id, 'party') },
+                { label: 'Party', onClick: () => move(p.id, 'party'), disabled: team.length >= 6 },
                 faintAction(p),
               ] : []}
             />

@@ -75,6 +75,11 @@ export function parseRunExport(text: string): ParsedRunImport {
   // without a founding run_started the fold derives an empty ruleset — that
   // file is not a usable run
   if (sorted[0].type !== 'run_started') return fail("Export doesn't start with a run_started event.");
+  // the fold dereferences the founding ruleset unguarded (state.ruleset.rules…),
+  // so a run_started without one would white-screen every time the run opens
+  const founding = sorted[0].payload as { ruleset?: { rules?: unknown; houseRules?: unknown } };
+  if (!isPlainObject(founding.ruleset) || !isPlainObject(founding.ruleset.rules) || !Array.isArray(founding.ruleset.houseRules))
+    return fail('Export\'s run_started event has no valid ruleset.');
 
   return { gameId, version, createdAt, events: sorted };
 }

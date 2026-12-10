@@ -70,6 +70,17 @@ describe('parseRunExport', () => {
     expect(() => parseRunExport(JSON.stringify(exp))).toThrow(/run_started/);
   });
 
+  it('rejects a run_started with no usable ruleset (it would crash the fold on open)', () => {
+    for (const payload of [
+      { gameId: 'bdsp', version: 'brilliant-diamond' },
+      { gameId: 'bdsp', version: 'brilliant-diamond', ruleset: { presetId: 'x', rules: {} } }, // no houseRules
+      { gameId: 'bdsp', version: 'brilliant-diamond', ruleset: { presetId: 'x', houseRules: [] } }, // no rules
+    ]) {
+      const exp = buildRunExport(run, [{ ...events[0], payload } as unknown as RunEvent, events[1]]);
+      expect(() => parseRunExport(JSON.stringify(exp))).toThrow(/ruleset/);
+    }
+  });
+
   it('caps the event count (derive-perf DoS guard)', () => {
     // tiny filler events so the count cap fires before the byte cap
     const filler = Array.from({ length: MAX_IMPORT_EVENTS }, (_, i) => ({
