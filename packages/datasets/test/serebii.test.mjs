@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseRaidTier, parseSpawnTables, parseSpeciesGrid, parseWildTera } from '../scripts/serebii/lib/pokearth.mjs';
+import { parseRaidTier, parseSpawnTables, parseSpeciesGrid, parseSwshTables, parseWildTera } from '../scripts/serebii/lib/pokearth.mjs';
 import { defaultSlug, makeResolver } from '../scripts/serebii/lib/slugs.mjs';
 import { mergeEncounters } from '../scripts/lib/merge.mjs';
 import { text, unescapeHtml } from '../scripts/serebii/lib/html.mjs';
@@ -150,5 +150,42 @@ describe('parseRaidTier (SV Tera Raid tier page)', () => {
   it('fails loudly when a table is malformed rather than mis-pairing columns', () => {
     const broken = '<h2><a name="paldea"></a>p</h2><td class="pkmn"><a href="/pokedex-sv/pichu"><img src="/s/172.png" /></a></td>';
     expect(() => parseRaidTier(broken)).toThrow(/mismatch/);
+  });
+});
+
+describe('parseSwshTables (Sword/Shield area pages)', () => {
+  const table = (rows) => `<table class="extradextable">${rows.map((r) => `<tr>${r}</tr>`).join('')}</table>`;
+  const mons = (list) =>
+    [
+      list.map(([s, sp]) => `<td><a href="/pokedex-swsh/${s}"><img src="/swordshield/pokemon/small/${sp}.png" class="wildsprite" /></a></td>`).join(''),
+      list.map(([, , rate]) => `<td class="rate">${rate}%</td>`).join(''),
+      list.map(([, , , lv]) => `<td class="level">${lv}</td>`).join(''),
+    ];
+  const section = (title, tag = 'h3') => `<td colspan="32" class="grass"><a name="x"><${tag}>${title}</${tag}></a></td>`;
+  const bar = (label, cls) => `<td colspan="32" class="${cls}">${label}</td>`;
+
+  it('reads section (h3 or h4), version, rate and level per species', () => {
+    const html = `<h2>Wild Pok&eacute;mon</h2>` + table([section('Overworld', 'h4'), bar('Pok&eacute;mon Sword', 'lgpika'), ...mons([['skwovet', '819', 50, '3 - 6'], ['meowth', '052-g', 10, '4 - 5']])]);
+    expect(parseSwshTables(html)).toEqual([
+      { section: 'Overworld', weather: null, version: 'sword', dexSlug: 'skwovet', sprite: '819', rate: 50, level: [3, 6] },
+      { section: 'Overworld', weather: null, version: 'sword', dexSlug: 'meowth', sprite: '052-g', rate: 10, level: [4, 5] },
+    ]);
+  });
+
+  it('tracks Wild Area weather bars and resets weather on a new section', () => {
+    const html = `<h3>Wild Pok&eacute;mon</h3>` +
+      table([section('Random in Grass'), bar('Snowing', 'black'), bar('Pok&eacute;mon Shield', 'lgeevee'), ...mons([['snorunt', '361', 20, '11 - 15']])]) +
+      table([section('Fishing'), bar('Pok&eacute;mon Shield', 'lgeevee'), ...mons([['magikarp', '129', 60, '10 - 12']])]);
+    const rows = parseSwshTables(html);
+    expect(rows.map((r) => [r.section, r.weather, r.version])).toEqual([
+      ['Random in Grass', 'Snowing', 'shield'],
+      ['Fishing', null, 'shield'],
+    ]);
+  });
+
+  it('reads every Wild Pokémon section on a page and stops at trainers', () => {
+    const wild = (sp) => `<h2>Wild Pok&eacute;mon</h2>` + table([section('Overworld'), bar('Pok&eacute;mon Sword', 'lgpika'), ...mons([[sp, '001', 100, '20 - 22']])]);
+    const html = wild('rolycoly') + `<h3>Trainers</h3>` + table([...mons([['trainermon', '002', 100, '30 - 30']])]) + wild('snom');
+    expect(parseSwshTables(html).map((r) => r.dexSlug)).toEqual(['rolycoly', 'snom']);
   });
 });

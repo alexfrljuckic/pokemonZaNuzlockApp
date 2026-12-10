@@ -131,3 +131,75 @@ export function parseRaidTier(html) {
   }
   return out;
 }
+
+/**
+ * Sword/Shield area pages: sections (h3: "Overworld", "Random in Grass",
+ * "In the Water", "Fishing", …), Wild Area weather sub-sections (h3 or black
+ * bars: "Normal Weather", "Overcast", …) and per-version tables ("Pokémon
+ * Sword" / "Pokémon Shield" bars) with sprite, rate and level rows.
+ * → rows { section, weather, version, dexSlug, sprite, rate, level:[min,max] }.
+ * Only the "Wild Pokémon" part of the page is read (raid dens/trainers follow).
+ */
+const SWSH_WEATHERS = new Set(['All Weather', 'Normal Weather', 'Overcast', 'Raining', 'Thunderstorm', 'Snowing', 'Snowstorm', 'Intense Sun', 'Sandstorm', 'Fog']);
+export function parseSwshTables(html) {
+  // A page can hold several "Wild Pokémon" sections (Route 8's second one is
+  // Steamdrift Way); read each up to the next raid-den / trainer / item block.
+  const out = [];
+  for (const m of html.matchAll(/Wild Pok(?:&eacute;|é)mon<\/h[2-4]>/g)) {
+    let end = html.length;
+    for (const stop of ['Max Raid Battle Dens', '<h3>Trainers</h3>', 'Items - Sword']) {
+      const i = html.indexOf(stop, m.index);
+      if (i > m.index && i < end) end = i;
+    }
+    out.push(...parseSwshSection(html.slice(m.index, end)));
+  }
+  return out;
+}
+
+function parseSwshSection(segment) {
+  const out = [];
+  let section = null;
+  let weather = null;
+  let version = null;
+  let sprites = null;
+  let rates = null;
+  for (const [, row] of segment.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
+    // section headers are <h3> on most pages, <h4> on some (e.g. Route 2)
+    const h3 = row.match(/<h[34]>([\s\S]*?)<\/h[34]>/);
+    const bar = row.match(/<td colspan="32" class="(lgpika|lgeevee|black)">([^<]+)<\/td>/);
+    if (h3) {
+      const label = text(h3[1]);
+      if (SWSH_WEATHERS.has(label)) weather = label;
+      else {
+        section = label;
+        weather = null;
+      }
+      continue;
+    }
+    if (bar) {
+      const label = unescapeHtml(bar[2]).trim();
+      if (bar[1] === 'black') weather = label;
+      else version = label.includes('Sword') ? 'sword' : 'shield';
+      continue;
+    }
+    if (row.includes('wildsprite')) {
+      sprites = [...row.matchAll(/href="\/pokedex-swsh\/([^"]+)"><img src="[^"]*\/([^"/]+)\.png"/g)].map((m) => ({ dexSlug: m[1], sprite: m[2] }));
+      rates = null;
+      continue;
+    }
+    if (sprites && row.includes('class="rate"')) {
+      rates = [...row.matchAll(/class="rate">([^<]*)</g)].map((m) => parseFloat(m[1]));
+      continue;
+    }
+    if (sprites && row.includes('class="level"')) {
+      const levels = [...row.matchAll(/class="level">([^<]*)</g)].map((m) => m[1].split(/\s*-\s*/).map(Number));
+      sprites.forEach((s, i) => {
+        const lv = levels[i];
+        if (!lv || lv.some(Number.isNaN)) return;
+        out.push({ section, weather, version, ...s, rate: rates?.[i] ?? null, level: [lv[0], lv[1] ?? lv[0]] });
+      });
+      sprites = null;
+    }
+  }
+  return out;
+}
