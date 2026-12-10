@@ -1,5 +1,6 @@
 // Pure RunState selectors — derived reads shared by the app's views so the
 // same question is never re-implemented per screen. Engine stays pure TS.
+import { areasFor } from './rules/index.js';
 import type { Area, EncountersRevision, EngineContext, Milestone, PokemonInstance, RunEvent, RunState } from './types.js';
 
 /** Current party members. */
@@ -284,7 +285,7 @@ export function poolUpdateOffer(state: RunState, area: Area): EncountersRevision
 
 /** Every area with a pending encounter-table update for this run. */
 export function pendingPoolUpdates(state: RunState, ctx: EngineContext): { area: Area; revision: EncountersRevision }[] {
-  return ctx.dataset.areas.flatMap((area) => {
+  return areasFor(ctx.dataset, state.ruleset).flatMap((area) => {
     const revision = poolUpdateOffer(state, area);
     return revision ? [{ area, revision }] : [];
   });

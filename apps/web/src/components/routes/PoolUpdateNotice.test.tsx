@@ -66,6 +66,19 @@ describe('PoolUpdateNotice', () => {
     ]);
   });
 
+  it('does not list a Shiny Clause bonus catch, which a reroll keeps', async () => {
+    const withBonus = state({
+      pokemon: {
+        ...state().pokemon,
+        p2: { id: 'p2', species: 'pikachu', nickname: 'Sparkle', level: 20, status: 'party', shiny: true, origin: { areaId: 'lake-valor', shinyClause: true } },
+      },
+    } as Partial<RunState>);
+    const c = await render(<PoolUpdateNotice area={area} state={withBonus} runId="r" onChange={async () => {}} />);
+    await click(button(c, 'Reroll with new pool'));
+    expect(c.textContent).toContain('removes Whiskers');
+    expect(c.textContent).not.toContain('Sparkle');
+  });
+
   it('renders nothing once answered, for finished runs, or read-only views', async () => {
     for (const node of [
       <PoolUpdateNotice area={area} state={state({ poolUpdatesHandled: ['lake-valor@r1'] })} runId="r" onChange={async () => {}} />,

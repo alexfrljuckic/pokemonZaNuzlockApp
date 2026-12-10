@@ -29,7 +29,10 @@ export function ShinyClauseCatch({
 }) {
   const species = previewSpecies(area, state.version).map((e) => e.species);
   const [open, setOpen] = useState(false);
-  const [sp, setSp] = useState(species[0] ?? '');
+  const [picked, setSp] = useState('');
+  // The panel stays mounted as the player moves between areas, so a previous
+  // area's pick may not live here — fall back to this area's first species.
+  const sp = species.includes(picked) ? picked : (species[0] ?? '');
   const [nickname, setNickname] = useState('');
   const [level, setLevel] = useState('5');
 
