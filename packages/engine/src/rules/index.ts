@@ -133,9 +133,9 @@ export const RULES: Record<string, RuleDef> = {
     id: 'dlc-content',
     name: 'Playing the DLC',
     description:
-      'Show DLC content in this run: expansion areas, boss fights and one-time legendaries/gifts (SwSh: Isle of Armor + Crown Tundra). Off = base-game run; DLC areas, milestones and specials are hidden and never gate the level cap.',
+      'Show DLC content in this run: expansion areas, boss fights and one-time legendaries/gifts (SwSh: Isle of Armor + Crown Tundra; SV: The Teal Mask + The Indigo Disk). Off = base-game run; DLC areas, milestones and specials are hidden and never gate the level cap.',
     category: 'core',
-    appliesTo: ['swsh'],
+    appliesTo: ['swsh', 'sv'],
     enforcement: 'enforced',
     defaultEnabled: false,
     defaultParams: {},

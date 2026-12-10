@@ -72,9 +72,10 @@ const ev = (type: RunEvent['type'], payload: unknown): RunEvent =>
   ({ seq: ++seq, at: new Date(1700000000000 + seq * 60000).toISOString(), type, payload } as RunEvent);
 
 describe('dlc-content rule', () => {
-  it('ships in swsh rulesets (default off) and nowhere else', () => {
+  it('ships in swsh + sv rulesets (default off) and nowhere else', () => {
     expect(buildRuleset('standard', 'swsh').rules['dlc-content'].enabled).toBe(false);
     expect(buildRuleset('hardcore', 'swsh').rules['dlc-content'].enabled).toBe(false);
+    expect(buildRuleset('standard', 'sv').rules['dlc-content'].enabled).toBe(false);
     expect(buildRuleset('standard', 'bdsp').rules['dlc-content']).toBeUndefined();
   });
 
