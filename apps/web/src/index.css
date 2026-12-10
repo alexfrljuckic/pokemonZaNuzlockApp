@@ -134,6 +134,27 @@
   --highlight: #c79bff;
 }
 
+/* Pokémon X: Xerneas blue · Pokémon Y: Yveltal crimson */
+[data-theme='xy-x'] {
+  --bg: #0e1420;
+  --bg-panel: #17202f;
+  --bg-inset: #0a0f18;
+  --bg-chip: #1f2b3f;
+  --border: #2f4566;
+  --accent: #2f6fd0;
+  --highlight: #6fc6ff;
+}
+
+[data-theme='xy-y'] {
+  --bg: #170d10;
+  --bg-panel: #24141a;
+  --bg-inset: #110a0c;
+  --bg-chip: #301a21;
+  --border: #5c2a36;
+  --accent: #b8243a;
+  --highlight: #ff6b6b;
+}
+
 [data-theme='radical-red'] {
   --bg: #1c0d0d;
   --bg-panel: #2a1414;

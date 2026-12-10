@@ -17,6 +17,7 @@ node packages/datasets/scripts/build-species-lines.mjs  # regenerate generated/s
 node packages/datasets/scripts/build-za-movepools.mjs   # scrape Z-A learnsets from Serebii → generated/za-movepools.json
 node packages/datasets/scripts/build-species-data.mjs   # merges za-movepools.json into species-data.json (movesByGame.plza)
 node packages/datasets/scripts/serebii/build.mjs <pla|sv> [--fetch] [--write]  # rebuild wild encounters from Serebii pokearth (merge-safe; see scripts/serebii/README.md)
+node packages/datasets/scripts/pokeapi/build-encounters.mjs <xy> [--write|--check]  # wild encounters from PokeAPI for Gen 1-7 games (merge-safe, cached)
 ```
 
 CI (`.github/workflows/ci.yml`) runs tests + dataset validation on every push/PR.

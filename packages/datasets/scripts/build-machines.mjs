@@ -29,6 +29,7 @@ const MACHINE_SOURCE = {
   lgpe: 'lets-go-pikachu-lets-go-eevee',
   swsh: 'sword-shield',
   plza: 'legends-za',
+  xy: 'x-y', // direct machine data (TM01-100, HM01-07)
 };
 const CONCURRENCY = 16;
 

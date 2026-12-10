@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALT_MAPS, DATASETS, GAMES, MAP_NAME, gameName, openBossOrderFor } from './index';
+import { ALT_MAPS, DATASETS, GAME_MAPS, GAMES, MAP_NAME, gameName, openBossOrderFor } from './index';
 
 // The dataset-guard contract RunView's unsupported-run panel relies on:
 // unknown/legacy game ids must look up to undefined (and get caught by the
@@ -71,5 +71,15 @@ describe('alternate maps (Grand Underground, SV DLC regions)', () => {
     expect(ALT_MAPS.bdsp.map((m) => m.id)).toEqual(['grand-underground']);
     expect(MAP_NAME.bdsp).toBe('Sinnoh');
     expect(MAP_NAME.sv).toBe('Paldea');
+  });
+});
+
+describe('X/Y Kalos map', () => {
+  it('every box is an X/Y area and every X/Y area has a box', () => {
+    const nodes = new Set(GAME_MAPS.xy.nodes.map((n) => n.id));
+    const areas = new Set(DATASETS.xy.areas.map((a) => a.id));
+    expect([...nodes].filter((id) => !areas.has(id))).toEqual([]);
+    expect([...areas].filter((id) => !nodes.has(id))).toEqual([]);
+    expect(MAP_NAME.xy).toBe('Kalos');
   });
 });
