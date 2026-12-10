@@ -16681,6 +16681,4415 @@
           "name": "Salac Berry"
         }
       ]
+    },
+    {
+      "id": "mossui-town",
+      "name": "Mossui Town",
+      "unlockAfter": null,
+      "tags": [
+        "town",
+        "dlc:teal-mask"
+      ],
+      "encounters": []
+    },
+    {
+      "id": "kitakami-road",
+      "name": "Kitakami Road",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "ekans",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sandslash",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "mankey",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poliwag",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bellsprout",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sentret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "furret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spinarak",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pichu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "yanma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "wooper",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "slugma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poochyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mightyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "volbeat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "illumise",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "corphish",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chimecho",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "munchlax",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sewaddle",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mienfoo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "grubbin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cutiefly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "fomantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "applin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "tandemaus",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wistful-fields",
+      "name": "Wistful Fields",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "ekans",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sandshrew",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "mankey",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gastly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hoothoot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noctowl",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pichu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sudowoodo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "yanma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gligar",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "houndour",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mightyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lotad",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ralts",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kirlia",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nosepass",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "volbeat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "illumise",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spoink",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "luxio",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bronzor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bonsly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gible",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "munchlax",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "timburr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gurdurr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sewaddle",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swadloon",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "leavanny",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "petilil",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mienfoo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pawniard",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vullaby",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "grubbin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "charjabug",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "oricorio-sensu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cutiefly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ribombee",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mudbray",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "jangmo-o",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "skwovet",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hatenna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "morpeko-full-belly",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "tandemaus",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bombirdier",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "orthworm",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mossfell-confluence",
+      "name": "Mossfell Confluence",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "ekans",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "arbok",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poliwag",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bellsprout",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "weepinbell",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gastly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gengar",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sentret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "furret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hoothoot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noctowl",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spinarak",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ariados",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "yanma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "wooper",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "heracross",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swinub",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "stantler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "seedot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nuzleaf",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ralts",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "surskit",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "masquerain",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "volbeat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "illumise",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "barboach",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "corphish",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kricketot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kricketune",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pachirisu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "timburr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gurdurr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sewaddle",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swadloon",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "leavanny",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "petilil",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ducklett",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noibat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cutiefly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ribombee",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "fomantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hakamo-o",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "skwovet",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chewtle",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "applin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "flapple",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "appletun",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toedscool",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poltchageist",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple-hills",
+      "name": "Apple Hills",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "ekans",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "mankey",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bellsprout",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gastly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sentret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "furret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spinarak",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pichu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poochyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lotad",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "volbeat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "illumise",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bonsly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "munchlax",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "timburr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sewaddle",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mienfoo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noibat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "grubbin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "fomantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "salandit",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "applin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hatenna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "morpeko-full-belly",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "tandemaus",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "orthworm",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poltchageist",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kitakami-hall",
+      "name": "Kitakami Hall",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "clefairy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "sentret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "furret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hoothoot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spinarak",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cleffa",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "heracross",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swinub",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "stantler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "seedot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ralts",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kricketot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kricketune",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pachirisu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "petilil",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noibat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "fomantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "skwovet",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toedscool",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loyalty-plaza",
+      "name": "Loyalty Plaza",
+      "unlockAfter": null,
+      "tags": [
+        "town",
+        "dlc:teal-mask"
+      ],
+      "encounters": []
+    },
+    {
+      "id": "oni-mountain",
+      "name": "Oni Mountain",
+      "unlockAfter": null,
+      "tags": [
+        "mountain",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "ekans",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sandshrew",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "sandslash",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "clefairy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "mankey",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gastly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "koffing",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hoothoot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noctowl",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pichu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cleffa",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sudowoodo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "yanma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "wooper",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "dunsparce",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gligar",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "heracross",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sneasel",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "slugma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swinub",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndour",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndoom",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "stantler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poochyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mightyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lotad",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "seedot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nuzleaf",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ralts",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kirlia",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "surskit",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "masquerain",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nosepass",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spoink",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "barboach",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "whiscash",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "feebas",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "duskull",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chimecho",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "snorunt",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "staraptor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kricketot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kricketune",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "luxio",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pachirisu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chingling",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bronzor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bronzong",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bonsly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gible",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gabite",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "munchlax",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lucario",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "timburr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ducklett",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "tynamo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "litwick",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mienfoo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pawniard",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vullaby",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "carbink",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "goomy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noibat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "grubbin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "charjabug",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lycanroc-midday",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lycanroc-midnight",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "fomantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "salandit",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mimikyu-disguised",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hakamo-o",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "greedent",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cramorant",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "arrokuda",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "barraskewda",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hatenna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "indeedee-male",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "morpeko-full-belly",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "tandemaus",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toedscool",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bombirdier",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "orthworm",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "glimmet",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "glimmora",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "dudunsparce",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poltchageist",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dreaded-den",
+      "name": "Dreaded Den",
+      "unlockAfter": null,
+      "tags": [
+        "cave",
+        "dlc:teal-mask"
+      ],
+      "encounters": []
+    },
+    {
+      "id": "fellhorn-gorge",
+      "name": "Fellhorn Gorge",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "ekans",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "arbok",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "poliwag",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hoothoot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noctowl",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spinarak",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ariados",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "wooper",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gligar",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "heracross",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndour",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndoom",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "seedot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nuzleaf",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "volbeat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "illumise",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "barboach",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "whiscash",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "corphish",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "crawdaunt",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "duskull",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "staraptor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "luxio",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "luxray",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bronzor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lucario",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gallade",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "timburr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gurdurr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ducklett",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swanna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pawniard",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vullaby",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "goomy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noibat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "grubbin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "charjabug",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lycanroc-midday",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lycanroc-midnight",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "greedent",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chewtle",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "drednaw",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cramorant",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "arrokuda",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "barraskewda",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toedscool",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bombirdier",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paradise-barrens",
+      "name": "Paradise Barrens",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sandshrew",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "sandslash",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "mankey",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gastly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hoothoot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noctowl",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sudowoodo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "yanma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gligar",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "houndour",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndoom",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poochyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mightyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lotad",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "seedot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nuzleaf",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ralts",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kirlia",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "surskit",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nosepass",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spoink",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "luxio",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bronzor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bonsly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gible",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "munchlax",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "timburr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gurdurr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "petilil",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mienfoo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vullaby",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "grubbin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "charjabug",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cutiefly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mudbray",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "fomantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "jangmo-o",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "skwovet",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cramorant",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "hatenna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "indeedee-male",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "morpeko-full-belly",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "tandemaus",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bombirdier",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "orthworm",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crystal-pool",
+      "name": "Crystal Pool",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "ekans",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "clefairy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "koffing",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pichu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cleffa",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "yanma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "dunsparce",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "slugma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndour",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndoom",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "barboach",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "feebas",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "duskull",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chimecho",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chingling",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bronzor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gible",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gabite",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "timburr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "litwick",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "carbink",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "trevenant",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noibat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "salandit",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "arrokuda",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hatenna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "glimmet",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "glimmora",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chilling-waterhead",
+      "name": "Chilling Waterhead",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "wooper",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "dunsparce",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sneasel",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swinub",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "piloswine",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndour",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndoom",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spoink",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "duskull",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "snorunt",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chingling",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bronzor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "tynamo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mienfoo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "carbink",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "goomy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mimikyu-disguised",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "arrokuda",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "barraskewda",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "dudunsparce",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timeless-woods",
+      "name": "Timeless Woods",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "mankey",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "primeape",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "snorlax",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hoothoot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noctowl",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spinarak",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ariados",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sudowoodo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "yanma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "wooper",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "dunsparce",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gligar",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "sneasel",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "stantler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poochyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mightyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lotad",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "seedot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nuzleaf",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ralts",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kirlia",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gardevoir",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "surskit",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "volbeat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "illumise",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "duskull",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "dusclops",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "luxio",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "luxray",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pachirisu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "munchlax",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lucario",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gallade",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "basculin-white-striped",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "eelektrik",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "litwick",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lampent",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pawniard",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bisharp",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "goomy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sliggoo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "phantump",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "trevenant",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "grubbin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "charjabug",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "fomantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lurantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mimikyu-disguised",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "greedent",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chewtle",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "drednaw",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cramorant",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "hatenna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hattrem",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hatterene",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "impidimp",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "morgrem",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "grimmsnarl",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "indeedee-male",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toedscool",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toedscruel",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bombirdier",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "annihilape",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "dudunsparce",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kingambit",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infernal-pass",
+      "name": "Infernal Pass",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "clefairy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "koffing",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pichu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cleffa",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "yanma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "slugma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndour",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndoom",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lotad",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spoink",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "duskull",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chimecho",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chingling",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bronzor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "timburr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "litwick",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lampent",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vullaby",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mimikyu-disguised",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hatenna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "glimmet",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kitakami-wilds",
+      "name": "Kitakami Wilds",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sandshrew",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "sandslash",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "mankey",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "primeape",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hoothoot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noctowl",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spinarak",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ariados",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sudowoodo",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "yanma",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "wooper",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gligar",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "heracross",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndour",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "houndoom",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "stantler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poochyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mightyena",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lotad",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "seedot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nuzleaf",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ralts",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kirlia",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gardevoir",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "surskit",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "masquerain",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nosepass",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "volbeat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "illumise",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "whiscash",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "duskull",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "dusclops",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "staraptor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "luxio",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "luxray",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pachirisu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bronzor",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "munchlax",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lucario",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "gallade",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "timburr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ducklett",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swanna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "eelektrik",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "litwick",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pawniard",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vullaby",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "phantump",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "trevenant",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noibat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "grubbin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "charjabug",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vikavolt",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lycanroc-midday",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lycanroc-midnight",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "fomantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lurantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "mimikyu-disguised",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "jangmo-o",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hakamo-o",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "greedent",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "chewtle",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "drednaw",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "applin",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cramorant",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "arrokuda",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hatenna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hattrem",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "impidimp",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "morgrem",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "indeedee-male",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "tandemaus",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toedscool",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toedscruel",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bombirdier",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "orthworm",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "annihilape",
+          "methods": [
+            "walk"
+          ]
+        }
+      ]
     }
   ],
   "specials": [
@@ -16781,6 +21190,42 @@
       "type": "trade",
       "species": "wooper",
       "area": "cascarrafa"
+    },
+    {
+      "id": "ogerpon",
+      "type": "gift",
+      "species": "ogerpon",
+      "area": "oni-mountain",
+      "conditions": {
+        "dlc": true
+      }
+    },
+    {
+      "id": "okidogi",
+      "type": "static",
+      "species": "okidogi",
+      "area": "loyalty-plaza",
+      "conditions": {
+        "dlc": true
+      }
+    },
+    {
+      "id": "munkidori",
+      "type": "static",
+      "species": "munkidori",
+      "area": "loyalty-plaza",
+      "conditions": {
+        "dlc": true
+      }
+    },
+    {
+      "id": "fezandipiti",
+      "type": "static",
+      "species": "fezandipiti",
+      "area": "loyalty-plaza",
+      "conditions": {
+        "dlc": true
+      }
     }
   ],
   "milestones": [

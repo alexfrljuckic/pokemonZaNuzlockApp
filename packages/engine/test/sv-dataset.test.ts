@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { milestonesFor, type GameDataset } from '../src/index.js';
+import { areasFor, buildRuleset, milestonesFor, type GameDataset } from '../src/index.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dataset = JSON.parse(
@@ -88,5 +88,35 @@ describe('SV dataset', () => {
     expect(aceFor('sprigatito')).toBe('quaquaval'); // grass starter → water ace
     expect(aceFor('fuecoco')).toBe('meowscarada'); // fire starter → grass ace
     expect(aceFor('quaxly')).toBe('skeledirge'); // water starter → fire ace
+  });
+
+  it('gates DLC (Teal Mask / Kitakami) areas + legendaries behind dlc-content', () => {
+    const kitakami = ['kitakami-wilds', 'oni-mountain', 'mossui-town', 'loyalty-plaza'];
+    // tagged dlc:teal-mask in the raw dataset
+    for (const id of kitakami) {
+      const a = dataset.areas.find((x) => x.id === id)!;
+      expect(a, `area ${id} should exist`).toBeTruthy();
+      expect(a.tags).toContain('dlc:teal-mask');
+    }
+    // base-game run (dlc-content off by default) hides them; the DLC on shows them
+    const base = buildRuleset('standard', 'sv');
+    const off = areasFor(dataset, base).map((a) => a.id);
+    for (const id of kitakami) expect(off).not.toContain(id);
+    // Paldea stays visible either way
+    expect(off).toContain('south-province-area-one');
+
+    const withDlc = { ...base, rules: { ...base.rules, 'dlc-content': { enabled: true, params: {} } } };
+    const on = areasFor(dataset, withDlc).map((a) => a.id);
+    for (const id of kitakami) expect(on).toContain(id);
+
+    // the Loyal Three + Ogerpon are dlc-gated specials
+    const legendaries = ['ogerpon', 'okidogi', 'munkidori', 'fezandipiti'];
+    for (const id of legendaries) {
+      const s = (dataset as { specials: Array<{ id: string; conditions?: { dlc?: boolean } }> }).specials.find(
+        (x) => x.id === id,
+      )!;
+      expect(s, `special ${id} should exist`).toBeTruthy();
+      expect(s.conditions?.dlc).toBe(true);
+    }
   });
 });
