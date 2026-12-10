@@ -112,7 +112,7 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
           if (p.origin?.specialId !== ev.payload.specialId) continue;
           delete state.pokemon[id];
           const areaId = p.origin.areaId;
-          if (areaId && !Object.values(state.pokemon).some((q) => q.origin?.areaId === areaId)) {
+          if (areaId && !Object.values(state.pokemon).some((q) => usesAreaEncounter(q, areaId))) {
             delete state.encounterOutcomes[areaId];
             delete state.encounterUsedAt[areaId];
           }
@@ -297,6 +297,12 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
   return state;
 }
 
+/** Whether a Pokémon's origin consumed the area's first encounter. Shiny Clause
+ * bonus catches share the areaId but never use the encounter. */
+function usesAreaEncounter(p: { origin?: { areaId?: string; shinyClause?: boolean } }, areaId: string): boolean {
+  return p.origin?.areaId === areaId && !p.origin.shinyClause;
+}
+
 function resetArea(state: RunState, areaId: string) {
   delete state.encounterOutcomes[areaId];
   delete state.encounterRolls[areaId];
@@ -304,6 +310,6 @@ function resetArea(state: RunState, areaId: string) {
   for (const [id, p] of Object.entries(state.pokemon)) {
     // Keep Shiny Clause bonus catches — they didn't use the area's encounter,
     // so resetting that encounter shouldn't delete them.
-    if (p.origin?.areaId === areaId && !p.origin?.shinyClause) delete state.pokemon[id];
+    if (usesAreaEncounter(p, areaId)) delete state.pokemon[id];
   }
 }

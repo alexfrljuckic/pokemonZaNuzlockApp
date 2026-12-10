@@ -263,7 +263,7 @@ export function EncounterForm({
   const [shiny, setShiny] = useState(false);
 
   return (
-    <div className={`encounter-form${preview ? ' encounter-form-preview' : ''}`}>
+    <div className="encounter-form">
       <p className="encounter-hint">{preview ? 'Possible encounters here:' : 'Tap what you encountered:'}</p>
       {showTimeLegend && (
         <div className="encounter-legend" aria-label="Time-of-day key">

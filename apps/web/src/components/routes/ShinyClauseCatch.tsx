@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Area, EngineContext, RunState } from '@nuzlocke/engine';
+import { previewSpecies } from '../../lib/previewSpecies';
 import { typesFor } from '../../lib/speciesData';
 import { CatchFields, clampLevel } from '../CatchFields';
 import { SpriteImg } from '../SpriteImg';
@@ -26,15 +27,12 @@ export function ShinyClauseCatch({
   runId?: string;
   onCatch: (species: string, nickname: string, level: number) => void;
 }) {
-  const species = [
-    ...new Set(
-      area.encounters
-        .filter((e) => !e.conditions?.version || e.conditions.version.includes(state.version))
-        .map((e) => e.species),
-    ),
-  ];
+  const species = previewSpecies(area, state.version).map((e) => e.species);
   const [open, setOpen] = useState(false);
-  const [sp, setSp] = useState(species[0] ?? '');
+  const [picked, setSp] = useState('');
+  // The panel stays mounted as the player moves between areas, so a previous
+  // area's pick may not live here — fall back to this area's first species.
+  const sp = species.includes(picked) ? picked : (species[0] ?? '');
   const [nickname, setNickname] = useState('');
   const [level, setLevel] = useState('5');
 

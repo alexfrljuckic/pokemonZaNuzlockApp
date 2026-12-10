@@ -22,7 +22,7 @@ export function PoolUpdateNotice({
   if (!rev || !runId || !onChange) return null;
 
   const outcome = state.encounterOutcomes[area.id];
-  const caught = Object.values(state.pokemon).filter((p) => p.origin?.areaId === area.id);
+  const caught = Object.values(state.pokemon).filter((p) => p.origin?.areaId === area.id && !p.origin.shinyClause);
 
   async function answer(reroll: boolean) {
     await appendEvent(runId!, {

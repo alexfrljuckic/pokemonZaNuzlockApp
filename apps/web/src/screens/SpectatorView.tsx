@@ -102,7 +102,7 @@ function SpectatorRun({
       <nav className="tabs" role="tablist" aria-label="Run sections">
         {TAB_SLUGS.filter(
           (slug) =>
-            (slug !== 'trainers' || trainerList(ctx, state.version).length > 0) &&
+            (slug !== 'trainers' || trainerList(ctx, state.version, state.ruleset).length > 0) &&
             (slug !== 'quests' || (ctx.dataset.quests?.length ?? 0) > 0),
         ).map((slug) => (
           <button

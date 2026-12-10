@@ -72,29 +72,21 @@ export function describeEvent(
         tone: 'catch',
       };
     }
-    case 'pokemon_evolved': {
+    case 'pokemon_evolved':
+    case 'pokemon_devolved': {
+      // evolved: the state map holds the POST-evolution species; the event carries the target.
+      // devolved: a caught mon stepped down to a pre-evolution (no in-run evolution to
+      // pair with, so — unlike an un-evolve — it IS shown, otherwise the catch
+      // event would name a species the mon no longer is).
+      const verb = event.type === 'pokemon_evolved' ? 'evolved' : 'devolved';
       const p = pokemon?.[event.payload.pokemonId];
-      // the state map holds the POST-evolution species; the event carries the target
-      const who = p && p.nickname !== p.species ? `${p.nickname}` : 'A Pokémon';
+      const who = p && p.nickname !== p.species ? p.nickname : null;
       return {
         key: `${event.seq}`,
-        text: `${who === 'A Pokémon' ? 'Evolved into' : `${who} evolved into`} ${event.payload.toSpecies}`,
+        text: `${who ? `${who} ${verb}` : verb === 'evolved' ? 'Evolved' : 'Devolved'} into ${event.payload.toSpecies}`,
         species: event.payload.toSpecies,
         // neutral, not 'catch': the Catches timeline filter must mean actual
         // catches, and evolutions land under Misc
-        tone: 'neutral',
-      };
-    }
-    case 'pokemon_devolved': {
-      // A caught mon stepped down to a pre-evolution (no in-run evolution to
-      // pair with, so — unlike an un-evolve — it IS shown, otherwise the catch
-      // event would name a species the mon no longer is).
-      const p = pokemon?.[event.payload.pokemonId];
-      const who = p && p.nickname !== p.species ? `${p.nickname}` : 'A Pokémon';
-      return {
-        key: `${event.seq}`,
-        text: `${who === 'A Pokémon' ? 'Devolved into' : `${who} devolved into`} ${event.payload.toSpecies}`,
-        species: event.payload.toSpecies,
         tone: 'neutral',
       };
     }

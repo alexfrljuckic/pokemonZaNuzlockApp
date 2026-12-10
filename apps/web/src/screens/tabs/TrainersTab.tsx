@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import type { Area, AreaTrainer, EngineContext, MilestoneRosterMember, RunState } from '@nuzlocke/engine';
+import { areasFor } from '@nuzlocke/engine';
+import type { Area, AreaTrainer, EngineContext, MilestoneRosterMember, Ruleset, RunState } from '@nuzlocke/engine';
 import { appendEvent } from '../../lib/db';
 import { trainerKey } from '../../lib/openTrainer';
 import { trainerSpriteKeyFor } from '../../lib/sprites';
@@ -18,9 +19,10 @@ export type TrainerListEntry = { area: Area; t: AreaTrainer; index: number; ace:
  * Ties keep dataset order (area, then trainer). Each card names its area. Same
  * card format as Boss Fights. Area trainers never gate the level cap; marking
  * one defeated writes the same trainer_battled / trainer_reset events the
- * Routes rows do. */
-export function trainerList(ctx: EngineContext, version: string): TrainerListEntry[] {
-  return ctx.dataset.areas
+ * Routes rows do. Pass the run's ruleset so DLC-region trainers respect the
+ * 'dlc-content' toggle (a base-game run never lists them). */
+export function trainerList(ctx: EngineContext, version: string, ruleset?: Ruleset): TrainerListEntry[] {
+  return areasFor(ctx.dataset, ruleset)
     .flatMap((area, areaOrder) =>
       (area.trainers ?? [])
         .map((t, index) => ({ area, t, index, ace: aceLevel(t), areaOrder }))
@@ -46,7 +48,7 @@ export function TrainersTab({
   focusKey?: string | null;
 }) {
   const editable = runId != null && onChange != null;
-  const list = trainerList(ctx, state.version);
+  const list = trainerList(ctx, state.version, state.ruleset);
   const total = list.length;
   const battled = (key: string) => state.trainersBattled.includes(key);
   const battledCount = list.filter(({ area, index }) => battled(trainerKey(area.id, index))).length;
