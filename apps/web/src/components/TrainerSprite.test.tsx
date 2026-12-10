@@ -29,10 +29,13 @@ describe('TrainerSprite', () => {
 
   it('falls back to the generic silhouette when the image errors', async () => {
     const c = await render(<TrainerSprite trainerKey="doesnotexist" size={44} />);
-    const img = c.querySelector('img')!;
-    await act(async () => {
-      img.dispatchEvent(new Event('error'));
-    });
+    // fails via the same-origin proxy, then via the direct CDN fallback
+    for (let i = 0; i < 2; i++) {
+      const img = c.querySelector('img')!;
+      await act(async () => {
+        img.dispatchEvent(new Event('error'));
+      });
+    }
     // The <img> is gone, replaced by an inline SVG that still occupies the slot.
     expect(c.querySelector('img')).toBeNull();
     const svg = c.querySelector('svg');

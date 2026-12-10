@@ -29,10 +29,13 @@ describe('ItemSprite', () => {
 
   it('falls back to "@ name" text when the icon fails to load', async () => {
     const container = await render(<ItemSprite item="made-up-item" />);
-    const img = container.querySelector('img.item-sprite') as HTMLImageElement;
-    await act(async () => {
-      img.dispatchEvent(new Event('error'));
-    });
+    // fails via the same-origin proxy, then via the direct CDN fallback
+    for (let i = 0; i < 2; i++) {
+      const img = container.querySelector('img.item-sprite') as HTMLImageElement;
+      await act(async () => {
+        img.dispatchEvent(new Event('error'));
+      });
+    }
     expect(container.querySelector('img.item-sprite')).toBeNull();
     expect(container.querySelector('.item-sprite-fallback')?.textContent).toBe('@ made up item');
   });

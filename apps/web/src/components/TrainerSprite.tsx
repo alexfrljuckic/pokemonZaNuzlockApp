@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { isKnownMissing, markMissing } from '../lib/missingImages';
-import { trainerSpriteUrl } from '../lib/sprites';
+import { noteSpriteLoaded, spriteSources, trainerSpritePath } from '../lib/sprites';
 
 /** Neutral trainer silhouette shown when the real Showdown sprite can't be
  * resolved or fails to load. Inline + themeable (uses currentColor) so it
@@ -33,11 +33,11 @@ function GenericTrainerSprite({ size, className }: { size: number; className?: s
  * could also 404) and can't re-trigger onError, so there's no error loop. */
 export function TrainerSprite({ trainerKey, size = 56, className }: { trainerKey: string; size?: number; className?: string }) {
   const [, rerender] = useState(0);
-  const url = trainerKey ? trainerSpriteUrl(trainerKey) : null;
-
   // A sprite that already failed this page load is never requested again; a new
   // key is judged on its own URL, so no reset-on-change effect is needed.
-  if (url === null || isKnownMissing(url)) {
+  const url = trainerKey ? (spriteSources(trainerSpritePath(trainerKey)).find((u) => !isKnownMissing(u)) ?? null) : null;
+
+  if (url === null) {
     return <GenericTrainerSprite size={size} className={className} />;
   }
 
@@ -48,6 +48,7 @@ export function TrainerSprite({ trainerKey, size = 56, className }: { trainerKey
       alt=""
       height={size}
       loading="lazy"
+      onLoad={() => noteSpriteLoaded(url)}
       onError={() => {
         markMissing(url);
         rerender((n) => n + 1);

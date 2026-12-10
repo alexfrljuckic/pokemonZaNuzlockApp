@@ -12,12 +12,20 @@ declare const process: { env: Record<string, string | undefined> };
 // emit a stray empty chunk.
 const SYNC_ON = process.env.VITE_SYNC_ENABLED === 'true';
 
+// Sprites are requested same-origin at /sprites/… (see lib/sprites.ts). In
+// production vercel.json rewrites that to Showdown; locally Vite proxies it.
+const SPRITE_PROXY = {
+  '/sprites': { target: 'https://play.pokemonshowdown.com', changeOrigin: true },
+};
+
 export default defineConfig({
   server: {
     // Honor a harness-assigned port (PORT env) so multiple dev servers can
     // coexist; fall back to Vite's default 5173 for normal local dev.
     port: Number(process.env.PORT) || 5173,
+    proxy: SPRITE_PROXY,
   },
+  preview: { proxy: SPRITE_PROXY },
   plugins: [
     react(),
     VitePWA({
@@ -39,6 +47,21 @@ export default defineConfig({
         // is local-first — species data must precache for offline — so
         // raise the cap rather than dropping the asset.
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+        // Sprites: fetch each one ONCE per device, then serve from the cache
+        // (offline too). Only same-origin /sprites/ responses — real, small
+        // entries; direct cross-origin fallbacks stay out (they'd be opaque).
+        // Only 200s are kept, so a missing sprite is never cached as an error.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/sprites/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'sprites',
+              expiration: { maxEntries: 4000, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
       },
     }),
   ],
