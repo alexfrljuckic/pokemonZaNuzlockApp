@@ -129,4 +129,77 @@ describe('SV dataset', () => {
       expect(s.conditions?.dlc).toBe(true);
     }
   });
+
+  it('gates the Indigo Disk bosses behind dlc-content and orders them after the base game', () => {
+    const dlcIds = [
+      'dlc-e4-crispin',
+      'dlc-e4-amarys',
+      'dlc-e4-drayton',
+      'dlc-e4-lacey',
+      'dlc-champion-kieran',
+      'dlc-terapagos-underdepths',
+    ];
+    const base = buildRuleset('standard', 'sv'); // dlc-content off by default
+    const withDlc = { ...base, rules: { ...base.rules, 'dlc-content': { enabled: true, params: {} } } };
+
+    const off = milestonesFor(dataset, 'scarlet', base).map((m) => m.id);
+    const on = milestonesFor(dataset, 'scarlet', withDlc).map((m) => m.id);
+    for (const id of dlcIds) {
+      expect(off, `${id} must be hidden in a base-game run`).not.toContain(id);
+      expect(on, `${id} must show with DLC on`).toContain(id);
+    }
+    // the DLC adds exactly these milestones — nothing else leaks in or out
+    expect(on.filter((id) => !off.includes(id)).sort()).toEqual([...dlcIds].sort());
+    // both versions see the same DLC bosses (none are version-split)
+    expect(milestonesFor(dataset, 'violet', withDlc).length).toBe(on.length);
+
+    // ordered after every base-game milestone, ace level climbing E4 -> champion -> Terapagos
+    const byId = new Map(dataset.milestones.map((m) => [m.id, m]));
+    const baseMaxOrder = Math.max(...dataset.milestones.filter((m) => !dlcIds.includes(m.id)).map((m) => m.order));
+    for (const id of dlcIds) expect(byId.get(id)!.order).toBeGreaterThan(baseMaxOrder);
+    const ace = (id: string) => byId.get(id)!.aceLevel as number;
+    const e4Aces = dlcIds.slice(0, 4).map(ace);
+    expect(Math.max(...e4Aces)).toBeLessThanOrEqual(ace('dlc-champion-kieran'));
+    expect(ace('dlc-champion-kieran')).toBeLessThan(ace('dlc-terapagos-underdepths'));
+  });
+
+  it('records the BB Elite Four ace Tera types (Steel / Fire / Dragon / Fairy)', () => {
+    const ms = dataset.milestones as MilestoneRaw[];
+    const aceTera = (id: string) => {
+      const r = ms.find((m) => m.id === id)!.roster!;
+      return r.reduce((a, b) => (b.level > a.level ? b : a)).teraType;
+    };
+    expect(aceTera('dlc-e4-amarys')).toBe('steel');
+    expect(aceTera('dlc-e4-crispin')).toBe('fire');
+    expect(aceTera('dlc-e4-drayton')).toBe('dragon');
+    expect(aceTera('dlc-e4-lacey')).toBe('fairy');
+    // Crispin's Rotom is the Heat appliance form, not a regional "Hisui" form (none exists)
+    const crispin = ms.find((m) => m.id === 'dlc-e4-crispin')!.roster!;
+    expect(crispin.some((p) => p.species === 'rotom-heat')).toBe(true);
+  });
+
+  it('carries fixed-level Terarium trainers; Kitakami trainers are deliberately omitted', () => {
+    type TrainerArea = { id: string; tags: string[]; trainers?: Array<{ team: Array<{ level: number }> }> };
+    const areas = dataset.areas as unknown as TrainerArea[];
+
+    // Indigo Disk trainers sit at fixed endgame levels (above the base game's top ace)
+    const terarium = areas.filter((a) => a.tags.includes('dlc:indigo-disk') && a.trainers?.length);
+    expect(terarium.length).toBeGreaterThan(0);
+    const baseTopAce = Math.max(
+      ...(dataset.milestones as Array<{ aceLevel: number; conditions?: { dlc?: boolean } }>)
+        .filter((m) => !m.conditions?.dlc)
+        .map((m) => m.aceLevel),
+    );
+    for (const a of terarium) {
+      for (const t of a.trainers!) for (const p of t.team) expect(p.level, a.id).toBeGreaterThan(baseTopAce - 10);
+    }
+
+    // The Teal Mask's levels SCALE with base-game story progress (Lv ~12 early access vs ~60+ after
+    // the story) and Serebii publishes only one set per ordinary trainer, so Kitakami trainers are
+    // left out rather than shown at a level that is wrong for most players. If scaled levels get
+    // modelled later, replace this assertion with that model's own invariants.
+    const kitakami = areas.filter((a) => a.tags.includes('dlc:teal-mask'));
+    expect(kitakami.length).toBeGreaterThan(0);
+    for (const a of kitakami) expect(a.trainers ?? [], a.id).toEqual([]);
+  });
 });

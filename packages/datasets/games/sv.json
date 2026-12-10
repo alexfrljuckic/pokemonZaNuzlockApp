@@ -21099,7 +21099,27 @@
         "town",
         "dlc:indigo-disk"
       ],
-      "encounters": []
+      "encounters": [],
+      "trainers": [
+        {
+          "name": "Lacey",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "plusle",
+              "level": 70
+            },
+            {
+              "species": "minun",
+              "level": 70
+            },
+            {
+              "species": "excadrill",
+              "level": 72
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "central-plaza",
@@ -21109,7 +21129,32 @@
         "town",
         "dlc:indigo-disk"
       ],
-      "encounters": []
+      "encounters": [],
+      "trainers": [
+        {
+          "name": "Carmine",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "mightyena",
+              "level": 74
+            },
+            {
+              "species": "toucannon",
+              "level": 74
+            },
+            {
+              "species": "scrafty",
+              "level": 74
+            },
+            {
+              "species": "sinistcha",
+              "level": 75,
+              "heldItem": "Occa Berry"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "savanna-biome",
@@ -21424,6 +21469,324 @@
           "species": "farigiraf",
           "methods": [
             "walk"
+          ]
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Carmela",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "pyroar",
+              "level": 75
+            },
+            {
+              "species": "pyroar",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Julienne",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "camerupt",
+              "level": 75
+            },
+            {
+              "species": "eelektross",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Roux",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "torkoal",
+              "level": 75
+            },
+            {
+              "species": "bellossom",
+              "level": 75
+            },
+            {
+              "species": "vileplume",
+              "level": 75
+            },
+            {
+              "species": "magmar",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Crispin",
+          "class": "BB League Elite Four",
+          "team": [
+            {
+              "species": "rotom-heat",
+              "level": 77,
+              "heldItem": "Rocky Helmet"
+            },
+            {
+              "species": "talonflame",
+              "level": 77,
+              "heldItem": "Focus Sash"
+            },
+            {
+              "species": "exeggutor",
+              "level": 78,
+              "heldItem": "Sitrus Berry"
+            },
+            {
+              "species": "camerupt",
+              "level": 78,
+              "heldItem": "Expert Belt"
+            },
+            {
+              "species": "magmortar",
+              "level": 78,
+              "heldItem": "Passho Berry"
+            },
+            {
+              "species": "blaziken",
+              "level": 79,
+              "heldItem": "Assault Vest"
+            }
+          ]
+        },
+        {
+          "name": "Imani",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "exeggutor",
+              "level": 75
+            },
+            {
+              "species": "dodrio",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Riley",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "alcremie",
+              "level": 75
+            },
+            {
+              "species": "rabsca",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Sophie",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "blissey",
+              "level": 74,
+              "heldItem": "Leftovers"
+            },
+            {
+              "species": "farigiraf",
+              "level": 75,
+              "heldItem": "Sitrus Berry"
+            },
+            {
+              "species": "araquanid",
+              "level": 75,
+              "heldItem": "Life Orb"
+            },
+            {
+              "species": "rabsca",
+              "level": 75,
+              "heldItem": "Focus Sash"
+            }
+          ]
+        },
+        {
+          "name": "Michael",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "shieldon",
+              "level": 75
+            },
+            {
+              "species": "vibrava",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Tsukasa",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "girafarig",
+              "level": 75
+            },
+            {
+              "species": "smeargle",
+              "level": 75,
+              "heldItem": "Focus Sash"
+            }
+          ]
+        },
+        {
+          "name": "Armin",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "mandibuzz",
+              "level": 75
+            },
+            {
+              "species": "vibrava",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Yuchen",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "blitzle",
+              "level": 73
+            },
+            {
+              "species": "rotom",
+              "level": 73
+            },
+            {
+              "species": "vibrava",
+              "level": 73
+            }
+          ]
+        },
+        {
+          "name": "Sarah",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "sandile",
+              "level": 74
+            },
+            {
+              "species": "krokorok",
+              "level": 74
+            },
+            {
+              "species": "krookodile",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Chloe",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "girafarig",
+              "level": 75
+            },
+            {
+              "species": "magmar",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Kanade",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "chansey",
+              "level": 75
+            },
+            {
+              "species": "tauros",
+              "level": 75,
+              "heldItem": "White Herb"
+            }
+          ]
+        },
+        {
+          "name": "Darius",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "doduo",
+              "level": 74
+            },
+            {
+              "species": "vullaby",
+              "level": 74
+            }
+          ]
+        },
+        {
+          "name": "Kashif",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "krookodile",
+              "level": 75,
+              "heldItem": "Focus Sash"
+            },
+            {
+              "species": "mandibuzz",
+              "level": 75,
+              "heldItem": "Leftovers"
+            },
+            {
+              "species": "kleavor",
+              "level": 76,
+              "heldItem": "Life Orb"
+            },
+            {
+              "species": "rhyperior",
+              "level": 76,
+              "heldItem": "Rindo Berry"
+            }
+          ]
+        },
+        {
+          "name": "Yoshiki",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "araquanid",
+              "level": 75
+            },
+            {
+              "species": "zebstrika",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Kev",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "scyther",
+              "level": 75
+            },
+            {
+              "species": "scizor",
+              "level": 75
+            }
           ]
         }
       ]
@@ -21833,6 +22196,404 @@
             "walk"
           ]
         }
+      ],
+      "trainers": [
+        {
+          "name": "Tony",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "luvdisc",
+              "level": 75
+            },
+            {
+              "species": "pikachu",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Peter",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "venomoth",
+              "level": 75
+            },
+            {
+              "species": "gothitelle",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Felicia",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "polteageist",
+              "level": 75
+            },
+            {
+              "species": "slowbro-galar",
+              "level": 75,
+              "heldItem": "Petaya Berry"
+            }
+          ]
+        },
+        {
+          "name": "Seth",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "minior-red-meteor",
+              "level": 75
+            },
+            {
+              "species": "minior-red-meteor",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Vanessa",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "cinccino",
+              "level": 75
+            },
+            {
+              "species": "krookodile",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Lacey",
+          "class": "BB League Elite Four",
+          "team": [
+            {
+              "species": "whimsicott",
+              "level": 78,
+              "heldItem": "Focus Sash"
+            },
+            {
+              "species": "granbull",
+              "level": 78,
+              "heldItem": "Expert Belt"
+            },
+            {
+              "species": "primarina",
+              "level": 79,
+              "heldItem": "Throat Spray"
+            },
+            {
+              "species": "slowbro-galar",
+              "level": 79,
+              "heldItem": "Sitrus Berry"
+            },
+            {
+              "species": "alcremie",
+              "level": 79,
+              "heldItem": "Leftovers"
+            },
+            {
+              "species": "excadrill",
+              "level": 80,
+              "heldItem": "Assault Vest"
+            }
+          ]
+        },
+        {
+          "name": "Hee",
+          "class": "League Club Yun",
+          "team": [
+            {
+              "species": "torkoal",
+              "level": 75
+            },
+            {
+              "species": "vigoroth",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Daria",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "gloom",
+              "level": 74
+            },
+            {
+              "species": "gloom",
+              "level": 74
+            },
+            {
+              "species": "vileplume",
+              "level": 74
+            }
+          ]
+        },
+        {
+          "name": "Marika",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "slowbro-galar",
+              "level": 75
+            },
+            {
+              "species": "slowking-galar",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Annie",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "talonflame",
+              "level": 75
+            },
+            {
+              "species": "toucannon",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Leo",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "diglett-alola",
+              "level": 74
+            },
+            {
+              "species": "grimer-alola",
+              "level": 74
+            },
+            {
+              "species": "exeggutor-alola",
+              "level": 74
+            }
+          ]
+        },
+        {
+          "name": "Mikkel",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "rabsca",
+              "level": 74,
+              "heldItem": "Sitrus Berry"
+            },
+            {
+              "species": "flygon",
+              "level": 75,
+              "heldItem": "Yache Berry"
+            },
+            {
+              "species": "alomomola",
+              "level": 74,
+              "heldItem": "Leftovers"
+            },
+            {
+              "species": "torkoal",
+              "level": 74,
+              "heldItem": "Chesto Berry"
+            }
+          ]
+        },
+        {
+          "name": "Pietro",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "seviper",
+              "level": 75
+            },
+            {
+              "species": "bruxish",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Ian",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "lanturn",
+              "level": 74,
+              "heldItem": "Leftovers"
+            },
+            {
+              "species": "golem-alola",
+              "level": 74,
+              "heldItem": "Focus Sash"
+            },
+            {
+              "species": "rhyperior",
+              "level": 74,
+              "heldItem": "Electric Seed"
+            },
+            {
+              "species": "eelektross",
+              "level": 74,
+              "heldItem": "Sitrus Berry"
+            }
+          ]
+        },
+        {
+          "name": "Lila",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "dugtrio-alola",
+              "level": 75
+            },
+            {
+              "species": "crabominable",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Alyssa",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "slowpoke-galar",
+              "level": 74
+            },
+            {
+              "species": "slaking",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Cia",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "dugtrio-alola",
+              "level": 74
+            },
+            {
+              "species": "exeggutor-alola",
+              "level": 74
+            },
+            {
+              "species": "sandslash-alola",
+              "level": 74
+            }
+          ]
+        },
+        {
+          "name": "Mana",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "zangoose",
+              "level": 74,
+              "heldItem": "Toxic Orb"
+            },
+            {
+              "species": "malamar",
+              "level": 74,
+              "heldItem": "Leftovers"
+            },
+            {
+              "species": "meowstic",
+              "level": 74,
+              "heldItem": "Adrenaline Orb"
+            },
+            {
+              "species": "whimsicott",
+              "level": 74,
+              "heldItem": "Grassy Seed"
+            }
+          ]
+        },
+        {
+          "name": "Max",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "oricorio-pau",
+              "level": 75
+            },
+            {
+              "species": "oricorio-pau",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Kaz",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "smeargle",
+              "level": 75
+            },
+            {
+              "species": "muk-alola",
+              "level": 75,
+              "heldItem": "Black Sludge"
+            }
+          ]
+        },
+        {
+          "name": "Satoru",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "araquanid",
+              "level": 75,
+              "heldItem": "Big Root"
+            },
+            {
+              "species": "tentacruel",
+              "level": 75,
+              "heldItem": "Black Sludge"
+            },
+            {
+              "species": "alomomola",
+              "level": 76,
+              "heldItem": "Leftovers"
+            },
+            {
+              "species": "kingdra",
+              "level": 76,
+              "heldItem": "Life Orb"
+            }
+          ]
+        },
+        {
+          "name": "Nicholo",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "tentacruel",
+              "level": 74
+            },
+            {
+              "species": "seadra",
+              "level": 74
+            },
+            {
+              "species": "bruxish",
+              "level": 74
+            }
+          ]
+        }
       ]
     },
     {
@@ -22212,6 +22973,293 @@
           "species": "kleavor",
           "methods": [
             "walk"
+          ]
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Amarys",
+          "class": "BB League Elite Four",
+          "team": [
+            {
+              "species": "skarmory",
+              "level": 78,
+              "heldItem": "Rocky Helmet"
+            },
+            {
+              "species": "dugtrio-alola",
+              "level": 78,
+              "heldItem": "Focus Sash"
+            },
+            {
+              "species": "scizor",
+              "level": 79,
+              "heldItem": "Occa Berry"
+            },
+            {
+              "species": "reuniclus",
+              "level": 79,
+              "heldItem": "Leftovers"
+            },
+            {
+              "species": "empoleon",
+              "level": 79,
+              "heldItem": "Mystic Water"
+            },
+            {
+              "species": "metagross",
+              "level": 80,
+              "heldItem": "Expert Belt"
+            }
+          ]
+        },
+        {
+          "name": "Ramona",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "hitmontop",
+              "level": 75,
+              "heldItem": "Life Orb"
+            },
+            {
+              "species": "hitmonlee",
+              "level": 75,
+              "heldItem": "Normal Gem"
+            },
+            {
+              "species": "scrafty",
+              "level": 75,
+              "heldItem": "Sitrus Berry"
+            }
+          ]
+        },
+        {
+          "name": "Chun",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "plusle",
+              "level": 75
+            },
+            {
+              "species": "minun",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Seori",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "hitmontop",
+              "level": 74
+            },
+            {
+              "species": "scrafty",
+              "level": 74
+            },
+            {
+              "species": "crabominable",
+              "level": 74
+            }
+          ]
+        },
+        {
+          "name": "Wayne",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "polteageist",
+              "level": 74
+            },
+            {
+              "species": "gothitelle",
+              "level": 74
+            },
+            {
+              "species": "golurk",
+              "level": 74
+            }
+          ]
+        },
+        {
+          "name": "Danyo",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "minior-red-meteor",
+              "level": 74,
+              "heldItem": "White Herb"
+            },
+            {
+              "species": "magnezone",
+              "level": 74,
+              "heldItem": "Air Balloon"
+            },
+            {
+              "species": "rotom-wash",
+              "level": 74,
+              "heldItem": "Sitrus Berry"
+            },
+            {
+              "species": "golurk",
+              "level": 74,
+              "heldItem": "Blunder Policy"
+            }
+          ]
+        },
+        {
+          "name": "Tsubasa",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "skarmory",
+              "level": 74,
+              "heldItem": "Sitrus Berry"
+            },
+            {
+              "species": "rampardos",
+              "level": 74,
+              "heldItem": "Life Orb"
+            },
+            {
+              "species": "scyther",
+              "level": 74,
+              "heldItem": "Focus Sash"
+            },
+            {
+              "species": "electivire",
+              "level": 74,
+              "heldItem": "Shuca Berry"
+            }
+          ]
+        },
+        {
+          "name": "Yama",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "magneton",
+              "level": 74
+            },
+            {
+              "species": "bastiodon",
+              "level": 75
+            },
+            {
+              "species": "duraludon",
+              "level": 74
+            }
+          ]
+        },
+        {
+          "name": "Anne",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "hitmonlee",
+              "level": 75
+            },
+            {
+              "species": "hitmonchan",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Dana",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "cinccino",
+              "level": 75,
+              "heldItem": "King's Rock"
+            },
+            {
+              "species": "whimsicott",
+              "level": 75,
+              "heldItem": "Occa Berry"
+            },
+            {
+              "species": "eelektross",
+              "level": 76,
+              "heldItem": "Leftovers"
+            },
+            {
+              "species": "haxorus",
+              "level": 76,
+              "heldItem": "Lum Berry"
+            }
+          ]
+        },
+        {
+          "name": "Fiona",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "sinistea",
+              "level": 75
+            },
+            {
+              "species": "milcery",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Harry",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "fraxure",
+              "level": 74
+            },
+            {
+              "species": "graveler-alola",
+              "level": 74
+            }
+          ]
+        },
+        {
+          "name": "John",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "meowstic",
+              "level": 75,
+              "heldItem": "Psychic Seed"
+            },
+            {
+              "species": "gothitelle",
+              "level": 75,
+              "heldItem": "Chesto Berry"
+            },
+            {
+              "species": "alcremie",
+              "level": 76,
+              "heldItem": "Babiri Berry"
+            },
+            {
+              "species": "reuniclus",
+              "level": 76,
+              "heldItem": "Life Orb"
+            }
+          ]
+        },
+        {
+          "name": "Art",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "rhydon",
+              "level": 75
+            },
+            {
+              "species": "electabuzz",
+              "level": 75
+            }
           ]
         }
       ]
@@ -22601,6 +23649,422 @@
           "species": "kleavor",
           "methods": [
             "walk"
+          ]
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Craig",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "rampardos",
+              "level": 68
+            },
+            {
+              "species": "bastiodon",
+              "level": 68
+            }
+          ]
+        },
+        {
+          "name": "Winter",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "dewgong",
+              "level": 68
+            },
+            {
+              "species": "sandslash-alola",
+              "level": 68
+            }
+          ]
+        },
+        {
+          "name": "Ray",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "zebstrika",
+              "level": 68
+            },
+            {
+              "species": "magnezone",
+              "level": 68
+            }
+          ]
+        },
+        {
+          "name": "Drayton",
+          "class": "BB League Elite Four",
+          "team": [
+            {
+              "species": "dragonite",
+              "level": 78,
+              "heldItem": "Yache Berry"
+            },
+            {
+              "species": "flygon",
+              "level": 78,
+              "heldItem": "Life Orb"
+            },
+            {
+              "species": "haxorus",
+              "level": 79,
+              "heldItem": "Focus Sash"
+            },
+            {
+              "species": "sceptile",
+              "level": 79,
+              "heldItem": "Weakness Policy"
+            },
+            {
+              "species": "kingdra",
+              "level": 79,
+              "heldItem": "Expert Belt"
+            },
+            {
+              "species": "archaludon",
+              "level": 80,
+              "heldItem": "Assault Vest"
+            }
+          ]
+        },
+        {
+          "name": "Eve",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "duosion",
+              "level": 74
+            },
+            {
+              "species": "qwilfish-hisui",
+              "level": 74
+            }
+          ]
+        },
+        {
+          "name": "Apinya",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "minior-red-meteor",
+              "level": 73
+            },
+            {
+              "species": "golurk",
+              "level": 73
+            },
+            {
+              "species": "minior-red-meteor",
+              "level": 73
+            },
+            {
+              "species": "minior-red-meteor",
+              "level": 73
+            }
+          ]
+        },
+        {
+          "name": "Rebeccah",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "duosion",
+              "level": 75
+            },
+            {
+              "species": "metang",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Cecelia",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "talonflame",
+              "level": 75,
+              "heldItem": "Charti Berry"
+            },
+            {
+              "species": "mandibuzz",
+              "level": 75,
+              "heldItem": "Leftovers"
+            },
+            {
+              "species": "toucannon",
+              "level": 75,
+              "heldItem": "Sitrus Berry"
+            }
+          ]
+        },
+        {
+          "name": "Cindy",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "duraludon",
+              "level": 74,
+              "heldItem": "Air Balloon"
+            },
+            {
+              "species": "galvantula",
+              "level": 75,
+              "heldItem": "Focus Sash"
+            },
+            {
+              "species": "golem-alola",
+              "level": 74,
+              "heldItem": "Sitrus Berry"
+            },
+            {
+              "species": "kingdra",
+              "level": 74,
+              "heldItem": "Life Orb"
+            }
+          ]
+        },
+        {
+          "name": "Rayford",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "qwilfish-hisui",
+              "level": 75
+            },
+            {
+              "species": "dewgong",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Sam",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "dewgong",
+              "level": 75
+            },
+            {
+              "species": "sandslash-alola",
+              "level": 75,
+              "heldItem": "Chople Berry"
+            },
+            {
+              "species": "lanturn",
+              "level": 76,
+              "heldItem": "Sitrus Berry"
+            },
+            {
+              "species": "lapras",
+              "level": 76,
+              "heldItem": "Leftovers"
+            }
+          ]
+        },
+        {
+          "name": "Alex",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "seel",
+              "level": 73
+            },
+            {
+              "species": "vulpix-alola",
+              "level": 73
+            },
+            {
+              "species": "sandshrew-alola",
+              "level": 73
+            },
+            {
+              "species": "crabominable",
+              "level": 73,
+              "heldItem": "White Herb"
+            }
+          ]
+        },
+        {
+          "name": "Hank",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "slaking",
+              "level": 75,
+              "heldItem": "Life Orb"
+            },
+            {
+              "species": "smeargle",
+              "level": 75,
+              "heldItem": "Focus Sash"
+            },
+            {
+              "species": "comfey",
+              "level": 76,
+              "heldItem": "Grassy Seed"
+            },
+            {
+              "species": "blissey",
+              "level": 76,
+              "heldItem": "Chople Berry"
+            }
+          ]
+        },
+        {
+          "name": "Marci",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "snubbull",
+              "level": 74
+            },
+            {
+              "species": "snubbull",
+              "level": 74
+            },
+            {
+              "species": "granbull",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Cathy",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "granbull",
+              "level": 73
+            },
+            {
+              "species": "granbull",
+              "level": 73
+            },
+            {
+              "species": "cinccino",
+              "level": 73
+            },
+            {
+              "species": "cinccino",
+              "level": 73
+            }
+          ]
+        },
+        {
+          "name": "Elli",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "ninetales-alola",
+              "level": 74
+            },
+            {
+              "species": "sandslash-alola",
+              "level": 74
+            },
+            {
+              "species": "crabominable",
+              "level": 74
+            }
+          ]
+        },
+        {
+          "name": "Fleur",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "meowstic",
+              "level": 75,
+              "heldItem": "Sitrus Berry"
+            },
+            {
+              "species": "magnezone",
+              "level": 75,
+              "heldItem": "Leftovers"
+            },
+            {
+              "species": "scizor",
+              "level": 75,
+              "heldItem": "Focus Sash"
+            }
+          ]
+        },
+        {
+          "name": "Theo",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "krookodile",
+              "level": 74,
+              "heldItem": "Focus Sash"
+            },
+            {
+              "species": "porygon2",
+              "level": 74,
+              "heldItem": "Sitrus Berry"
+            },
+            {
+              "species": "golurk",
+              "level": 74,
+              "heldItem": "Weakness Policy"
+            },
+            {
+              "species": "galvantula",
+              "level": 74,
+              "heldItem": "Life Orb"
+            }
+          ]
+        },
+        {
+          "name": "Soran",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "rotom",
+              "level": 75
+            },
+            {
+              "species": "golurk",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Joseph",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "metang",
+              "level": 75
+            },
+            {
+              "species": "porygon",
+              "level": 75
+            }
+          ]
+        },
+        {
+          "name": "Anthony",
+          "class": "League Club",
+          "team": [
+            {
+              "species": "ninetales-alola",
+              "level": 74
+            },
+            {
+              "species": "rotom",
+              "level": 74
+            },
+            {
+              "species": "alcremie",
+              "level": 74
+            }
           ]
         }
       ]
@@ -24765,6 +26229,423 @@
           ],
           "ability": "hadron-engine",
           "teraType": "electric"
+        }
+      ]
+    },
+    {
+      "id": "dlc-e4-crispin",
+      "name": "BB Elite Four Crispin (Fire)",
+      "type": "elite-four",
+      "order": 30,
+      "aceLevel": 79,
+      "conditions": {
+        "dlc": true
+      },
+      "roster": [
+        {
+          "species": "rotom-heat",
+          "level": 77,
+          "moves": [
+            "will-o-wisp",
+            "overheat",
+            "thunderbolt",
+            "hex"
+          ],
+          "ability": "levitate"
+        },
+        {
+          "species": "talonflame",
+          "level": 77,
+          "moves": [
+            "sunny-day",
+            "brave-bird",
+            "flare-blitz",
+            "roost"
+          ],
+          "ability": "flame-body"
+        },
+        {
+          "species": "exeggutor",
+          "level": 78,
+          "moves": [
+            "leech-seed",
+            "psyshock",
+            "protect",
+            "solar-beam"
+          ],
+          "ability": "harvest"
+        },
+        {
+          "species": "camerupt",
+          "level": 78,
+          "moves": [
+            "earth-power",
+            "heat-wave",
+            "ancient-power",
+            "zen-headbutt"
+          ],
+          "ability": "solid-rock"
+        },
+        {
+          "species": "magmortar",
+          "level": 78,
+          "moves": [
+            "psychic",
+            "thunderbolt",
+            "heat-wave",
+            "sunny-day"
+          ],
+          "ability": "flame-body"
+        },
+        {
+          "species": "blaziken",
+          "level": 79,
+          "moves": [
+            "stone-edge",
+            "focus-blast",
+            "temper-flare",
+            "shadow-claw"
+          ],
+          "ability": "speed-boost",
+          "teraType": "fire"
+        }
+      ]
+    },
+    {
+      "id": "dlc-e4-amarys",
+      "name": "BB Elite Four Amarys (Steel)",
+      "type": "elite-four",
+      "order": 31,
+      "aceLevel": 80,
+      "conditions": {
+        "dlc": true
+      },
+      "roster": [
+        {
+          "species": "skarmory",
+          "level": 78,
+          "moves": [
+            "stealth-rock",
+            "whirlwind",
+            "body-press",
+            "dual-wingbeat"
+          ],
+          "ability": "sturdy"
+        },
+        {
+          "species": "dugtrio-alola",
+          "level": 78,
+          "moves": [
+            "earthquake",
+            "sucker-punch",
+            "iron-head",
+            "stone-edge"
+          ],
+          "ability": "tangling-hair"
+        },
+        {
+          "species": "scizor",
+          "level": 79,
+          "moves": [
+            "bullet-punch",
+            "trailblaze",
+            "pounce",
+            "aerial-ace"
+          ],
+          "ability": "technician"
+        },
+        {
+          "species": "reuniclus",
+          "level": 79,
+          "moves": [
+            "trick-room",
+            "protect",
+            "energy-ball",
+            "psychic"
+          ],
+          "ability": "magic-guard"
+        },
+        {
+          "species": "empoleon",
+          "level": 79,
+          "moves": [
+            "ice-beam",
+            "hydro-pump",
+            "flash-cannon",
+            "grass-knot"
+          ],
+          "ability": "torrent"
+        },
+        {
+          "species": "metagross",
+          "level": 80,
+          "moves": [
+            "hard-press",
+            "ice-punch",
+            "zen-headbutt",
+            "brick-break"
+          ],
+          "ability": "clear-body",
+          "teraType": "steel"
+        }
+      ]
+    },
+    {
+      "id": "dlc-e4-drayton",
+      "name": "BB Elite Four Drayton (Dragon)",
+      "type": "elite-four",
+      "order": 32,
+      "aceLevel": 80,
+      "conditions": {
+        "dlc": true
+      },
+      "roster": [
+        {
+          "species": "dragonite",
+          "level": 78,
+          "moves": [
+            "extreme-speed",
+            "thunder-punch",
+            "ice-spinner",
+            "tailwind"
+          ],
+          "ability": "multiscale"
+        },
+        {
+          "species": "flygon",
+          "level": 78,
+          "moves": [
+            "earthquake",
+            "stone-edge",
+            "fire-punch",
+            "breaking-swipe"
+          ],
+          "ability": "levitate"
+        },
+        {
+          "species": "haxorus",
+          "level": 79,
+          "moves": [
+            "earthquake",
+            "breaking-swipe",
+            "iron-head",
+            "dragon-dance"
+          ],
+          "ability": "mold-breaker"
+        },
+        {
+          "species": "sceptile",
+          "level": 79,
+          "moves": [
+            "dragon-cheer",
+            "leaf-storm",
+            "x-scissor",
+            "acrobatics"
+          ],
+          "ability": "unburden"
+        },
+        {
+          "species": "kingdra",
+          "level": 79,
+          "moves": [
+            "rain-dance",
+            "ice-beam",
+            "hydro-pump",
+            "hurricane"
+          ],
+          "ability": "swift-swim"
+        },
+        {
+          "species": "archaludon",
+          "level": 80,
+          "moves": [
+            "electro-shot",
+            "dragon-pulse",
+            "flash-cannon",
+            "snarl"
+          ],
+          "ability": "stamina",
+          "teraType": "dragon"
+        }
+      ]
+    },
+    {
+      "id": "dlc-e4-lacey",
+      "name": "BB Elite Four Lacey (Fairy)",
+      "type": "elite-four",
+      "order": 33,
+      "aceLevel": 80,
+      "conditions": {
+        "dlc": true
+      },
+      "roster": [
+        {
+          "species": "whimsicott",
+          "level": 78,
+          "moves": [
+            "light-screen",
+            "tailwind",
+            "energy-ball",
+            "moonblast"
+          ],
+          "ability": "prankster"
+        },
+        {
+          "species": "granbull",
+          "level": 78,
+          "moves": [
+            "play-rough",
+            "fire-punch",
+            "ice-punch",
+            "stomping-tantrum"
+          ],
+          "ability": "intimidate"
+        },
+        {
+          "species": "primarina",
+          "level": 79,
+          "moves": [
+            "hyper-voice",
+            "moonblast",
+            "ice-beam",
+            "shadow-ball"
+          ],
+          "ability": "liquid-voice"
+        },
+        {
+          "species": "slowbro-galar",
+          "level": 79,
+          "moves": [
+            "shell-side-arm",
+            "psychic",
+            "flamethrower",
+            "ice-beam"
+          ],
+          "ability": "quick-draw"
+        },
+        {
+          "species": "alcremie",
+          "level": 79,
+          "moves": [
+            "decorate",
+            "recover",
+            "giga-drain",
+            "alluring-voice"
+          ],
+          "ability": "sweet-veil"
+        },
+        {
+          "species": "excadrill",
+          "level": 80,
+          "moves": [
+            "tera-blast",
+            "iron-head",
+            "rock-tomb",
+            "high-horsepower"
+          ],
+          "ability": "mold-breaker",
+          "teraType": "fairy"
+        }
+      ]
+    },
+    {
+      "id": "dlc-champion-kieran",
+      "name": "BB Champion Kieran",
+      "type": "champion",
+      "order": 34,
+      "aceLevel": 82,
+      "conditions": {
+        "dlc": true
+      },
+      "roster": [
+        {
+          "species": "politoed",
+          "level": 80,
+          "moves": [
+            "ice-beam",
+            "weather-ball",
+            "psychic",
+            "helping-hand"
+          ],
+          "ability": "drizzle"
+        },
+        {
+          "species": "dragonite",
+          "level": 80,
+          "moves": [
+            "hurricane",
+            "thunder",
+            "extreme-speed",
+            "breaking-swipe"
+          ],
+          "ability": "multiscale"
+        },
+        {
+          "species": "grimmsnarl",
+          "level": 81,
+          "moves": [
+            "sucker-punch",
+            "spirit-break",
+            "light-screen",
+            "reflect"
+          ],
+          "ability": "prankster"
+        },
+        {
+          "species": "porygon-z",
+          "level": 81,
+          "moves": [
+            "hyper-beam",
+            "ice-beam",
+            "thunderbolt",
+            "shadow-ball"
+          ],
+          "ability": "adaptability"
+        },
+        {
+          "species": "incineroar",
+          "level": 81,
+          "moves": [
+            "darkest-lariat",
+            "brick-break",
+            "flare-blitz",
+            "fake-out"
+          ],
+          "ability": "intimidate"
+        },
+        {
+          "species": "hydrapple",
+          "level": 82,
+          "moves": [
+            "fickle-beam",
+            "gyro-ball",
+            "tera-blast",
+            "earth-power"
+          ],
+          "ability": "supersweet-syrup",
+          "teraType": "fighting"
+        }
+      ]
+    },
+    {
+      "id": "dlc-terapagos-underdepths",
+      "name": "Terapagos (Area Zero Underdepths)",
+      "type": "story",
+      "order": 35,
+      "aceLevel": 85,
+      "conditions": {
+        "dlc": true
+      },
+      "roster": [
+        {
+          "species": "terapagos",
+          "level": 85,
+          "moves": [
+            "zen-headbutt",
+            "earth-power",
+            "water-pulse"
+          ],
+          "ability": "tera-shell"
         }
       ]
     }
