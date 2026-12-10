@@ -26,7 +26,8 @@ export function RulesTab({
   async function toggle(ruleId: string) {
     if (!runId || !onChange) return;
     const before = state.ruleset.rules[ruleId] ?? null;
-    const after = { enabled: !(before?.enabled ?? false), params: before?.params ?? {} };
+    const absentOn = RULES[ruleId]?.absentMeansOn ?? false;
+    const after = { enabled: !(before?.enabled ?? absentOn), params: before?.params ?? {} };
     await appendEvent(runId, { type: 'rule_changed', payload: { ruleId, before, after } });
     await onChange();
   }
@@ -75,7 +76,7 @@ export function RulesTab({
       <div className="rules-grid">
       {applicable.map((def) => {
         const cfg = state.ruleset.rules[def.id];
-        const enabled = cfg?.enabled ?? false;
+        const enabled = cfg?.enabled ?? def.absentMeansOn ?? false;
         return (
           <div key={def.id} className={`rule-row${!editable && !enabled ? ' rule-off' : ''}`}>
             {editable ? (

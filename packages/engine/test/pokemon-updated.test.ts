@@ -70,7 +70,7 @@ describe('pokemon_evolved event', () => {
   const base: RunEvent[] = [
     ev('run_started', { gameId: 'bdsp', version: 'brilliant-diamond', ruleset: buildRuleset('standard', 'bdsp') }),
     ev('encounter_resolved', { areaId: 'route-201', species: 'starly', outcome: 'caught', pokemonId: 'p1', nickname: 'starly', level: 14 }),
-    ev('encounter_resolved', { areaId: 'route-201', species: 'starly', outcome: 'caught', pokemonId: 'p2', nickname: 'Jet', level: 14 }),
+    ev('encounter_resolved', { areaId: 'route-202', species: 'starly', outcome: 'caught', pokemonId: 'p2', nickname: 'Jet', level: 14 }),
   ];
 
   it('changes the species only — the nickname NEVER changes', () => {

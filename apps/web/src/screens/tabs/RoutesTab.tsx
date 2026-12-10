@@ -123,6 +123,23 @@ export function RoutesTab({
   );
   const starterUnclaimed = starters.length > 0 && !starters.some((s) => claimedSpecial(s.id, state));
 
+  // Zone mode (PLA): areas carry zone:* tags and the map's zone nodes act as
+  // group selectors — the list below shows one zone at a time. When the game
+  // has a per-zone map for the active zone, it replaces the overview.
+  const zones = useMemo(() => {
+    const byZone = new Map<string, ZoneSummary>();
+    for (const a of areas) {
+      const z = zoneIdOf(a);
+      if (!z) continue;
+      const cur = byZone.get(z) ?? { id: z, name: zoneNameOf(z), resolved: 0, total: 0 };
+      cur.total += 1;
+      if (state.encounterOutcomes[a.id]) cur.resolved += 1;
+      byZone.set(z, cur);
+    }
+    return byZone;
+  }, [areas, state.encounterOutcomes]);
+  const zoneMode = zones.size > 0;
+
   if (!map) {
     return (
       <section>
@@ -151,23 +168,6 @@ export function RoutesTab({
 
   const selected = openAreaId ? areas.find((a) => a.id === openAreaId) ?? null : null;
   const selectedOutcome = selected ? state.encounterOutcomes[selected.id] : undefined;
-
-  // Zone mode (PLA): areas carry zone:* tags and the map's zone nodes act as
-  // group selectors — the list below shows one zone at a time. When the game
-  // has a per-zone map for the active zone, it replaces the overview.
-  const zones = useMemo(() => {
-    const byZone = new Map<string, ZoneSummary>();
-    for (const a of areas) {
-      const z = zoneIdOf(a);
-      if (!z) continue;
-      const cur = byZone.get(z) ?? { id: z, name: zoneNameOf(z), resolved: 0, total: 0 };
-      cur.total += 1;
-      if (state.encounterOutcomes[a.id]) cur.resolved += 1;
-      byZone.set(z, cur);
-    }
-    return byZone;
-  }, [areas, state.encounterOutcomes]);
-  const zoneMode = zones.size > 0;
 
   const zoneMap = activeZone ? ZONE_MAPS[ctx.dataset.gameId]?.[activeZone] : undefined;
   const activeMap = zoneMap ?? map;

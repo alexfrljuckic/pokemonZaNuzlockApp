@@ -82,7 +82,11 @@ export type NewRunEvent = DistributiveOmit<RunEvent, 'seq' | 'at'>;
 /** Appends an event to a run's log, assigning the next seq. The log is append-only. */
 export async function appendEvent(runId: string, partial: NewRunEvent): Promise<RunEvent> {
   const db = await getDB();
-  const existing = await db.getAllFromIndex('events', 'byRun', runId);
+  // Read-max and write share ONE readwrite transaction: IndexedDB serialises
+  // overlapping readwrite transactions on the store, so two fast appends can't
+  // both read the same max and mint a duplicate seq.
+  const tx = db.transaction('events', 'readwrite');
+  const existing = await tx.store.index('byRun').getAll(runId);
   // max+1 rather than count+1 so seq stays monotonic even after a sync pull
   // merges in events this device hadn't seen yet (e.g. logged on another
   // device). This does NOT fully resolve two devices both appending while
@@ -91,7 +95,8 @@ export async function appendEvent(runId: string, partial: NewRunEvent): Promise<
   // this MVP; see docs/BACKLOG.md.
   const nextSeq = existing.reduce((max, r) => Math.max(max, r.event.seq), 0) + 1;
   const event = { ...partial, seq: nextSeq, at: new Date().toISOString() } as RunEvent;
-  await db.add('events', { runId, event });
+  await tx.store.add({ runId, event });
+  await tx.done;
   return event;
 }
 

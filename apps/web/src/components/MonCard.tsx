@@ -329,6 +329,8 @@ export function MonCard({
     label: string;
     onClick: () => void;
     secondary?: boolean;
+    /** Greyed out and unclickable (e.g. 'Party' when the party is full). */
+    disabled?: boolean;
     /** Destructive actions expand to an inline confirm before firing. */
     confirm?: { prompt: string; ariaLabel?: string };
   }[];
@@ -422,7 +424,7 @@ export function MonCard({
                   triggerClass={a.secondary ? 'secondary' : ''}
                 />
               ) : (
-                <button key={a.label} className={a.secondary ? 'secondary' : ''} onClick={a.onClick}>
+                <button key={a.label} className={a.secondary ? 'secondary' : ''} onClick={a.onClick} disabled={a.disabled}>
                   {a.label}
                 </button>
               ),
