@@ -16,7 +16,9 @@ export interface MapNode {
 
 export interface GameMap {
   viewBox: { w: number; h: number };
-  backdropSrc: string; // e.g. "/maps/sinnoh.png" — 404s gracefully to the schematic fallback
+  /** e.g. "/maps/sinnoh.png" — 404s gracefully to the schematic fallback.
+   * Omit for a map with no artwork (schematic only, no wasted request). */
+  backdropSrc?: string;
   ariaLabel: string;
   nodes: MapNode[];
   edges: Array<[string, string]>; // decorative wayfinding lines only, not gameplay adjacency

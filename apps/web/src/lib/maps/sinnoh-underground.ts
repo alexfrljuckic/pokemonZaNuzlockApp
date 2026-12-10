@@ -40,8 +40,3 @@ export const SINNOH_UNDERGROUND_MAP: GameMap = {
   ],
   edges: [],
 };
-
-/** BDSP alternate maps, keyed by the toggle id RoutesTab looks up. */
-export const SINNOH_ZONE_MAPS: Record<string, GameMap> = {
-  'grand-underground': SINNOH_UNDERGROUND_MAP,
-};

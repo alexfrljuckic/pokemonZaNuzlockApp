@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { areasForVersion, specialAppliesToVersion, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
 import { appendEvent } from '../../lib/db';
-import { GAME_MAPS, ZONE_MAPS, mapHelpers } from '../../lib/maps';
+import { ALT_MAPS, GAME_MAPS, MAP_NAME, ZONE_MAPS, mapHelpers } from '../../lib/maps';
 import { ConfirmAction } from '../../components/ConfirmAction';
 import { RouteMap, type ZoneSummary } from '../../components/RouteMap';
 import { StarterPicker, claimedSpecial, starterHeading } from '../../components/SpecialsSection';
@@ -18,6 +18,10 @@ import { PoolUpdateNotice, PoolUpdatesBanner } from '../../components/routes/Poo
 
 const zoneIdOf = (area: Area): string | null =>
   area.tags.find((t) => t.startsWith('zone:'))?.slice('zone:'.length) ?? null;
+
+/** The alternate map (Grand Underground, an SV DLC region) an area lives on, if any. */
+const altMapIdOf = (gameId: string, area: Area): string | null =>
+  ALT_MAPS[gameId]?.find((m) => area.tags.includes(m.tag))?.id ?? null;
 
 const zoneNameOf = (zoneId: string) => zoneId.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
@@ -40,7 +44,7 @@ export function RoutesTab({
   // Opened with an area already chosen (e.g. from the Quests tab): start in its zone.
   const [activeZone, setActiveZone] = useState<string | null>(() => {
     const a = openAreaId ? ctx.dataset.areas.find((x) => x.id === openAreaId) : undefined;
-    return a ? zoneIdOf(a) : null;
+    return a ? (zoneIdOf(a) ?? altMapIdOf(ctx.dataset.gameId, a)) : null;
   });
 
   // Desktop side-by-side: cap the details column to the map's height and let it
@@ -170,17 +174,17 @@ export function RoutesTab({
   const selected = openAreaId ? areas.find((a) => a.id === openAreaId) ?? null : null;
   const selectedOutcome = selected ? state.encounterOutcomes[selected.id] : undefined;
 
-  const zoneMap = activeZone ? ZONE_MAPS[ctx.dataset.gameId]?.[activeZone] : undefined;
+  // Alternate maps toggled from the main one (BDSP Grand Underground, SV DLC
+  // regions). Only offered while the run actually has areas on them — SV DLC
+  // areas are filtered out of `areas` when the 'dlc-content' rule is off.
+  const altMaps = zoneMode ? [] : (ALT_MAPS[ctx.dataset.gameId] ?? []).filter((m) => areas.some((a) => a.tags.includes(m.tag)));
+  const activeAlt = altMaps.find((m) => m.id === activeZone);
+  const onAltMap = (a: Area) => altMaps.some((m) => a.tags.includes(m.tag));
+
+  const zoneMap = activeZone ? (ZONE_MAPS[ctx.dataset.gameId]?.[activeZone] ?? activeAlt?.map) : undefined;
   const activeMap = zoneMap ?? map;
   const { hasMapNode } = mapHelpers(activeMap);
 
-  // BDSP's Grand Underground is an alternate map toggled ON TOP of the Sinnoh
-  // overworld — not a full zone game like PLA (no zone: tags), so it gets a
-  // dedicated toggle instead of zone-selector nodes. Available when the game
-  // registers a 'grand-underground' alt-map and isn't already zone-moded.
-  const undergroundAvailable = !zoneMode && Boolean(ZONE_MAPS[ctx.dataset.gameId]?.['grand-underground']);
-  const undergroundActive = undergroundAvailable && activeZone === 'grand-underground';
-  const isUnderground = (a: Area) => a.tags.includes('grand-underground');
   // Portrait maps (Galar is 1:1.95) are height-capped on desktop and would
   // leave the stage's width empty — the side content moves next to them.
   const portrait = activeMap.viewBox.h / activeMap.viewBox.w > 1.15;
@@ -189,25 +193,25 @@ export function RoutesTab({
     ? activeZone
       ? areas.filter((a) => zoneIdOf(a) === activeZone && !hasMapNode(a.id))
       : areas.filter((a) => !zoneIdOf(a) && !hasMapNode(a.id))
-    : undergroundActive
-      // underground map is showing: list only its non-node extras (the parent
-      // Grand Underground / fossil dig site — the 18 hideaways ARE nodes)
-      ? areas.filter((a) => isUnderground(a) && !hasMapNode(a.id))
-      // Sinnoh overworld: keep underground areas OFF this list — they live on
-      // the toggled underground map, not the "Other areas" spillover
-      : areas.filter((a) => !hasMapNode(a.id) && !(undergroundAvailable && isUnderground(a)));
+    : activeAlt
+      // an alt map is showing: list only its own areas that have no node there
+      ? areas.filter((a) => a.tags.includes(activeAlt.tag) && !hasMapNode(a.id))
+      // main map: alt-map areas live on their own map, not the "Other areas" spillover
+      : areas.filter((a) => !hasMapNode(a.id) && !onAltMap(a));
+  const regionName = activeAlt?.name ?? (activeZone ? zoneNameOf(activeZone) : null);
   const offMapTitle = zoneMode && activeZone
     ? zoneMap
       ? `More in ${zoneNameOf(activeZone)}`
       : zoneNameOf(activeZone)
-    : undergroundActive
-      ? 'More in the Grand Underground'
+    : activeAlt
+      ? `More in ${activeAlt.name}`
       : 'Other areas';
 
   // Banner shortcut: jump to the area's zone (zone games) and open it.
   function openUpdatedArea(areaId: string) {
     const a = areas.find((x) => x.id === areaId);
     if (a && zoneMode) setActiveZone(zoneIdOf(a));
+    else if (a) setActiveZone(altMapIdOf(ctx.dataset.gameId, a));
     setOpenAreaId(areaId);
   }
 
@@ -236,19 +240,23 @@ export function RoutesTab({
           {zoneMap && activeZone && (
             <div className="zone-map-head">
               <button type="button" className="secondary zone-back" onClick={() => setActiveZone(null)}>
-                {zoneMode ? '← All zones' : '← Back to Sinnoh'}
+                {zoneMode ? '← All zones' : `← Back to ${MAP_NAME[ctx.dataset.gameId] ?? 'the main map'}`}
               </button>
-              <h3 className="route-offmap-title">{zoneNameOf(activeZone)}</h3>
+              <h3 className="route-offmap-title">{regionName}</h3>
             </div>
           )}
 
-          {/* BDSP: toggle into the Grand Underground alt-map (its hideaways are
-              the clickable nodes there). Hidden while it's already showing. */}
-          {undergroundAvailable && !undergroundActive && (
+          {/* alternate maps (Grand Underground, SV DLC regions): a toggle for
+              each one that isn't already showing */}
+          {altMaps.some((m) => m.id !== activeZone) && (
             <div className="underground-toggle">
-              <button type="button" className="secondary" onClick={() => selectZone('grand-underground')}>
-                ⛏ View Grand Underground
-              </button>
+              {altMaps
+                .filter((m) => m.id !== activeZone)
+                .map((m) => (
+                  <button key={m.id} type="button" className="secondary" onClick={() => selectZone(m.id)}>
+                    {m.button}
+                  </button>
+                ))}
             </div>
           )}
 
