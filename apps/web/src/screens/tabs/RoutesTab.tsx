@@ -160,6 +160,7 @@ export function RoutesTab({
           setOpenAreaId={setOpenAreaId}
           onResolve={resolve}
           onReset={resetRoute}
+          onShinyCatch={shinyClauseCatch}
           onChange={onChange}
         />
       </section>
@@ -350,6 +351,7 @@ export function RoutesTab({
             setOpenAreaId={setOpenAreaId}
             onResolve={resolve}
             onReset={resetRoute}
+            onShinyCatch={shinyClauseCatch}
             onChange={onChange}
           />
         </div>
