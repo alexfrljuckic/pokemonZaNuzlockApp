@@ -1,6 +1,7 @@
 import { classifyEncounterPool, frontierAreas, poolUpdateOffer, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
 import { ConfirmAction } from '../ConfirmAction';
 import { AreaEncounter } from './AreaEncounter';
+import { ShinyClauseCatch } from './ShinyClauseCatch';
 import { CaughtHere } from './CaughtHere';
 import { type Outcome } from './EncounterForm';
 import { ItemsHere } from './ItemsHere';
@@ -20,6 +21,7 @@ export function AreaList({
   setOpenAreaId,
   onResolve,
   onReset,
+  onShinyCatch,
   onChange,
 }: {
   areas: Area[];
@@ -30,6 +32,8 @@ export function AreaList({
   setOpenAreaId: (id: string | null) => void;
   onResolve: (area: Area, species: string, outcome: Outcome, nickname?: string, level?: number, shiny?: boolean) => void;
   onReset: (area: Area) => void;
+  /** Shiny Clause bonus catch (doesn't use the area's encounter) */
+  onShinyCatch: (area: Area, species: string, nickname: string, level: number) => void;
   onChange: () => Promise<void>;
 }) {
   // "Up next" window scoped to the areas THIS list renders (the off-map subset),
@@ -92,6 +96,13 @@ export function AreaList({
               ))}
             {openAreaId === area.id && (
               <>
+                <ShinyClauseCatch
+                  area={area}
+                  state={state}
+                  ctx={ctx}
+                  runId={runId}
+                  onCatch={(sp, nick, lvl) => onShinyCatch(area, sp, nick, lvl)}
+                />
                 <SpecialsHere areaId={area.id} runId={runId} state={state} ctx={ctx} onChange={onChange} />
                 <TrainersHere area={area} version={state.version} gameId={ctx.dataset.gameId} state={state} runId={runId} onChange={onChange} />
                 <QuestsHere area={area} state={state} ctx={ctx} />

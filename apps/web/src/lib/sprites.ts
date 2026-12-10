@@ -5,10 +5,44 @@
    stripped, while regional forms (stunfisk-galar) keep theirs — the <img>
    onError fallback in SpriteImg tries the stripped variant automatically. */
 
-// Showdown keeps shiny sprites in a sibling dir (gen5-shiny), not a subfolder.
-const BASE = 'https://play.pokemonshowdown.com/sprites/gen5';
-const BASE_SHINY = 'https://play.pokemonshowdown.com/sprites/gen5-shiny';
-const TRAINERS = 'https://play.pokemonshowdown.com/sprites/trainers';
+// ── Where sprites are loaded from ─────────────────────────────────────────
+// Preferred: our own origin (`/sprites/…`), which vercel.json rewrites to
+// Showdown (and the Vite dev server proxies). Same-origin responses can be
+// cached for good by the service worker (cross-origin ones would be opaque —
+// Showdown sends no CORS header — and Chrome counts each at ~7 MB of quota),
+// and the Vercel edge can share one copy across users, so Showdown sees far
+// fewer requests than one per visitor.
+//
+// Self-healing fallback: until a proxied sprite has loaded once, the direct
+// Showdown URL is kept as a last candidate. If the proxy fails but the direct
+// URL works, the proxy is treated as broken for the rest of the page load and
+// everything goes direct — so a proxy outage can never blank the sprites.
+const DIRECT = 'https://play.pokemonshowdown.com/sprites';
+const PROXY = '/sprites';
+let proxyOk = false; // a proxied sprite loaded → proxy works, drop direct candidates
+let proxyBroken = false; // a direct sprite loaded after the proxied one failed
+
+/** Candidate URLs for sprite paths (e.g. `gen5/pikachu.png`), best first, deduped. */
+export function spriteSources(...paths: string[]): string[] {
+  const proxied = proxyBroken ? [] : paths.map((p) => `${PROXY}/${p}`);
+  const direct = proxyOk ? [] : paths.map((p) => `${DIRECT}/${p}`);
+  return [...new Set([...proxied, ...direct])];
+}
+
+/** Call from an <img> onLoad — learns whether the proxy works. */
+export function noteSpriteLoaded(url: string): void {
+  if (url.startsWith(`${PROXY}/`)) proxyOk = true;
+  else if (url.startsWith(`${DIRECT}/`) && !proxyOk) proxyBroken = true;
+}
+
+/** Test helper — forget what was learned about the proxy. */
+export function resetSpriteSource(): void {
+  proxyOk = false;
+  proxyBroken = false;
+}
+
+/** Single best URL for a sprite path (for plain <img>s without fallback logic). */
+const bestUrl = (path: string) => spriteSources(path)[0];
 
 // PokeAPI slugs whose Showdown sprite lives under a different key — datasets
 // carry the canonical PokeAPI slug (often a default-variety suffix PokeAPI
@@ -39,27 +73,36 @@ const SPECIES_SPRITE_ALIAS: Record<string, string> = {
   'tauros-paldea-aqua-breed': 'tauros-paldeaaqua',
 };
 
-export function spriteUrl(species: string, shiny = false): string {
+// Showdown keeps shiny sprites in a sibling dir (gen5-shiny), not a subfolder.
+const dir = (shiny: boolean) => (shiny ? 'gen5-shiny' : 'gen5');
+
+/** Sprite paths for a species: the alias-mapped key, then its hyphen-stripped
+ * fallback (identical for most species — spriteSources dedupes it). */
+export function speciesSpritePaths(species: string, shiny = false): string[] {
   const key = SPECIES_SPRITE_ALIAS[species] ?? species;
-  return `${shiny ? BASE_SHINY : BASE}/${key}.png`;
+  return [`${dir(shiny)}/${key}.png`, `${dir(shiny)}/${key.replace(/-/g, '')}.png`];
+}
+
+export function spriteUrl(species: string, shiny = false): string {
+  return bestUrl(speciesSpritePaths(species, shiny)[0]);
 }
 
 export function spriteFallbackUrl(species: string, shiny = false): string {
-  const key = SPECIES_SPRITE_ALIAS[species] ?? species;
-  return `${shiny ? BASE_SHINY : BASE}/${key.replace(/-/g, '')}.png`;
+  return bestUrl(speciesSpritePaths(species, shiny)[1]);
 }
 
-/** Trainer sprite from Showdown's community CDN — same source as the Pokémon
- * sprites. Key is a lowercased, punctuation-stripped trainer name. */
+/** Trainer sprite path — same source as the Pokémon sprites. Key is a
+ * lowercased, punctuation-stripped trainer name. */
+export const trainerSpritePath = (key: string) => `trainers/${key}.png`;
 export function trainerSpriteUrl(key: string): string {
-  return `${TRAINERS}/${key}.png`;
+  return bestUrl(trainerSpritePath(key));
 }
 
 // Held-item icons from Showdown's itemicons CDN (24×24). Our held-item slugs
 // (choice-band, life-orb, …) match Showdown's item ids directly, so no remap.
-const ITEMICONS = 'https://play.pokemonshowdown.com/sprites/itemicons';
+export const itemSpritePath = (item: string) => `itemicons/${item}.png`;
 export function itemSpriteUrl(item: string): string {
-  return `${ITEMICONS}/${item}.png`;
+  return bestUrl(itemSpritePath(item));
 }
 
 // Showdown trainer-sprite keys that don't match the milestone id's trailer.

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { spriteFallbackUrl, spriteUrl } from '../lib/sprites';
+import { isKnownMissing, markMissing } from '../lib/missingImages';
+import { noteSpriteLoaded, speciesSpritePaths, spriteSources } from '../lib/sprites';
 
 /** Pokémon sprite with automatic hyphen-stripped fallback, then a pokeball glyph.
  * Set `shiny` to pull the shiny variant from the same CDN. */
@@ -14,9 +15,13 @@ export function SpriteImg({
   className?: string;
   shiny?: boolean;
 }) {
-  const [stage, setStage] = useState(0); // 0 = primary url, 1 = fallback url, 2 = give up
+  const [, rerender] = useState(0);
 
-  if (stage === 2) {
+  // First candidate not already known to be missing: primary, then the
+  // hyphen-stripped fallback (same-origin proxy first, direct CDN as backup).
+  const url = spriteSources(...speciesSpritePaths(species, shiny)).find((u) => !isKnownMissing(u)) ?? null;
+
+  if (url === null) {
     return (
       <span className={`sprite-missing ${className ?? ''}`} style={{ width: size, height: size }} aria-hidden="true">
         ●
@@ -27,12 +32,16 @@ export function SpriteImg({
   return (
     <img
       className={className}
-      src={stage === 0 ? spriteUrl(species, shiny) : spriteFallbackUrl(species, shiny)}
+      src={url}
       alt={species}
       width={size}
       height={size}
       loading="lazy"
-      onError={() => setStage(stage + 1)}
+      onLoad={() => noteSpriteLoaded(url)}
+      onError={() => {
+        markMissing(url);
+        rerender((n) => n + 1);
+      }}
       style={{ imageRendering: 'pixelated' }}
     />
   );

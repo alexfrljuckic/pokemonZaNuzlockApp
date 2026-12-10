@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { trainerSpriteUrl } from '../lib/sprites';
+import { useState } from 'react';
+import { isKnownMissing, markMissing } from '../lib/missingImages';
+import { noteSpriteLoaded, spriteSources, trainerSpritePath } from '../lib/sprites';
 
 /** Neutral trainer silhouette shown when the real Showdown sprite can't be
  * resolved or fails to load. Inline + themeable (uses currentColor) so it
@@ -31,23 +32,27 @@ function GenericTrainerSprite({ size, className }: { size: number; className?: s
  * trainer shows something. The fallback is local (no second network hit that
  * could also 404) and can't re-trigger onError, so there's no error loop. */
 export function TrainerSprite({ trainerKey, size = 56, className }: { trainerKey: string; size?: number; className?: string }) {
-  const [failed, setFailed] = useState(false);
+  const [, rerender] = useState(0);
+  // A sprite that already failed this page load is never requested again; a new
+  // key is judged on its own URL, so no reset-on-change effect is needed.
+  const url = trainerKey ? (spriteSources(trainerSpritePath(trainerKey)).find((u) => !isKnownMissing(u)) ?? null) : null;
 
-  // Reset when the key changes so a new trainer gets a fresh attempt.
-  useEffect(() => setFailed(false), [trainerKey]);
-
-  if (failed || !trainerKey) {
+  if (url === null) {
     return <GenericTrainerSprite size={size} className={className} />;
   }
 
   return (
     <img
       className={className}
-      src={trainerSpriteUrl(trainerKey)}
+      src={url}
       alt=""
       height={size}
       loading="lazy"
-      onError={() => setFailed(true)}
+      onLoad={() => noteSpriteLoaded(url)}
+      onError={() => {
+        markMissing(url);
+        rerender((n) => n + 1);
+      }}
       style={{ imageRendering: 'pixelated', width: 'auto' }}
     />
   );

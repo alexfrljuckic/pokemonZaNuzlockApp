@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { isKnownMissing, markMissing } from '../lib/missingImages';
 
 /** Lightweight autocomplete: a text input with a filtered suggestion list.
  * The list is portaled to <body> with fixed positioning so it can never be
@@ -133,7 +134,7 @@ export function Combobox({
                 <span className="combobox-option-label">
                   {(() => {
                     const src = icon?.(o);
-                    return src ? (
+                    return src && !isKnownMissing(src) ? (
                       <img
                         className="combobox-item-icon"
                         src={src}
@@ -142,6 +143,7 @@ export function Combobox({
                         height={20}
                         loading="lazy"
                         onError={(e) => {
+                          markMissing(src);
                           (e.currentTarget as HTMLImageElement).style.visibility = 'hidden';
                         }}
                       />

@@ -10,7 +10,7 @@ local-first app. You can go from "paying" to "$0" in under five minutes without 
 |---|---|---|---|
 | Supabase (DB, auth, realtime) | 500 MB DB, 5 GB egress/mo, 200 realtime conns | Sustained spectator traffic, wanting backups | See below — three levels |
 | Vercel/Netlify (static hosting) | Generous free static hosting | Practically never for a static PWA | Move to GitHub Pages (also free) |
-| PokéAPI / sprites | Free, fair-use | Never (cache locally, don't hammer it) | n/a — datasets are baked at build time |
+| PokéAPI / sprites | Free, fair-use | Never (cache locally, don't hammer it) | n/a — datasets are baked at build time; Showdown sprites load same-origin via a `/sprites` rewrite in vercel.json, are cached once per device by the service worker (offline too), and fall back to the direct CDN if the proxy fails. Proxying costs Vercel bandwidth (sprites are ~0.5–3 KB each); remove the rewrite to go back to direct hotlinking. |
 | Domain name | — | ~$10–15/yr, optional | Use the free `*.vercel.app` / `*.pages.dev` URL |
 
 ## The Supabase kill switch (three levels)
