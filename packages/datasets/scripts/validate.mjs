@@ -212,6 +212,27 @@ for (const file of readdirSync(join(root, 'games')).filter((f) => f.endsWith('.j
     for (const byStarter of Object.values(m.rosterByDifficultyAndStarter ?? {}))
       for (const variant of Object.values(byStarter ?? {})) for (const p of variant) referencedSpecies.add(p.species);
   }
+  if (data.raids) {
+    const r = data.raids;
+    const milestoneIds = new Set(data.milestones.map((m) => m.id));
+    const tierStars = new Set(r.tiers.map((t) => t.stars));
+    for (const u of r.unlocks) {
+      if (!tierStars.has(u.stars)) problems.push(`raids: unlock for ${u.stars}★ has no tier level`);
+      for (const id of u.afterAnyMilestone ?? []) if (!milestoneIds.has(id)) problems.push(`raids: unlock ${u.stars}★ references unknown milestone "${id}"`);
+    }
+    for (const [region, byStar] of Object.entries(r.pools)) {
+      for (const [star, mons] of Object.entries(byStar)) {
+        if (!tierStars.has(Number(star))) problems.push(`raids: ${region} pool for unknown tier ${star}★`);
+        for (const m of mons) {
+          referencedSpecies.add(m.species);
+          for (const v of m.version ?? []) if (!data.versions.includes(v)) problems.push(`raids: ${region} ${star}★ ${m.species}: unknown version "${v}"`);
+        }
+      }
+    }
+    for (const region of [r.defaultRegion, ...Object.values(r.regionByAreaTag ?? {})].filter(Boolean)) {
+      if (!r.pools[region]) problems.push(`raids: region "${region}" has no pool`);
+    }
+  }
   const missingSpecies = [...referencedSpecies].filter((s) => !knownSpecies.has(s)).sort();
   if (missingSpecies.length) {
     problems.push(

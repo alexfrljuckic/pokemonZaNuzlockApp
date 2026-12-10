@@ -115,6 +115,8 @@ const KITAKAMI_AREAS = {
   mossuitown: area('mossui-town', 'Mossui Town', 'town'),
   onimountain: area('oni-mountain', 'Oni Mountain', 'mountain'),
   paradisebarrens: area('paradise-barrens', 'Paradise Barrens', 'open-zone'),
+  // linked differently on Serebii's Kitakami index, so the first import missed it
+  "reveler'sroad": area('revelers-road', "Reveler's Road", 'open-zone'),
   timelesswoods: area('timeless-woods', 'Timeless Woods', 'open-zone'),
   wistfulfields: area('wistful-fields', 'Wistful Fields', 'open-zone'),
 };
@@ -129,8 +131,94 @@ const TERARIUM_AREAS = {
   torchlitlabyrinth: area('torchlit-labyrinth', 'Torchlit Labyrinth', 'cave'),
 };
 
+// ── overworld Tera Pokémon (separate 'tera' slots) ──────────────────────────
+// Serebii's wild Tera list names the area each one is in, with a fixed level
+// and Tera Type. They become their OWN slots (method 'tera') — 41 of the 108
+// aren't in the area's species grid at all, and the rest must stay separable
+// from the species' ordinary spawn there for the 'tera-pokemon-count' rule.
+const TERA_FORM_BY_SPRITE = { '128-p': 'tauros-paldea-combat-breed' };
+const TERA_NAME = { mimikyu: 'mimikyu-disguised' };
+
+const wildTera = {
+  id: 'wild-tera',
+  url: 'https://www.serebii.net/scarletviolet/wildteratypepokemon.shtml',
+  /** rows (parseWildTera) → Map(areaId → slots); `ctx` resolves areas/versions. */
+  build(rows, ctx) {
+    const byArea = new Map();
+    for (const r of rows) {
+      const areaId = ctx.areaIdFor(r.region, r.slug);
+      if (!areaId) {
+        ctx.problem(`Tera ${r.dexSlug}: no dataset area for ${r.region}/${r.slug}`);
+        continue;
+      }
+      const species = TERA_FORM_BY_SPRITE[r.sprite] ?? TERA_NAME[r.dexSlug] ?? r.dexSlug;
+      if (!ctx.knownSpecies.has(species)) {
+        ctx.problem(`Tera ${species} (${r.sprite}) is not in species-data`);
+        continue;
+      }
+      const slot = { species, methods: ['tera'], levelMin: r.level, levelMax: r.level, teraType: r.teraType };
+      const version = ctx.versionFor(r.region, species);
+      if (version) slot.conditions = { version };
+      if (!byArea.has(areaId)) byArea.set(areaId, []);
+      const list = byArea.get(areaId);
+      if (!list.some((s) => s.species === species)) list.push(slot);
+    }
+    return byArea;
+  },
+};
+
+// ── Tera Raids ──────────────────────────────────────────────────────────────
+// One page per star tier, each split into Paldea / Kitakami / Terarium.
+// Raids aren't location-based (Serebii: "not in set locations … randomly placed
+// throughout the region"), so pools are per region × tier, not per area.
+// Sprite suffix → form; -a/-g are Alolan/Galarian EXCEPT Tauros (-a = Aqua).
+const RAID_FORM_BY_SPRITE = {
+  '194-p': 'wooper-paldea',
+  '128-p': 'tauros-paldea-combat-breed', '128-b': 'tauros-paldea-blaze-breed', '128-a': 'tauros-paldea-aqua-breed',
+  '550-w': 'basculin-white-striped',
+  '745': 'lycanroc-midday', '745-m': 'lycanroc-midnight', '745-d': 'lycanroc-dusk',
+  '849': 'toxtricity-amped', '849-l': 'toxtricity-low-key',
+  '876': 'indeedee-male', '876-f': 'indeedee-female',
+  '916-f': 'oinkologne-female',
+  // forms species-data doesn't carry → the representative form (same typing)
+  '978': 'tatsugiri-curly', '978-d': 'tatsugiri-curly', '978-s': 'tatsugiri-curly',
+  '902-f': 'basculegion-male',
+};
+const RAID_NAME = {
+  oricorio: 'oricorio-baile', eiscue: 'eiscue-ice', squawkabilly: 'squawkabilly-green-plumage',
+  morpeko: 'morpeko-full-belly', mimikyu: 'mimikyu-disguised', minior: 'minior-red-meteor', basculegion: 'basculegion-male',
+};
+function raidSpecies(dexSlug, sprite, known) {
+  if (RAID_FORM_BY_SPRITE[sprite]) return RAID_FORM_BY_SPRITE[sprite];
+  const [, suffix] = sprite.split('-');
+  const regional = { a: 'alola', g: 'galar' }[suffix];
+  if (regional && known.has(`${dexSlug}-${regional}`)) return `${dexSlug}-${regional}`;
+  return RAID_NAME[dexSlug] ?? dexSlug; // other suffixes (sea/female/cosmetic) → base species
+}
+
+const raids = {
+  tierUrl: (stars) => `https://www.serebii.net/scarletviolet/teraraidbattles/${stars}star.shtml`,
+  tiers: [1, 2, 3, 4, 5, 6],
+  // Catch levels per tier (Serebii's tables; constant within a tier).
+  // Highest tier by progress, from Serebii's unlock table: start 2★, 3 badges
+  // 3★, 6 badges 4★, after the credits 5★, 6★ after Jacq's postgame raid quest
+  // (not a tracked milestone → a checkbox on the raid rule).
+  unlocks: [
+    { stars: 2 },
+    { stars: 3, gymsCleared: 3 },
+    { stars: 4, gymsCleared: 6 },
+    { stars: 5, afterAnyMilestone: ['finale-professor-sada', 'finale-professor-turo'] },
+    { stars: 6, ruleParam: 'sixStar' },
+  ],
+  defaultRegion: 'paldea',
+  regionByAreaTag: { 'dlc:teal-mask': 'kitakami', 'dlc:indigo-disk': 'terarium' },
+  species: raidSpecies,
+};
+
 export default {
   id: 'sv',
+  supplements: [wildTera],
+  raids,
   layout: 'species-grid',
   datasetFile: 'sv.json',
   regions: [

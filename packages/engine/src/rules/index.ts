@@ -128,7 +128,36 @@ export const RULES: Record<string, RuleDef> = {
     appliesTo: ['pla', 'plza'],
     enforcement: 'enforced',
     absentMeansOn: true,
+    excludesMethodWhenOff: 'alpha',
     defaultEnabled: false,
+    defaultParams: {},
+    hooks: ['filterEncounterPool'],
+  },
+  'raid-encounters': {
+    id: 'raid-encounters',
+    name: 'Raid Encounters',
+    description:
+      "One Tera Raid catch per area, on top of the area's normal encounter. Raids appear at random anywhere in the region, so you pick what you actually raided — from your region's pool at the highest star tier you've unlocked (2★ at the start, 3★ at 3 badges, 4★ at 6 badges, 5★ after the finale). Dupes still apply. Raid Pokémon come in at a fixed level that can be above your level cap: allowed, but flagged.",
+    category: 'encounter',
+    appliesTo: ['sv'],
+    enforcement: 'enforced',
+    defaultEnabled: false,
+    conflictsWith: ['sv-no-raid-encounters'],
+    // 6★ unlocks through Jacq's postgame raid quest, which the app doesn't track
+    defaultParams: { sixStar: false },
+    hooks: ['filterEncounterPool'],
+  },
+  'tera-pokemon-count': {
+    id: 'tera-pokemon-count',
+    name: 'Tera Pokémon Count as Encounters',
+    description:
+      "Scarlet/Violet's overworld Tera Pokémon — one fixed, glowing Pokémon per spot with a set Tera Type, often a species that doesn't otherwise live in that area — can be your area's encounter (and come up in a roll). Off: they're left out of every area's pool; the same species' ordinary spawns there still count.",
+    category: 'encounter',
+    appliesTo: ['sv'],
+    enforcement: 'enforced',
+    absentMeansOn: true,
+    excludesMethodWhenOff: 'tera',
+    defaultEnabled: true,
     defaultParams: {},
     hooks: ['filterEncounterPool'],
   },
@@ -246,6 +275,7 @@ export const RULES: Record<string, RuleDef> = {
     appliesTo: ['sv'],
     enforcement: 'honor',
     defaultEnabled: true,
+    conflictsWith: ['raid-encounters'],
     defaultParams: {},
     hooks: [],
   },
@@ -408,12 +438,12 @@ export function classifyEncounterPool(
     (slot) => !slot.conditions?.version || slot.conditions.version.includes(state.version),
   );
 
-  // Guaranteed Alphas (method 'alpha') are excluded unless the run opted into
-  // the 'alphas-count' hard-mode toggle. ABSENT rule = included — runs started
-  // before the rule existed keep the pools they already had (absent ≠ off).
-  const alphas = rs['alphas-count'];
-  if (alphas != null && !alphas.enabled) {
-    base = base.filter((slot) => !slot.methods.includes('alpha'));
+  // Method-gating toggle rules (PLA's guaranteed Alphas, SV's Tera Pokémon):
+  // a rule that is present and OFF removes its method's slots. ABSENT rule =
+  // included — runs started before the rule existed keep the pools they had.
+  for (const def of Object.values(RULES)) {
+    const cfg = def.excludesMethodWhenOff ? rs[def.id] : undefined;
+    if (cfg != null && !cfg.enabled) base = base.filter((slot) => !slot.methods.includes(def.excludesMethodWhenOff!));
   }
 
   const dupes = rs['dupes-clause'];
@@ -643,25 +673,116 @@ export function milestoneRoster(
   return m.roster;
 }
 
+/** The active level cap and the boss it comes from, or null when the
+ * 'level-cap' rule is off or no capped boss remains. */
+export function currentLevelCap(state: RunState, ctx: EngineContext): { limit: number; boss: Milestone } | null {
+  const cap = state.ruleset.rules['level-cap'];
+  if (!cap?.enabled || cap.params.mode === 'off') return null;
+  const boss = nextBoss(state, ctx);
+  if (boss?.aceLevel == null) return null;
+  return { limit: boss.aceLevel + Number(cap.params.offset ?? 0), boss };
+}
+
 /** Level-cap and future team validators. Empty array = team is legal. */
 export function validateTeam(state: RunState, ctx: EngineContext): Violation[] {
   const violations: Violation[] = [];
-  const cap = state.ruleset.rules['level-cap'];
-  if (cap?.enabled && cap.params.mode !== 'off') {
-    const boss = nextBoss(state, ctx);
-    if (boss?.aceLevel != null) {
-      const limit = boss.aceLevel + Number(cap.params.offset ?? 0);
-      for (const p of Object.values(state.pokemon)) {
-        if (p.status === 'party' && p.level > limit) {
-          violations.push({
-            ruleId: 'level-cap',
-            message: `${p.nickname} (Lv ${p.level}) exceeds the cap of ${limit} for ${boss.name}.`,
-          });
-        }
+  const cap = currentLevelCap(state, ctx);
+  if (cap) {
+    for (const p of Object.values(state.pokemon)) {
+      if (p.status === 'party' && p.level > cap.limit) {
+        violations.push({
+          ruleId: 'level-cap',
+          message: `${p.nickname} (Lv ${p.level}) exceeds the cap of ${cap.limit} for ${cap.boss.name}.`,
+        });
       }
     }
   }
   return violations;
+}
+
+// ---------- Tera Raids ('raid-encounters' rule) ----------
+
+/** The highest raid star tier the run has unlocked, with its catch level, or
+ * null when the game has no raid data. Gym count = gym-type milestones cleared. */
+export function raidTier(state: RunState, ctx: EngineContext): { stars: number; level: number } | null {
+  const raids = ctx.dataset.raids;
+  if (!raids) return null;
+  const params = state.ruleset.rules['raid-encounters']?.params ?? {};
+  const gyms = ctx.dataset.milestones.filter((m) => m.type === 'gym' && state.milestonesCleared.includes(m.id)).length;
+  let stars = 0;
+  for (const u of raids.unlocks) {
+    const ok =
+      (u.gymsCleared == null || gyms >= u.gymsCleared) &&
+      (u.afterAnyMilestone == null || u.afterAnyMilestone.some((id) => state.milestonesCleared.includes(id))) &&
+      (u.ruleParam == null || Boolean(params[u.ruleParam]));
+    if (ok && u.stars > stars) stars = u.stars;
+  }
+  const tier = raids.tiers.find((t) => t.stars === stars);
+  return tier ? { ...tier } : null;
+}
+
+/** Whether an area gets a raid slot: only areas with wild encounters do. */
+export function hasRaidSlot(area: Area): boolean {
+  return area.encounters.length > 0;
+}
+
+/** Which raid region an area belongs to (SV: Paldea, or a DLC region by tag). */
+export function raidRegionFor(area: Area, ctx: EngineContext): string | null {
+  const raids = ctx.dataset.raids;
+  if (!raids) return null;
+  for (const [tag, region] of Object.entries(raids.regionByAreaTag ?? {})) if (area.tags.includes(tag)) return region;
+  return raids.defaultRegion ?? null;
+}
+
+export type RaidInfo = {
+  /** rule on and the game has raid data */
+  enabled: boolean;
+  outcome?: 'caught' | 'failed' | 'skipped';
+  stars: number;
+  /** fixed catch level of this tier */
+  level: number;
+  region: string;
+  /** current tier's pool for this region/version, dupes marked unavailable */
+  candidates: { species: string; available: boolean; reason?: EncounterExclusionReason }[];
+  /** the level cap when this tier's catch level exceeds it (allowed, flagged) */
+  overCap: number | null;
+};
+
+/** Everything the raid UI needs for one area. */
+export function raidInfo(state: RunState, area: Area, ctx: EngineContext): RaidInfo {
+  const off: RaidInfo = { enabled: false, stars: 0, level: 0, region: '', candidates: [], overCap: null };
+  if (!state.ruleset.rules['raid-encounters']?.enabled) return off;
+  // one raid per ENCOUNTER area — towns/buildings with no wild Pokémon get none
+  if (!hasRaidSlot(area)) return off;
+  const tier = raidTier(state, ctx);
+  const region = raidRegionFor(area, ctx);
+  const pool = tier && region ? ctx.dataset.raids?.pools[region]?.[String(tier.stars)] : undefined;
+  if (!tier || !region || !pool) return off;
+
+  const dupes = state.ruleset.rules['dupes-clause'];
+  const byLine = dupes?.enabled && dupes.params.scope === 'evolution-line';
+  const bySpecies = dupes?.enabled && !byLine;
+  const lines = byLine ? ownedLines(state, ctx) : null;
+  const owned = bySpecies ? ownedSpecies(state) : null;
+  const seen = new Set<string>();
+  const candidates: RaidInfo['candidates'] = [];
+  for (const m of pool) {
+    if (m.version && !m.version.includes(state.version)) continue;
+    if (seen.has(m.species)) continue;
+    seen.add(m.species);
+    const dupe = (lines && lines.has(ctx.speciesToLine[m.species] ?? m.species)) || (owned && owned.has(m.species));
+    candidates.push(dupe ? { species: m.species, available: false, reason: 'dupes-clause' } : { species: m.species, available: true });
+  }
+  const cap = currentLevelCap(state, ctx);
+  return {
+    enabled: true,
+    outcome: state.raidOutcomes[area.id],
+    stars: tier.stars,
+    level: tier.level,
+    region,
+    candidates,
+    overCap: cap && tier.level > cap.limit ? cap.limit : null,
+  };
 }
 
 /** True when the derived state shows a full wipe with no decision recorded yet. */

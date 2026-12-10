@@ -1099,6 +1099,14 @@
           ],
           "levelMin": 2,
           "levelMax": 7
+        },
+        {
+          "species": "flabebe",
+          "methods": [
+            "walk"
+          ],
+          "levelMin": 2,
+          "levelMax": 7
         }
       ],
       "trainers": [
@@ -2194,6 +2202,33 @@
           ],
           "levelMin": 11,
           "levelMax": 15
+        },
+        {
+          "species": "fletchling",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 15,
+          "levelMax": 15,
+          "teraType": "fire"
+        },
+        {
+          "species": "diglett",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 17,
+          "levelMax": 17,
+          "teraType": "rock"
+        },
+        {
+          "species": "meowth",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 15,
+          "levelMax": 15,
+          "teraType": "flying"
         }
       ],
       "trainers": [
@@ -2834,6 +2869,24 @@
           ],
           "levelMin": 36,
           "levelMax": 41
+        },
+        {
+          "species": "dragonair",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 54,
+          "levelMax": 54,
+          "teraType": "electric"
+        },
+        {
+          "species": "hawlucha",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 41,
+          "levelMax": 41,
+          "teraType": "bug"
         }
       ],
       "items": [
@@ -3253,6 +3306,24 @@
           ],
           "levelMin": 42,
           "levelMax": 50
+        },
+        {
+          "species": "houndoom",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 42,
+          "levelMax": 42,
+          "teraType": "ghost"
+        },
+        {
+          "species": "umbreon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "dark"
         }
       ],
       "items": [
@@ -3735,6 +3806,24 @@
           ],
           "levelMin": 13,
           "levelMax": 17
+        },
+        {
+          "species": "jigglypuff",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 14,
+          "levelMax": 14,
+          "teraType": "water"
+        },
+        {
+          "species": "dunsparce",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 16,
+          "levelMax": 16,
+          "teraType": "poison"
         }
       ],
       "trainers": [
@@ -4495,6 +4584,50 @@
           ],
           "levelMin": 16,
           "levelMax": 21
+        },
+        {
+          "species": "flabebe",
+          "methods": [
+            "walk"
+          ],
+          "levelMin": 16,
+          "levelMax": 21
+        },
+        {
+          "species": "sliggoo",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 30,
+          "levelMax": 30,
+          "teraType": "poison"
+        },
+        {
+          "species": "golduck",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 33,
+          "levelMax": 33,
+          "teraType": "psychic"
+        },
+        {
+          "species": "leafeon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "grass"
+        },
+        {
+          "species": "scyther",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 22,
+          "levelMax": 22,
+          "teraType": "normal"
         }
       ],
       "trainers": [
@@ -5336,6 +5469,42 @@
           ],
           "levelMin": 25,
           "levelMax": 30
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 14,
+          "levelMax": 14,
+          "teraType": "ice"
+        },
+        {
+          "species": "flareon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "fire"
+        },
+        {
+          "species": "houndstone",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 40,
+          "levelMax": 40,
+          "teraType": "ground"
+        },
+        {
+          "species": "flamigo",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 40,
+          "levelMax": 40,
+          "teraType": "bug"
         }
       ],
       "items": [
@@ -5788,6 +5957,33 @@
           ],
           "levelMin": 18,
           "levelMax": 23
+        },
+        {
+          "species": "toxapex",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 37,
+          "levelMax": 37,
+          "teraType": "normal"
+        },
+        {
+          "species": "salandit",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 27,
+          "levelMax": 27,
+          "teraType": "dragon"
+        },
+        {
+          "species": "floette",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 22,
+          "levelMax": 22,
+          "teraType": "grass"
         }
       ],
       "trainers": [
@@ -6749,6 +6945,24 @@
           ],
           "levelMin": 23,
           "levelMax": 28
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 24,
+          "levelMax": 24,
+          "teraType": "ground"
+        },
+        {
+          "species": "tauros-paldea-combat-breed",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 32,
+          "levelMax": 32,
+          "teraType": "electric"
         }
       ],
       "items": [
@@ -7001,6 +7215,14 @@
         },
         {
           "species": "finizen",
+          "methods": [
+            "walk"
+          ],
+          "levelMin": 20,
+          "levelMax": 35
+        },
+        {
+          "species": "flabebe",
           "methods": [
             "walk"
           ],
@@ -7501,6 +7723,42 @@
           ],
           "levelMin": 27,
           "levelMax": 32
+        },
+        {
+          "species": "kirlia",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "fire"
+        },
+        {
+          "species": "falinks",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 30,
+          "levelMax": 30,
+          "teraType": "steel"
+        },
+        {
+          "species": "pyroar",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 36,
+          "levelMax": 36,
+          "teraType": "dark"
+        },
+        {
+          "species": "espeon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "psychic"
         }
       ],
       "trainers": [
@@ -8373,6 +8631,42 @@
           ],
           "levelMin": 20,
           "levelMax": 27
+        },
+        {
+          "species": "ursaring",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 44,
+          "levelMax": 44,
+          "teraType": "flying"
+        },
+        {
+          "species": "espathra",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 45,
+          "levelMax": 45,
+          "teraType": "steel"
+        },
+        {
+          "species": "sneasel",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 41,
+          "levelMax": 41,
+          "teraType": "fighting"
+        },
+        {
+          "species": "lucario",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 75,
+          "levelMax": 75,
+          "teraType": "ice"
         }
       ],
       "items": [
@@ -8835,6 +9129,86 @@
           ],
           "levelMin": 18,
           "levelMax": 23
+        },
+        {
+          "species": "flabebe",
+          "methods": [
+            "walk"
+          ],
+          "levelMin": 18,
+          "levelMax": 23
+        },
+        {
+          "species": "torkoal",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "normal"
+        },
+        {
+          "species": "altaria",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "fairy"
+        },
+        {
+          "species": "lokix",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 25,
+          "levelMax": 25,
+          "teraType": "fighting"
+        },
+        {
+          "species": "buizel",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 21,
+          "levelMax": 21,
+          "teraType": "ice"
+        },
+        {
+          "species": "jolteon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "electric"
+        },
+        {
+          "species": "axew",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 36,
+          "levelMax": 36,
+          "teraType": "ground"
+        },
+        {
+          "species": "tinkatuff",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 36,
+          "levelMax": 36,
+          "teraType": "dark"
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 25,
+          "levelMax": 25,
+          "teraType": "psychic"
         }
       ],
       "trainers": [
@@ -9863,6 +10237,24 @@
           ],
           "levelMin": 33,
           "levelMax": 38
+        },
+        {
+          "species": "garchomp",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "water"
+        },
+        {
+          "species": "naclstack",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 33,
+          "levelMax": 33,
+          "teraType": "ghost"
         }
       ],
       "trainers": [
@@ -10632,6 +11024,24 @@
           ],
           "levelMin": 24,
           "levelMax": 29
+        },
+        {
+          "species": "breloom",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 30,
+          "levelMax": 30,
+          "teraType": "rock"
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 25,
+          "levelMax": 25,
+          "teraType": "psychic"
         }
       ],
       "items": [
@@ -10972,6 +11382,24 @@
           ],
           "levelMin": 28,
           "levelMax": 34
+        },
+        {
+          "species": "sandygast",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 30,
+          "levelMax": 30,
+          "teraType": "grass"
+        },
+        {
+          "species": "cyclizar",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 45,
+          "levelMax": 45,
+          "teraType": "flying"
         }
       ],
       "trainers": [
@@ -11721,6 +12149,15 @@
           ],
           "levelMin": 44,
           "levelMax": 50
+        },
+        {
+          "species": "grafaiai",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 48,
+          "levelMax": 48,
+          "teraType": "bug"
         }
       ],
       "trainers": [
@@ -12352,6 +12789,24 @@
           ],
           "levelMin": 56,
           "levelMax": 61
+        },
+        {
+          "species": "wugtrio",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 60,
+          "levelMax": 60,
+          "teraType": "ground"
+        },
+        {
+          "species": "eelektross",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "dragon"
         }
       ],
       "trainers": [
@@ -12736,6 +13191,15 @@
           ],
           "levelMin": 55,
           "levelMax": 62
+        },
+        {
+          "species": "raichu",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 60,
+          "levelMax": 60,
+          "teraType": "fighting"
         }
       ],
       "items": [
@@ -13290,6 +13754,42 @@
           ],
           "levelMin": 52,
           "levelMax": 57
+        },
+        {
+          "species": "slaking",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "ghost"
+        },
+        {
+          "species": "corviknight",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "fighting"
+        },
+        {
+          "species": "dragonite",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 75,
+          "levelMax": 75,
+          "teraType": "steel"
+        },
+        {
+          "species": "mimikyu-disguised",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "fairy"
         }
       ],
       "trainers": [
@@ -13747,6 +14247,24 @@
           ],
           "levelMin": 48,
           "levelMax": 53
+        },
+        {
+          "species": "sylveon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "fairy"
+        },
+        {
+          "species": "pawmo",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "steel"
         }
       ],
       "trainers": [
@@ -14463,6 +14981,69 @@
           ],
           "levelMin": 44,
           "levelMax": 52
+        },
+        {
+          "species": "primeape",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "poison"
+        },
+        {
+          "species": "frigibax",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 40,
+          "levelMax": 40,
+          "teraType": "dark"
+        },
+        {
+          "species": "veluza",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 49,
+          "levelMax": 49,
+          "teraType": "normal"
+        },
+        {
+          "species": "glaceon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "ice"
+        },
+        {
+          "species": "revavroom",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "fire"
+        },
+        {
+          "species": "pincurchin",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "electric"
+        },
+        {
+          "species": "avalugg",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 45,
+          "levelMax": 45,
+          "teraType": "rock"
         }
       ],
       "trainers": [
@@ -15565,6 +16146,69 @@
           ],
           "levelMin": 40,
           "levelMax": 47
+        },
+        {
+          "species": "tsareena",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "psychic"
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "dragon"
+        },
+        {
+          "species": "slowbro",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "grass"
+        },
+        {
+          "species": "vaporeon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "water"
+        },
+        {
+          "species": "drednaw",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "ice"
+        },
+        {
+          "species": "azumarill",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "fairy"
+        },
+        {
+          "species": "bellibolt",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "water"
         }
       ],
       "trainers": [
@@ -16885,6 +17529,15 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "munchlax",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 20,
+          "levelMax": 20,
+          "teraType": "ghost"
         }
       ]
     },
@@ -17251,6 +17904,24 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "yanma",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 24,
+          "levelMax": 24,
+          "teraType": "psychic"
+        },
+        {
+          "species": "gurdurr",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "dark"
         }
       ]
     },
@@ -17638,6 +18309,33 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "arbok",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 24,
+          "levelMax": 24,
+          "teraType": "electric"
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 25,
+          "levelMax": 25,
+          "teraType": "fighting"
+        },
+        {
+          "species": "poltchageist",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "water"
         }
       ]
     },
@@ -17857,6 +18555,15 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "applin",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 15,
+          "levelMax": 15,
+          "teraType": "bug"
         }
       ]
     },
@@ -18673,6 +19380,24 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 20,
+          "levelMax": 20,
+          "teraType": "fighting"
+        },
+        {
+          "species": "hakamo-o",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 37,
+          "levelMax": 37,
+          "teraType": "steel"
         }
       ]
     },
@@ -19074,6 +19799,15 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "vullaby",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 30,
+          "levelMax": 30,
+          "teraType": "poison"
         }
       ]
     },
@@ -19450,6 +20184,15 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "nosepass",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "electric"
         }
       ]
     },
@@ -19658,6 +20401,15 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "glimmora",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 35,
+          "levelMax": 35,
+          "teraType": "grass"
         }
       ]
     },
@@ -20311,6 +21063,33 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "trevenant",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 54,
+          "levelMax": 54,
+          "teraType": "normal"
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "poison"
+        },
+        {
+          "species": "dusclops",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 53,
+          "levelMax": 53,
+          "teraType": "ice"
         }
       ]
     },
@@ -20495,6 +21274,24 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "slugma",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "rock"
+        },
+        {
+          "species": "lampent",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 45,
+          "levelMax": 45,
+          "teraType": "grass"
         }
       ]
     },
@@ -21088,6 +21885,24 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "swanna",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 41,
+          "levelMax": 41,
+          "teraType": "ice"
+        },
+        {
+          "species": "vikavolt",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 41,
+          "levelMax": 41,
+          "teraType": "grass"
         }
       ]
     },
@@ -21470,6 +22285,42 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "tauros",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 68,
+          "levelMax": 68,
+          "teraType": "fighting"
+        },
+        {
+          "species": "vibrava",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 62,
+          "levelMax": 62,
+          "teraType": "steel"
+        },
+        {
+          "species": "rabsca",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "poison"
+        },
+        {
+          "species": "magmar",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 66,
+          "levelMax": 66,
+          "teraType": "electric"
         }
       ],
       "trainers": [
@@ -22195,6 +23046,42 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "trumbeak",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 58,
+          "levelMax": 58,
+          "teraType": "grass"
+        },
+        {
+          "species": "bruxish",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 53,
+          "levelMax": 53,
+          "teraType": "dark"
+        },
+        {
+          "species": "seadra",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "dragon"
+        },
+        {
+          "species": "muk",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 75,
+          "levelMax": 75,
+          "teraType": "fire"
         }
       ],
       "trainers": [
@@ -22974,6 +23861,33 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "magneton",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 71,
+          "levelMax": 71,
+          "teraType": "grass"
+        },
+        {
+          "species": "hitmontop",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "ice"
+        },
+        {
+          "species": "rhydon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 71,
+          "levelMax": 71,
+          "teraType": "water"
         }
       ],
       "trainers": [
@@ -23650,6 +24564,69 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "golurk",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 77,
+          "levelMax": 77,
+          "teraType": "flying"
+        },
+        {
+          "species": "dewgong",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 74,
+          "levelMax": 74,
+          "teraType": "fairy"
+        },
+        {
+          "species": "abomasnow",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 69,
+          "levelMax": 69,
+          "teraType": "water"
+        },
+        {
+          "species": "duraludon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 70,
+          "levelMax": 70,
+          "teraType": "fighting"
+        },
+        {
+          "species": "lapras",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 77,
+          "levelMax": 77,
+          "teraType": "bug"
+        },
+        {
+          "species": "reuniclus",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 75,
+          "levelMax": 75,
+          "teraType": "fairy"
+        },
+        {
+          "species": "metang",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 64,
+          "levelMax": 64,
+          "teraType": "ghost"
         }
       ],
       "trainers": [
@@ -24215,6 +25192,24 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "eelektross",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 77,
+          "levelMax": 77,
+          "teraType": "steel"
+        },
+        {
+          "species": "porygon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 60,
+          "levelMax": 60,
+          "teraType": "electric"
         }
       ]
     },
@@ -24400,6 +25395,373 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "granbull",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 77,
+          "levelMax": 77,
+          "teraType": "normal"
+        }
+      ]
+    },
+    {
+      "id": "revelers-road",
+      "name": "Reveler's Road",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "ekans",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sandshrew",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "sandslash",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "clefairy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poliwag",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sentret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "furret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hoothoot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spinarak",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pichu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cleffa",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "wooper",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "heracross",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swinub",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "stantler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lotad",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "seedot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nuzleaf",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ralts",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "volbeat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "illumise",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "corphish",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "dusclops",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kricketot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kricketune",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pachirisu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bonsly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "timburr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "petilil",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swanna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "phantump",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noibat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "fomantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "salandit",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "skwovet",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hatenna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "morpeko-full-belly",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "tandemaus",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toedscool",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "orthworm",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poltchageist",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sandslash",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 24,
+          "levelMax": 24,
+          "teraType": "rock",
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 18,
+          "levelMax": 18,
+          "teraType": "fairy",
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
         }
       ]
     }
@@ -26656,5 +28018,2431 @@
     "setModeOption": true,
     "raids": true,
     "overworldAggro": true
+  },
+  "raids": {
+    "tiers": [
+      {
+        "stars": 1,
+        "level": 12
+      },
+      {
+        "stars": 2,
+        "level": 20
+      },
+      {
+        "stars": 3,
+        "level": 35
+      },
+      {
+        "stars": 4,
+        "level": 45
+      },
+      {
+        "stars": 5,
+        "level": 75
+      },
+      {
+        "stars": 6,
+        "level": 75
+      }
+    ],
+    "unlocks": [
+      {
+        "stars": 2
+      },
+      {
+        "stars": 3,
+        "gymsCleared": 3
+      },
+      {
+        "stars": 4,
+        "gymsCleared": 6
+      },
+      {
+        "stars": 5,
+        "afterAnyMilestone": [
+          "finale-professor-sada",
+          "finale-professor-turo"
+        ]
+      },
+      {
+        "stars": 6,
+        "ruleParam": "sixStar"
+      }
+    ],
+    "defaultRegion": "paldea",
+    "regionByAreaTag": {
+      "dlc:teal-mask": "kitakami",
+      "dlc:indigo-disk": "terarium"
+    },
+    "pools": {
+      "paldea": {
+        "1": [
+          {
+            "species": "venonat"
+          },
+          {
+            "species": "shellder"
+          },
+          {
+            "species": "drowzee"
+          },
+          {
+            "species": "pichu"
+          },
+          {
+            "species": "igglybuff"
+          },
+          {
+            "species": "hoppip"
+          },
+          {
+            "species": "sunkern"
+          },
+          {
+            "species": "wooper-paldea"
+          },
+          {
+            "species": "dunsparce"
+          },
+          {
+            "species": "wingull"
+          },
+          {
+            "species": "ralts"
+          },
+          {
+            "species": "surskit"
+          },
+          {
+            "species": "shroomish"
+          },
+          {
+            "species": "makuhita"
+          },
+          {
+            "species": "azurill"
+          },
+          {
+            "species": "swablu"
+          },
+          {
+            "species": "barboach"
+          },
+          {
+            "species": "starly"
+          },
+          {
+            "species": "kricketot"
+          },
+          {
+            "species": "combee"
+          },
+          {
+            "species": "bonsly"
+          },
+          {
+            "species": "finneon"
+          },
+          {
+            "species": "petilil"
+          },
+          {
+            "species": "deerling"
+          },
+          {
+            "species": "tynamo"
+          },
+          {
+            "species": "litleo"
+          },
+          {
+            "species": "flabebe"
+          },
+          {
+            "species": "skiddo"
+          },
+          {
+            "species": "yungoos"
+          },
+          {
+            "species": "crabrawler"
+          },
+          {
+            "species": "rockruff"
+          },
+          {
+            "species": "fomantis"
+          },
+          {
+            "species": "bounsweet"
+          },
+          {
+            "species": "skwovet"
+          },
+          {
+            "species": "rookidee"
+          },
+          {
+            "species": "chewtle"
+          },
+          {
+            "species": "applin"
+          },
+          {
+            "species": "silicobra"
+          },
+          {
+            "species": "toxel"
+          },
+          {
+            "species": "hatenna"
+          },
+          {
+            "species": "snom"
+          },
+          {
+            "species": "lechonk"
+          },
+          {
+            "species": "tarountula"
+          },
+          {
+            "species": "nymble"
+          },
+          {
+            "species": "pawmi"
+          },
+          {
+            "species": "fidough"
+          },
+          {
+            "species": "smoliv"
+          },
+          {
+            "species": "nacli"
+          },
+          {
+            "species": "charcadet"
+          },
+          {
+            "species": "tadbulb"
+          },
+          {
+            "species": "wattrel"
+          },
+          {
+            "species": "maschiff"
+          },
+          {
+            "species": "shroodle"
+          },
+          {
+            "species": "toedscool"
+          },
+          {
+            "species": "rellor"
+          },
+          {
+            "species": "flittle"
+          },
+          {
+            "species": "wiglett"
+          },
+          {
+            "species": "greavard"
+          }
+        ],
+        "2": [
+          {
+            "species": "pikachu"
+          },
+          {
+            "species": "jigglypuff"
+          },
+          {
+            "species": "diglett"
+          },
+          {
+            "species": "meowth"
+          },
+          {
+            "species": "psyduck"
+          },
+          {
+            "species": "mankey"
+          },
+          {
+            "species": "growlithe"
+          },
+          {
+            "species": "slowpoke"
+          },
+          {
+            "species": "magnemite"
+          },
+          {
+            "species": "grimer"
+          },
+          {
+            "species": "shellder"
+          },
+          {
+            "species": "gastly"
+          },
+          {
+            "species": "voltorb"
+          },
+          {
+            "species": "magikarp"
+          },
+          {
+            "species": "mareep"
+          },
+          {
+            "species": "murkrow"
+          },
+          {
+            "species": "misdreavus",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "pineco"
+          },
+          {
+            "species": "teddiursa"
+          },
+          {
+            "species": "houndour"
+          },
+          {
+            "species": "phanpy"
+          },
+          {
+            "species": "slakoth"
+          },
+          {
+            "species": "meditite"
+          },
+          {
+            "species": "gulpin",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "spoink"
+          },
+          {
+            "species": "cacnea"
+          },
+          {
+            "species": "shuppet"
+          },
+          {
+            "species": "snorunt"
+          },
+          {
+            "species": "luvdisc"
+          },
+          {
+            "species": "shinx"
+          },
+          {
+            "species": "buizel"
+          },
+          {
+            "species": "shellos",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "shellos",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "drifloon",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "stunky",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "croagunk"
+          },
+          {
+            "species": "finneon"
+          },
+          {
+            "species": "sandile"
+          },
+          {
+            "species": "gothita"
+          },
+          {
+            "species": "foongus"
+          },
+          {
+            "species": "pawniard"
+          },
+          {
+            "species": "fletchling"
+          },
+          {
+            "species": "skrelp",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "clauncher",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "mudbray"
+          },
+          {
+            "species": "salandit"
+          },
+          {
+            "species": "sandygast"
+          },
+          {
+            "species": "rolycoly"
+          },
+          {
+            "species": "arrokuda"
+          },
+          {
+            "species": "sinistea"
+          },
+          {
+            "species": "impidimp"
+          },
+          {
+            "species": "cufant"
+          },
+          {
+            "species": "tandemaus"
+          },
+          {
+            "species": "bramblin"
+          },
+          {
+            "species": "capsakid"
+          },
+          {
+            "species": "tinkatink"
+          },
+          {
+            "species": "varoom"
+          }
+        ],
+        "3": [
+          {
+            "species": "pikachu"
+          },
+          {
+            "species": "venomoth"
+          },
+          {
+            "species": "haunter"
+          },
+          {
+            "species": "chansey"
+          },
+          {
+            "species": "magikarp"
+          },
+          {
+            "species": "ditto"
+          },
+          {
+            "species": "eevee"
+          },
+          {
+            "species": "dratini"
+          },
+          {
+            "species": "flaaffy"
+          },
+          {
+            "species": "marill"
+          },
+          {
+            "species": "sudowoodo"
+          },
+          {
+            "species": "skiploom"
+          },
+          {
+            "species": "sunflora"
+          },
+          {
+            "species": "girafarig"
+          },
+          {
+            "species": "dunsparce"
+          },
+          {
+            "species": "qwilfish"
+          },
+          {
+            "species": "sneasel"
+          },
+          {
+            "species": "stantler"
+          },
+          {
+            "species": "larvitar",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "pelipper"
+          },
+          {
+            "species": "kirlia"
+          },
+          {
+            "species": "makuhita"
+          },
+          {
+            "species": "sableye"
+          },
+          {
+            "species": "numel"
+          },
+          {
+            "species": "zangoose"
+          },
+          {
+            "species": "seviper"
+          },
+          {
+            "species": "bagon",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "staravia"
+          },
+          {
+            "species": "kricketune"
+          },
+          {
+            "species": "luxio"
+          },
+          {
+            "species": "pachirisu"
+          },
+          {
+            "species": "bronzor"
+          },
+          {
+            "species": "gible"
+          },
+          {
+            "species": "riolu"
+          },
+          {
+            "species": "hippopotas"
+          },
+          {
+            "species": "snover"
+          },
+          {
+            "species": "basculin"
+          },
+          {
+            "species": "zorua"
+          },
+          {
+            "species": "gothorita"
+          },
+          {
+            "species": "axew"
+          },
+          {
+            "species": "cubchoo"
+          },
+          {
+            "species": "rufflet"
+          },
+          {
+            "species": "deino",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "larvesta"
+          },
+          {
+            "species": "fletchinder"
+          },
+          {
+            "species": "dedenne"
+          },
+          {
+            "species": "goomy"
+          },
+          {
+            "species": "bergmite"
+          },
+          {
+            "species": "noibat"
+          },
+          {
+            "species": "gumshoos"
+          },
+          {
+            "species": "mareanie"
+          },
+          {
+            "species": "steenee"
+          },
+          {
+            "species": "oranguru",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "passimian",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "bruxish"
+          },
+          {
+            "species": "greedent"
+          },
+          {
+            "species": "corvisquire"
+          },
+          {
+            "species": "carkol"
+          },
+          {
+            "species": "hattrem"
+          },
+          {
+            "species": "morgrem"
+          },
+          {
+            "species": "pincurchin"
+          },
+          {
+            "species": "indeedee-male"
+          },
+          {
+            "species": "indeedee-female"
+          },
+          {
+            "species": "dreepy",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "oinkologne"
+          },
+          {
+            "species": "oinkologne-female"
+          },
+          {
+            "species": "spidops"
+          },
+          {
+            "species": "lokix"
+          },
+          {
+            "species": "pawmo"
+          },
+          {
+            "species": "dolliv"
+          },
+          {
+            "species": "naclstack"
+          },
+          {
+            "species": "charcadet"
+          },
+          {
+            "species": "tinkatuff"
+          },
+          {
+            "species": "finizen"
+          },
+          {
+            "species": "glimmet"
+          },
+          {
+            "species": "cetoddle"
+          },
+          {
+            "species": "frigibax"
+          }
+        ],
+        "4": [
+          {
+            "species": "raichu"
+          },
+          {
+            "species": "wigglytuff"
+          },
+          {
+            "species": "dugtrio"
+          },
+          {
+            "species": "persian"
+          },
+          {
+            "species": "golduck"
+          },
+          {
+            "species": "primeape"
+          },
+          {
+            "species": "magneton"
+          },
+          {
+            "species": "muk"
+          },
+          {
+            "species": "cloyster"
+          },
+          {
+            "species": "hypno"
+          },
+          {
+            "species": "electrode"
+          },
+          {
+            "species": "scyther"
+          },
+          {
+            "species": "tauros-paldea-combat-breed"
+          },
+          {
+            "species": "ditto"
+          },
+          {
+            "species": "dragonair"
+          },
+          {
+            "species": "ampharos"
+          },
+          {
+            "species": "azumarill"
+          },
+          {
+            "species": "forretress"
+          },
+          {
+            "species": "heracross"
+          },
+          {
+            "species": "ursaring"
+          },
+          {
+            "species": "donphan"
+          },
+          {
+            "species": "pupitar",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "masquerain"
+          },
+          {
+            "species": "vigoroth"
+          },
+          {
+            "species": "medicham"
+          },
+          {
+            "species": "swalot",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "torkoal"
+          },
+          {
+            "species": "grumpig"
+          },
+          {
+            "species": "cacturne"
+          },
+          {
+            "species": "zangoose"
+          },
+          {
+            "species": "seviper"
+          },
+          {
+            "species": "whiscash"
+          },
+          {
+            "species": "banette"
+          },
+          {
+            "species": "tropius"
+          },
+          {
+            "species": "shelgon",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "vespiquen"
+          },
+          {
+            "species": "floatzel"
+          },
+          {
+            "species": "gastrodon",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "gastrodon",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "drifblim",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "skuntank",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "gabite"
+          },
+          {
+            "species": "toxicroak"
+          },
+          {
+            "species": "lumineon"
+          },
+          {
+            "species": "rotom"
+          },
+          {
+            "species": "lilligant"
+          },
+          {
+            "species": "krokorok"
+          },
+          {
+            "species": "sawsbuck"
+          },
+          {
+            "species": "alomomola"
+          },
+          {
+            "species": "eelektrik"
+          },
+          {
+            "species": "fraxure"
+          },
+          {
+            "species": "beartic"
+          },
+          {
+            "species": "cryogonal"
+          },
+          {
+            "species": "bisharp"
+          },
+          {
+            "species": "zweilous",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "pyroar"
+          },
+          {
+            "species": "gogoat"
+          },
+          {
+            "species": "hawlucha"
+          },
+          {
+            "species": "dedenne"
+          },
+          {
+            "species": "sliggoo"
+          },
+          {
+            "species": "crabominable"
+          },
+          {
+            "species": "oricorio-baile"
+          },
+          {
+            "species": "lycanroc-midday"
+          },
+          {
+            "species": "lycanroc-midnight"
+          },
+          {
+            "species": "lurantis"
+          },
+          {
+            "species": "komala"
+          },
+          {
+            "species": "drednaw"
+          },
+          {
+            "species": "sandaconda"
+          },
+          {
+            "species": "barraskewda"
+          },
+          {
+            "species": "polteageist"
+          },
+          {
+            "species": "falinks"
+          },
+          {
+            "species": "frosmoth"
+          },
+          {
+            "species": "stonjourner",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "eiscue-ice",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "drakloak",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "maushold"
+          },
+          {
+            "species": "dachsbun"
+          },
+          {
+            "species": "squawkabilly-green-plumage"
+          },
+          {
+            "species": "bellibolt"
+          },
+          {
+            "species": "kilowattrel"
+          },
+          {
+            "species": "grafaiai"
+          },
+          {
+            "species": "toedscruel"
+          },
+          {
+            "species": "scovillain"
+          },
+          {
+            "species": "rabsca"
+          },
+          {
+            "species": "espathra"
+          },
+          {
+            "species": "wugtrio"
+          },
+          {
+            "species": "cyclizar"
+          },
+          {
+            "species": "houndstone"
+          },
+          {
+            "species": "flamigo"
+          },
+          {
+            "species": "veluza"
+          },
+          {
+            "species": "clodsire"
+          },
+          {
+            "species": "farigiraf"
+          },
+          {
+            "species": "dudunsparce"
+          }
+        ],
+        "5": [
+          {
+            "species": "raichu"
+          },
+          {
+            "species": "arcanine"
+          },
+          {
+            "species": "slowbro"
+          },
+          {
+            "species": "cloyster"
+          },
+          {
+            "species": "gengar"
+          },
+          {
+            "species": "scyther"
+          },
+          {
+            "species": "tauros-paldea-blaze-breed",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "tauros-paldea-aqua-breed",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "gyarados"
+          },
+          {
+            "species": "ditto"
+          },
+          {
+            "species": "eevee"
+          },
+          {
+            "species": "dragonite"
+          },
+          {
+            "species": "slowking"
+          },
+          {
+            "species": "scizor"
+          },
+          {
+            "species": "delibird"
+          },
+          {
+            "species": "houndoom"
+          },
+          {
+            "species": "blissey"
+          },
+          {
+            "species": "tyranitar",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "gardevoir"
+          },
+          {
+            "species": "breloom"
+          },
+          {
+            "species": "slaking"
+          },
+          {
+            "species": "hariyama"
+          },
+          {
+            "species": "sableye"
+          },
+          {
+            "species": "camerupt"
+          },
+          {
+            "species": "altaria"
+          },
+          {
+            "species": "glalie"
+          },
+          {
+            "species": "salamence",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "staraptor"
+          },
+          {
+            "species": "luxray"
+          },
+          {
+            "species": "drifblim",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "mismagius",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "honchkrow"
+          },
+          {
+            "species": "bronzong"
+          },
+          {
+            "species": "garchomp"
+          },
+          {
+            "species": "hippowdon"
+          },
+          {
+            "species": "abomasnow"
+          },
+          {
+            "species": "weavile"
+          },
+          {
+            "species": "magnezone"
+          },
+          {
+            "species": "gallade"
+          },
+          {
+            "species": "froslass"
+          },
+          {
+            "species": "rotom"
+          },
+          {
+            "species": "krookodile"
+          },
+          {
+            "species": "zoroark"
+          },
+          {
+            "species": "gothitelle"
+          },
+          {
+            "species": "amoonguss"
+          },
+          {
+            "species": "eelektross"
+          },
+          {
+            "species": "haxorus"
+          },
+          {
+            "species": "braviary"
+          },
+          {
+            "species": "hydreigon",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "volcarona"
+          },
+          {
+            "species": "talonflame"
+          },
+          {
+            "species": "florges"
+          },
+          {
+            "species": "dragalge",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "clawitzer",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "goodra"
+          },
+          {
+            "species": "avalugg"
+          },
+          {
+            "species": "noivern"
+          },
+          {
+            "species": "mudsdale"
+          },
+          {
+            "species": "tsareena"
+          },
+          {
+            "species": "oranguru",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "passimian",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "mimikyu-disguised"
+          },
+          {
+            "species": "greedent"
+          },
+          {
+            "species": "corviknight"
+          },
+          {
+            "species": "coalossal"
+          },
+          {
+            "species": "flapple"
+          },
+          {
+            "species": "appletun"
+          },
+          {
+            "species": "toxtricity-amped",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "toxtricity-low-key",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "polteageist"
+          },
+          {
+            "species": "hatterene"
+          },
+          {
+            "species": "grimmsnarl"
+          },
+          {
+            "species": "falinks"
+          },
+          {
+            "species": "pincurchin"
+          },
+          {
+            "species": "indeedee-male"
+          },
+          {
+            "species": "indeedee-female"
+          },
+          {
+            "species": "copperajah"
+          },
+          {
+            "species": "dragapult",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "pawmot"
+          },
+          {
+            "species": "arboliva"
+          },
+          {
+            "species": "garganacl"
+          },
+          {
+            "species": "armarouge",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "ceruledge",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "mabosstiff"
+          },
+          {
+            "species": "brambleghast"
+          },
+          {
+            "species": "tinkaton"
+          },
+          {
+            "species": "bombirdier"
+          },
+          {
+            "species": "palafin"
+          },
+          {
+            "species": "revavroom"
+          },
+          {
+            "species": "orthworm"
+          },
+          {
+            "species": "glimmora"
+          },
+          {
+            "species": "cetitan"
+          },
+          {
+            "species": "dondozo"
+          },
+          {
+            "species": "tatsugiri-curly"
+          },
+          {
+            "species": "annihilape"
+          },
+          {
+            "species": "kingambit"
+          },
+          {
+            "species": "baxcalibur"
+          }
+        ],
+        "6": [
+          {
+            "species": "gengar"
+          },
+          {
+            "species": "tauros-paldea-combat-breed"
+          },
+          {
+            "species": "tauros-paldea-blaze-breed",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "tauros-paldea-aqua-breed",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "gyarados"
+          },
+          {
+            "species": "ditto"
+          },
+          {
+            "species": "vaporeon"
+          },
+          {
+            "species": "jolteon"
+          },
+          {
+            "species": "flareon"
+          },
+          {
+            "species": "dragonite"
+          },
+          {
+            "species": "espeon"
+          },
+          {
+            "species": "umbreon"
+          },
+          {
+            "species": "slowking"
+          },
+          {
+            "species": "scizor"
+          },
+          {
+            "species": "heracross"
+          },
+          {
+            "species": "blissey"
+          },
+          {
+            "species": "tyranitar",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "pelipper"
+          },
+          {
+            "species": "gardevoir"
+          },
+          {
+            "species": "breloom"
+          },
+          {
+            "species": "torkoal"
+          },
+          {
+            "species": "salamence",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "staraptor"
+          },
+          {
+            "species": "garchomp"
+          },
+          {
+            "species": "hippowdon"
+          },
+          {
+            "species": "magnezone"
+          },
+          {
+            "species": "leafeon"
+          },
+          {
+            "species": "glaceon"
+          },
+          {
+            "species": "gallade"
+          },
+          {
+            "species": "amoonguss"
+          },
+          {
+            "species": "haxorus"
+          },
+          {
+            "species": "hydreigon",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "volcarona"
+          },
+          {
+            "species": "talonflame"
+          },
+          {
+            "species": "dragalge",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "clawitzer",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "sylveon"
+          },
+          {
+            "species": "goodra"
+          },
+          {
+            "species": "avalugg"
+          },
+          {
+            "species": "lycanroc-dusk"
+          },
+          {
+            "species": "toxapex"
+          },
+          {
+            "species": "mimikyu-disguised"
+          },
+          {
+            "species": "corviknight"
+          },
+          {
+            "species": "pincurchin"
+          },
+          {
+            "species": "frosmoth"
+          },
+          {
+            "species": "dragapult",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "pawmot"
+          },
+          {
+            "species": "maushold"
+          },
+          {
+            "species": "dachsbun"
+          },
+          {
+            "species": "garganacl"
+          },
+          {
+            "species": "armarouge",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "ceruledge",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "kilowattrel"
+          },
+          {
+            "species": "mabosstiff"
+          },
+          {
+            "species": "grafaiai"
+          },
+          {
+            "species": "toedscruel"
+          },
+          {
+            "species": "klawf"
+          },
+          {
+            "species": "tinkaton"
+          },
+          {
+            "species": "bombirdier"
+          },
+          {
+            "species": "revavroom"
+          },
+          {
+            "species": "cyclizar"
+          },
+          {
+            "species": "orthworm"
+          },
+          {
+            "species": "glimmora"
+          },
+          {
+            "species": "cetitan"
+          },
+          {
+            "species": "dondozo"
+          },
+          {
+            "species": "annihilape"
+          },
+          {
+            "species": "clodsire"
+          },
+          {
+            "species": "farigiraf"
+          },
+          {
+            "species": "kingambit"
+          },
+          {
+            "species": "baxcalibur"
+          }
+        ]
+      },
+      "kitakami": {
+        "1": [
+          {
+            "species": "ekans"
+          },
+          {
+            "species": "sandshrew"
+          },
+          {
+            "species": "poliwag"
+          },
+          {
+            "species": "geodude"
+          },
+          {
+            "species": "sentret"
+          },
+          {
+            "species": "hoothoot"
+          },
+          {
+            "species": "spinarak"
+          },
+          {
+            "species": "cleffa"
+          },
+          {
+            "species": "wooper"
+          },
+          {
+            "species": "poochyena"
+          },
+          {
+            "species": "chingling"
+          },
+          {
+            "species": "sewaddle"
+          },
+          {
+            "species": "ducklett"
+          },
+          {
+            "species": "grubbin"
+          },
+          {
+            "species": "cutiefly"
+          }
+        ],
+        "2": [
+          {
+            "species": "vulpix"
+          },
+          {
+            "species": "bellsprout"
+          },
+          {
+            "species": "yanma"
+          },
+          {
+            "species": "slugma"
+          },
+          {
+            "species": "swinub"
+          },
+          {
+            "species": "lotad"
+          },
+          {
+            "species": "seedot"
+          },
+          {
+            "species": "volbeat",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "illumise",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "corphish"
+          },
+          {
+            "species": "feebas"
+          },
+          {
+            "species": "duskull"
+          },
+          {
+            "species": "munchlax"
+          },
+          {
+            "species": "timburr"
+          },
+          {
+            "species": "litwick"
+          },
+          {
+            "species": "applin"
+          }
+        ],
+        "3": [
+          {
+            "species": "ekans"
+          },
+          {
+            "species": "sandshrew"
+          },
+          {
+            "species": "clefairy"
+          },
+          {
+            "species": "poliwhirl"
+          },
+          {
+            "species": "weepinbell"
+          },
+          {
+            "species": "furret"
+          },
+          {
+            "species": "noctowl"
+          },
+          {
+            "species": "ariados"
+          },
+          {
+            "species": "aipom",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "gligar",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "lombre"
+          },
+          {
+            "species": "nuzleaf"
+          },
+          {
+            "species": "nosepass"
+          },
+          {
+            "species": "feebas"
+          },
+          {
+            "species": "chingling"
+          },
+          {
+            "species": "munchlax"
+          },
+          {
+            "species": "gurdurr"
+          },
+          {
+            "species": "swadloon"
+          },
+          {
+            "species": "basculin-white-striped"
+          },
+          {
+            "species": "mienfoo"
+          },
+          {
+            "species": "vullaby"
+          },
+          {
+            "species": "phantump"
+          },
+          {
+            "species": "charjabug"
+          },
+          {
+            "species": "jangmo-o"
+          },
+          {
+            "species": "applin"
+          },
+          {
+            "species": "poltchageist"
+          }
+        ],
+        "4": [
+          {
+            "species": "clefable"
+          },
+          {
+            "species": "graveler"
+          },
+          {
+            "species": "furret"
+          },
+          {
+            "species": "noctowl"
+          },
+          {
+            "species": "ariados"
+          },
+          {
+            "species": "quagsire"
+          },
+          {
+            "species": "magcargo"
+          },
+          {
+            "species": "piloswine"
+          },
+          {
+            "species": "mightyena"
+          },
+          {
+            "species": "volbeat",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "illumise",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "crawdaunt"
+          },
+          {
+            "species": "dusclops"
+          },
+          {
+            "species": "chimecho"
+          },
+          {
+            "species": "leavanny"
+          },
+          {
+            "species": "swanna"
+          },
+          {
+            "species": "lampent"
+          },
+          {
+            "species": "carbink"
+          },
+          {
+            "species": "ribombee"
+          },
+          {
+            "species": "hakamo-o"
+          },
+          {
+            "species": "cramorant",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "morpeko-full-belly",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "dipplin"
+          }
+        ],
+        "5": [
+          {
+            "species": "ninetales"
+          },
+          {
+            "species": "poliwrath"
+          },
+          {
+            "species": "victreebel"
+          },
+          {
+            "species": "golem"
+          },
+          {
+            "species": "snorlax"
+          },
+          {
+            "species": "politoed"
+          },
+          {
+            "species": "ludicolo"
+          },
+          {
+            "species": "shiftry"
+          },
+          {
+            "species": "milotic"
+          },
+          {
+            "species": "ambipom",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "yanmega"
+          },
+          {
+            "species": "gliscor",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "mamoswine"
+          },
+          {
+            "species": "probopass"
+          },
+          {
+            "species": "dusknoir"
+          },
+          {
+            "species": "conkeldurr"
+          },
+          {
+            "species": "chandelure"
+          },
+          {
+            "species": "mienshao"
+          },
+          {
+            "species": "mandibuzz"
+          },
+          {
+            "species": "trevenant"
+          },
+          {
+            "species": "vikavolt"
+          },
+          {
+            "species": "kommo-o"
+          },
+          {
+            "species": "basculegion-male",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "basculegion-male",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "sinistcha"
+          }
+        ],
+        "6": [
+          {
+            "species": "clefable"
+          },
+          {
+            "species": "ninetales"
+          },
+          {
+            "species": "poliwrath"
+          },
+          {
+            "species": "golem"
+          },
+          {
+            "species": "snorlax"
+          },
+          {
+            "species": "politoed"
+          },
+          {
+            "species": "quagsire"
+          },
+          {
+            "species": "ludicolo"
+          },
+          {
+            "species": "shiftry"
+          },
+          {
+            "species": "crawdaunt"
+          },
+          {
+            "species": "milotic"
+          },
+          {
+            "species": "ambipom",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "yanmega"
+          },
+          {
+            "species": "gliscor",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "mamoswine"
+          },
+          {
+            "species": "dusknoir"
+          },
+          {
+            "species": "conkeldurr"
+          },
+          {
+            "species": "leavanny"
+          },
+          {
+            "species": "chandelure"
+          },
+          {
+            "species": "mienshao"
+          },
+          {
+            "species": "mandibuzz"
+          },
+          {
+            "species": "trevenant"
+          },
+          {
+            "species": "kommo-o"
+          },
+          {
+            "species": "morpeko-full-belly",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "basculegion-male",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "basculegion-male",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "sinistcha"
+          }
+        ]
+      },
+      "terarium": {
+        "1": [
+          {
+            "species": "oddish"
+          },
+          {
+            "species": "exeggcute"
+          },
+          {
+            "species": "horsea"
+          },
+          {
+            "species": "chinchou"
+          },
+          {
+            "species": "snubbull"
+          },
+          {
+            "species": "tyrogue"
+          },
+          {
+            "species": "blitzle"
+          },
+          {
+            "species": "scraggy"
+          },
+          {
+            "species": "joltik"
+          },
+          {
+            "species": "espurr"
+          },
+          {
+            "species": "pikipek"
+          }
+        ],
+        "2": [
+          {
+            "species": "tentacool"
+          },
+          {
+            "species": "doduo"
+          },
+          {
+            "species": "seel"
+          },
+          {
+            "species": "elekid"
+          },
+          {
+            "species": "magby"
+          },
+          {
+            "species": "trapinch"
+          },
+          {
+            "species": "cottonee"
+          },
+          {
+            "species": "minccino"
+          },
+          {
+            "species": "solosis"
+          },
+          {
+            "species": "dewpider"
+          },
+          {
+            "species": "milcery"
+          }
+        ],
+        "3": [
+          {
+            "species": "sandshrew-alola",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "vulpix-alola",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "gloom"
+          },
+          {
+            "species": "diglett-alola"
+          },
+          {
+            "species": "geodude-alola"
+          },
+          {
+            "species": "slowpoke-galar"
+          },
+          {
+            "species": "grimer-alola"
+          },
+          {
+            "species": "rhyhorn"
+          },
+          {
+            "species": "seadra"
+          },
+          {
+            "species": "porygon"
+          },
+          {
+            "species": "chinchou"
+          },
+          {
+            "species": "plusle"
+          },
+          {
+            "species": "minun"
+          },
+          {
+            "species": "beldum"
+          },
+          {
+            "species": "cranidos",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "shieldon",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "drilbur"
+          },
+          {
+            "species": "duosion"
+          },
+          {
+            "species": "golett"
+          },
+          {
+            "species": "inkay"
+          },
+          {
+            "species": "trumbeak"
+          },
+          {
+            "species": "comfey"
+          }
+        ],
+        "4": [
+          {
+            "species": "vileplume"
+          },
+          {
+            "species": "tentacruel"
+          },
+          {
+            "species": "dodrio"
+          },
+          {
+            "species": "dewgong"
+          },
+          {
+            "species": "rhydon"
+          },
+          {
+            "species": "electabuzz"
+          },
+          {
+            "species": "magmar"
+          },
+          {
+            "species": "lanturn"
+          },
+          {
+            "species": "bellossom"
+          },
+          {
+            "species": "granbull"
+          },
+          {
+            "species": "vibrava"
+          },
+          {
+            "species": "metang"
+          },
+          {
+            "species": "rampardos",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "bastiodon",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "zebstrika"
+          },
+          {
+            "species": "whimsicott"
+          },
+          {
+            "species": "scrafty"
+          },
+          {
+            "species": "galvantula"
+          },
+          {
+            "species": "meowstic",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "meowstic",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "araquanid"
+          }
+        ],
+        "5": [
+          {
+            "species": "exeggutor"
+          },
+          {
+            "species": "hitmonlee"
+          },
+          {
+            "species": "hitmonchan"
+          },
+          {
+            "species": "lapras"
+          },
+          {
+            "species": "skarmory"
+          },
+          {
+            "species": "kingdra"
+          },
+          {
+            "species": "porygon2"
+          },
+          {
+            "species": "hitmontop"
+          },
+          {
+            "species": "flygon"
+          },
+          {
+            "species": "metagross"
+          },
+          {
+            "species": "rhyperior"
+          },
+          {
+            "species": "electivire"
+          },
+          {
+            "species": "magmortar"
+          },
+          {
+            "species": "porygon-z"
+          },
+          {
+            "species": "excadrill"
+          },
+          {
+            "species": "reuniclus"
+          },
+          {
+            "species": "golurk"
+          },
+          {
+            "species": "malamar"
+          },
+          {
+            "species": "minior-red-meteor"
+          },
+          {
+            "species": "alcremie"
+          },
+          {
+            "species": "duraludon"
+          }
+        ],
+        "6": [
+          {
+            "species": "sandslash-alola",
+            "version": [
+              "violet"
+            ]
+          },
+          {
+            "species": "ninetales-alola",
+            "version": [
+              "scarlet"
+            ]
+          },
+          {
+            "species": "dugtrio-alola"
+          },
+          {
+            "species": "golem-alola"
+          },
+          {
+            "species": "slowbro-galar"
+          },
+          {
+            "species": "muk-alola"
+          },
+          {
+            "species": "exeggutor-alola"
+          },
+          {
+            "species": "lapras"
+          },
+          {
+            "species": "slowking-galar"
+          },
+          {
+            "species": "skarmory"
+          },
+          {
+            "species": "kingdra"
+          },
+          {
+            "species": "porygon2"
+          },
+          {
+            "species": "flygon"
+          },
+          {
+            "species": "metagross"
+          },
+          {
+            "species": "rhyperior"
+          },
+          {
+            "species": "electivire"
+          },
+          {
+            "species": "magmortar"
+          },
+          {
+            "species": "porygon-z"
+          },
+          {
+            "species": "excadrill"
+          },
+          {
+            "species": "whimsicott"
+          },
+          {
+            "species": "reuniclus"
+          },
+          {
+            "species": "golurk"
+          },
+          {
+            "species": "malamar"
+          },
+          {
+            "species": "alcremie"
+          },
+          {
+            "species": "duraludon"
+          },
+          {
+            "species": "kleavor"
+          },
+          {
+            "species": "overqwil"
+          }
+        ]
+      }
+    }
   }
 }

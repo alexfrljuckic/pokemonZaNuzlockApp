@@ -3,21 +3,15 @@ import { frontierAreas, type Area, type Milestone, type RunState } from '@nuzloc
 import { mapHelpers, type GameMap, type MapNode } from '../lib/maps';
 import { SpriteImg } from './SpriteImg';
 import { previewSpecies } from '../lib/previewSpecies';
+import { areaProgress, RAID_GLYPH, type NodeState } from '../lib/areaProgress';
 
-type NodeState = 'locked' | 'available' | 'caught' | 'failed' | 'skipped';
-
-function nodeStateFor(area: Area, state: RunState): NodeState {
-  const outcome = state.encounterOutcomes[area.id];
-  if (outcome) return outcome as NodeState;
-  // Routes are never locked in the UI — every area is interactable at any time.
-  return 'available';
-}
-
-const BADGE_GLYPH: Partial<Record<NodeState, string>> = {
+const OUTCOME_GLYPH: Record<'caught' | 'failed' | 'skipped', string> = {
   caught: '✓',
   failed: '✕',
   skipped: '–',
 };
+// tooltip wording for the non-obvious states
+const STATE_LABEL: Partial<Record<NodeState, string>> = { rolled: 'rolled', partial: 'partly done' };
 
 const MAX_ZOOM = 8;
 // Auto-fit-to-frontier zoom is kept in a comfortable band: always zoom in a
@@ -259,7 +253,7 @@ export function RouteMap({
   const hoveredArea = hovered ? areaById.get(hovered) : null;
   const hoveredZone = hovered && !hoveredArea ? zones?.get(hovered) : null;
   const hoveredNode = hovered ? mapNode(hovered) : null;
-  const hoveredState = hoveredArea ? nodeStateFor(hoveredArea, state) : null;
+  const hoveredState = hoveredArea ? areaProgress(hoveredArea, state).node : null;
 
   const vw = w / view.scale;
   const vh = h / view.scale;
@@ -373,11 +367,12 @@ export function RouteMap({
               </g>
             );
           }
-          const st = nodeStateFor(area, state);
+          const progress = areaProgress(area, state);
+          const st = progress.node;
           // any unlocked area is clickable — available opens the encounter
           // picker, a resolved one opens its outcome + reset.
           const interactive = st !== 'locked';
-          const badge = BADGE_GLYPH[st];
+          const badge = progress.encounter ? OUTCOME_GLYPH[progress.encounter] : st === 'rolled' ? '🎲' : undefined;
           // "up next" glow: the sliding frontier window on normal maps, or every
           // unresolved node on busy-backdrop maps (Grand Underground) so they're
           // findable.
@@ -411,7 +406,14 @@ export function RouteMap({
               {badge && (
                 <g className="route-region-badge" transform={`translate(${node.x + node.w - 12} ${node.y + 12})`}>
                   <circle r={11} />
-                  <text y={4.5} fontSize={14}>{badge}</text>
+                  <text y={4.5} fontSize={st === 'rolled' ? 11 : 14}>{badge}</text>
+                </g>
+              )}
+              {/* raid slot (raid-encounters rule): ☆ still to do, ★ caught, ✕ lost, – skipped */}
+              {progress.raid && (
+                <g className={`route-region-badge route-raid-badge route-raid-${progress.raid}`} transform={`translate(${node.x + 12} ${node.y + node.h - 12})`}>
+                  <circle r={10} />
+                  <text y={4.5} fontSize={13}>{RAID_GLYPH[progress.raid]}</text>
                 </g>
               )}
             </g>
@@ -461,13 +463,34 @@ export function RouteMap({
           </span>{' '}
           Skipped
         </li>
+        {state.ruleset.rules['random-encounter-roll']?.enabled && (
+          <li>
+            <span className="rlg-swatch rlg-rolled" aria-hidden="true">
+              🎲
+            </span>{' '}
+            Rolled, not caught yet
+          </li>
+        )}
+        {state.ruleset.rules['raid-encounters']?.enabled && (
+          <>
+            <li>
+              <span className="rlg-swatch rlg-partial" aria-hidden="true" /> Partly done (encounter or raid left)
+            </li>
+            <li>
+              <span className="rlg-swatch rlg-raid" aria-hidden="true">
+                ☆
+              </span>{' '}
+              Raid to do · ★ raid caught
+            </li>
+          </>
+        )}
       </ul>
 
       {hoveredArea && hoveredNode && tipVisible && (
         <div className="route-tip" style={tipStyle}>
           <div className="route-tip-head">
             <strong>{hoveredArea.name}</strong>
-            <span className={`route-tip-state route-tip-${hoveredState}`}>{hoveredState}</span>
+            <span className={`route-tip-state route-tip-${hoveredState}`}>{hoveredState ? (STATE_LABEL[hoveredState] ?? hoveredState) : null}</span>
           </div>
           <div className="route-tip-sprites">
             {previewSpecies(hoveredArea, version)
@@ -482,7 +505,7 @@ export function RouteMap({
               <span className="muted">No wild encounters</span>
             )}
           </div>
-          {hoveredState === 'available' && (
+          {(hoveredState === 'available' || hoveredState === 'rolled' || hoveredState === 'partial') && (
             <div className="route-tip-cta">{tapPreview ? 'Double-tap to resolve encounter' : 'Click to resolve encounter'}</div>
           )}
         </div>

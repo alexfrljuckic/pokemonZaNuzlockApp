@@ -1,6 +1,8 @@
 import { classifyEncounterPool, frontierAreas, poolUpdateOffer, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
 import { ConfirmAction } from '../ConfirmAction';
 import { AreaEncounter } from './AreaEncounter';
+import { RaidSection } from './RaidSection';
+import { areaProgress, RAID_GLYPH } from '../../lib/areaProgress';
 import { ShinyClauseCatch } from './ShinyClauseCatch';
 import { CaughtHere } from './CaughtHere';
 import { type Outcome } from './EncounterForm';
@@ -65,6 +67,14 @@ export function AreaList({
               ) : (
                 !outcome && <span className="muted">{availableCount} available</span>
               )}
+              {(() => {
+                const raid = areaProgress(area, state).raid;
+                return raid ? (
+                  <span className={`raid-chip raid-chip-${raid}`} title={raid === 'pending' ? 'Raid catch still to do' : `Raid: ${raid}`}>
+                    {RAID_GLYPH[raid]} raid
+                  </span>
+                ) : null;
+              })()}
             </button>
             {openAreaId === area.id && <PoolUpdateNotice area={area} state={state} runId={runId} onChange={onChange} />}
             {openAreaId === area.id &&
@@ -96,6 +106,7 @@ export function AreaList({
               ))}
             {openAreaId === area.id && (
               <>
+                <RaidSection area={area} state={state} ctx={ctx} runId={runId} onChange={onChange} />
                 <ShinyClauseCatch
                   area={area}
                   state={state}

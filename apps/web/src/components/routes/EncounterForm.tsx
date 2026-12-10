@@ -18,12 +18,13 @@ export function dupesScope(state: RunState): string | undefined {
 /** The four display buckets, rendered in this order; empty buckets are omitted.
  * A single species can appear in more than one bucket at its own per-bucket
  * rate (Psyduck: 2% walking + 30% surfing) — that's the whole point. */
-type GroupKey = 'walking' | 'surfing' | 'fishing' | 'other';
-const GROUP_ORDER: GroupKey[] = ['walking', 'surfing', 'fishing', 'other'];
+type GroupKey = 'walking' | 'surfing' | 'fishing' | 'tera' | 'other';
+const GROUP_ORDER: GroupKey[] = ['walking', 'surfing', 'fishing', 'tera', 'other'];
 const GROUP_LABEL: Record<GroupKey, string> = {
   walking: 'Walking',
   surfing: 'Surfing',
   fishing: 'Fishing',
+  tera: 'Tera Pokémon',
   other: 'Other',
 };
 
@@ -34,6 +35,8 @@ function groupForMethod(method: string): GroupKey {
   if (method === 'walk') return 'walking';
   if (method === 'surf') return 'surfing';
   if (method === 'old-rod' || method === 'good-rod' || method === 'super-rod') return 'fishing';
+  // SV overworld Tera Pokémon: one fixed Pokémon per spot with a set Tera Type
+  if (method === 'tera') return 'tera';
   return 'other';
 }
 
@@ -183,8 +186,10 @@ function groupEntries(pool: ClassifiedEncounter[], scope: string | undefined): G
         ({ species: slot.species, subMethods: [], available: false, unavailable: undefined, tier: slot.tier, byPeriod: {}, hasTime: false, floors: [], weather: [], levelMin: undefined, levelMax: undefined } as GroupEntry & {
           available: boolean;
         });
-      if (!cur.subMethods.some((s) => s.method === method)) {
-        cur.subMethods.push({ method, rate: slot.rate });
+      // a Tera slot's "sub-method" reads as its Tera Type ("Tera Ghost")
+      const label = method === 'tera' && slot.teraType ? `Tera ${slot.teraType[0].toUpperCase()}${slot.teraType.slice(1)}` : method;
+      if (!cur.subMethods.some((s) => s.method === label)) {
+        cur.subMethods.push({ method: label, rate: slot.rate });
       }
       // time-of-day: a slot with conditions.time spawns only in those periods;
       // no condition = spawns any time (fills all periods at this rate).

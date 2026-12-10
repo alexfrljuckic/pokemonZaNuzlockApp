@@ -6,7 +6,8 @@
 // pool. Three areas the image doesn't name are BEST GUESSES pending a check:
 // Dreaded Den (north-west slope of Oni Mountain), Chilling Waterhead (the lake
 // at the head of the river north of the summit) and Kitakami Road (the road
-// north-east out of Mossui Town).
+// north-east out of Mossui Town). Reveler's Road (added after the first import
+// missed it) is also a best guess: the road running south past Apple Hills.
 import type { GameMap } from './types';
 
 export const KITAKAMI_MAP: GameMap = {
@@ -30,12 +31,14 @@ export const KITAKAMI_MAP: GameMap = {
     { id: 'mossui-town', x: 231, y: 328, w: 58, h: 34, kind: 'town' },
     { id: 'apple-hills', x: 162, y: 360, w: 70, h: 32, kind: 'route' },
     { id: 'mossfell-confluence', x: 366, y: 362, w: 70, h: 44, kind: 'route' },
+    { id: 'revelers-road', x: 196, y: 394, w: 58, h: 30, kind: 'route' }, // best guess
   ],
   // decorative, schematic fallback only (drawn when the backdrop fails to load)
   edges: [
     ['mossui-town', 'loyalty-plaza'],
     ['mossui-town', 'kitakami-road'],
     ['loyalty-plaza', 'apple-hills'],
+    ['apple-hills', 'revelers-road'],
     ['kitakami-road', 'kitakami-hall'],
     ['kitakami-hall', 'fellhorn-gorge'],
     ['kitakami-hall', 'mossfell-confluence'],

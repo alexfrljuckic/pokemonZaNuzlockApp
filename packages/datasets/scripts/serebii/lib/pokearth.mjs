@@ -89,3 +89,45 @@ export function parseSpeciesGrid(html) {
   }
   return grid;
 }
+
+/**
+ * Serebii's "Wild Tera Type Pokémon" list (scarletviolet/wildteratypepokemon.shtml)
+ * → one row per overworld Tera Pokémon: the pokearth area it's in
+ * (`region`/`slug` from the area link), the species (`dexSlug` from the dex
+ * link, `sprite` file for forms), its fixed level and Tera Type.
+ */
+export function parseWildTera(html) {
+  const out = [];
+  for (const [, tbl] of html.matchAll(/<table class="trainer" align="center">([\s\S]*?)<\/table>/g)) {
+    const area = tbl.match(/href="\/pokearth\/(\w+)\/([^"]+)\.shtml"><h3>/);
+    if (!area) continue;
+    const mons = [...tbl.matchAll(/href="\/pokedex-sv\/([^"]+)"><img src="[^"]*\/([^"/]+)\.png"/g)].map((m) => ({ dexSlug: m[1], sprite: m[2] }));
+    const levels = [...tbl.matchAll(/<b>Level<\/b><br\s*\/>\s*Lv\.\s*(\d+)/g)].map((m) => Number(m[1]));
+    const teras = [...tbl.matchAll(/alt="Tera Type"\s*\/><br\s*\/>\s*([A-Za-z]+)/g)].map((m) => m[1].toLowerCase());
+    mons.forEach((m, i) => out.push({ region: area[1], slug: unescapeHtml(area[2]), ...m, level: levels[i], teraType: teras[i] }));
+  }
+  return out;
+}
+
+/**
+ * A Tera Raid tier page (scarletviolet/teraraidbattles/<n>star.shtml) → rows per
+ * region section ('paldea' | 'kitakami' | 'terarium'): species (`dexSlug` from
+ * the dex link, `sprite` file for forms), `game` ('Both' | 'Scarlet' |
+ * 'Violet') and the catch level (6★ cells list a battle AND a catch level —
+ * the catch level is the last one).
+ */
+export function parseRaidTier(html) {
+  const out = {};
+  const parts = html.split(/<h2><a name="(paldea|kitakami|terarium)"><\/a>/);
+  for (let i = 1; i < parts.length; i += 2) {
+    const body = parts[i + 1];
+    const sprites = [...body.matchAll(/<td class="pkmn"><a href="\/pokedex-sv\/([^"]+)"><img src="[^"]*\/([^"/]+)\.png"/g)];
+    const games = [...body.matchAll(/<b>Game\?<\/b><br\s*\/>\s*([A-Za-z]+)/g)].map((m) => m[1]);
+    const levels = [...body.matchAll(/<b>Level<\/b>([\s\S]*?)(?=<td|<\/tr)/g)].map((m) => Number([...m[1].matchAll(/Lv\.\s*(\d+)/g)].pop()?.[1]));
+    if (sprites.length !== games.length || sprites.length !== levels.length) {
+      throw new Error(`raid table mismatch in ${parts[i]}: ${sprites.length} mons, ${games.length} games, ${levels.length} levels`);
+    }
+    out[parts[i]] = sprites.map((m, k) => ({ dexSlug: m[1], sprite: m[2], game: games[k], level: levels[k] }));
+  }
+  return out;
+}

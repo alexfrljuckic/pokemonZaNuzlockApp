@@ -26,7 +26,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchPage, readCached } from './lib/cache.mjs';
 import { mergeEncounters, slotKey } from './lib/merge.mjs';
-import { parseSpawnTables, parseSpeciesGrid } from './lib/pokearth.mjs';
+import { parseRaidTier, parseSpawnTables, parseSpeciesGrid, parseWildTera } from './lib/pokearth.mjs';
 
 const root = dirname(dirname(dirname(fileURLToPath(import.meta.url)))); // packages/datasets
 const args = process.argv.slice(2);
@@ -82,6 +82,38 @@ function gridEncounters(region, areaId, page) {
   return out;
 }
 
+// Supplements: extra slots from a whole-game page (e.g. SV's wild Tera list),
+// merged into each area's derived slots before the merge with the dataset.
+const SUPPLEMENT_PARSERS = { 'wild-tera': parseWildTera };
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const supplementSlots = new Map(); // areaId → slots
+for (const sup of config.supplements ?? []) {
+  const page = flag('fetch') ? await fetchPage(config.id, '_supplements', sup.id, sup.url) : readCached(config.id, '_supplements', sup.id);
+  if (page === null) {
+    problems.uncached.push(`_supplements/${sup.id}`);
+    continue;
+  }
+  const regionById = new Map(config.regions.map((r) => [r.id, r]));
+  const ctx = {
+    knownSpecies,
+    problem: (msg) => problems.unresolved.add(msg),
+    // a supplement row names a pokearth region + page slug → our area id
+    areaIdFor(regionId, slug) {
+      const region = regionById.get(regionId);
+      if (!region) return null;
+      if (region.areas) return region.areas[slug]?.id ?? Object.values(region.areas).find((m) => norm(m.id) === norm(slug))?.id ?? null;
+      return dataset.areas.find((a) => region.owns(a) && norm(region.pageSlug(a)) === norm(slug))?.id ?? null;
+    },
+    versionFor(regionId, species) {
+      const v = regionById.get(regionId)?.versions;
+      return v?.scarlet.has(species) ? ['scarlet'] : v?.violet.has(species) ? ['violet'] : null;
+    },
+  };
+  for (const [areaId, slots] of sup.build(SUPPLEMENT_PARSERS[sup.id](page), ctx)) {
+    supplementSlots.set(areaId, [...(supplementSlots.get(areaId) ?? []), ...slots]);
+  }
+}
+
 for (const region of config.regions) {
   if (wantRegion && wantRegion !== region.id) continue;
 
@@ -109,6 +141,7 @@ for (const region of config.regions) {
       encounters = gridEncounters(region, meta?.id ?? area.id, page);
     }
     const id = meta?.id ?? area.id;
+    encounters = [...encounters, ...(supplementSlots.get(id) ?? [])];
     if (!area) {
       changes.push({ areaId: id, before: null, after: encounters, created: { meta, region } });
       continue;
@@ -120,6 +153,48 @@ for (const region of config.regions) {
 
   for (const sp of region.specials ?? []) {
     if (!dataset.specials.some((s) => s.id === sp.id)) addedSpecials.push(sp);
+  }
+}
+
+// ── Tera Raid pools (dataset.raids) ───────────────────────────────────────
+let raidsChanged = false;
+if (config.raids && !wantRegion) {
+  const cfg = config.raids;
+  const pools = {};
+  const tiers = [];
+  let complete = true;
+  for (const stars of cfg.tiers) {
+    const page = flag('fetch') ? await fetchPage(config.id, '_raids', `${stars}star`, cfg.tierUrl(stars)) : readCached(config.id, '_raids', `${stars}star`);
+    if (page === null) {
+      problems.uncached.push(`_raids/${stars}star`);
+      complete = false;
+      continue;
+    }
+    let level = 0;
+    for (const [region, rows] of Object.entries(parseRaidTier(page))) {
+      const list = [];
+      for (const r of rows) {
+        const species = cfg.species(r.dexSlug, r.sprite, knownSpecies);
+        if (!knownSpecies.has(species)) {
+          problems.unresolved.add(`raid ${stars}★ ${r.dexSlug} (${r.sprite}) → ${species}`);
+          continue;
+        }
+        const version = r.game === 'Scarlet' ? ['scarlet'] : r.game === 'Violet' ? ['violet'] : undefined;
+        if (!list.some((m) => m.species === species && sameJson(m.version, version))) list.push(version ? { species, version } : { species });
+        level = Math.max(level, r.level);
+      }
+      (pools[region] ??= {})[String(stars)] = list;
+    }
+    tiers.push({ stars, level });
+  }
+  if (complete) {
+    const built = { tiers, unlocks: cfg.unlocks, defaultRegion: cfg.defaultRegion, regionByAreaTag: cfg.regionByAreaTag, pools };
+    raidsChanged = !sameJson(dataset.raids, built);
+    if (raidsChanged) {
+      const n = Object.values(pools).reduce((t, byStar) => t + Object.values(byStar).reduce((u, l) => u + l.length, 0), 0);
+      console.log(`Raid pools differ from the dataset (${n} raid entries across ${Object.keys(pools).length} regions, tiers ${cfg.tiers[0]}–${cfg.tiers.at(-1)}★)`);
+      dataset.raids = built;
+    }
   }
 }
 
@@ -141,7 +216,7 @@ if (problems.uncached.length) console.log(`No page for ${problems.uncached.lengt
 if (problems.unresolved.size) console.log(`Unresolved species (not in species-data; add a form/name override): ${[...problems.unresolved].join('; ')}`);
 if (problems.unmapped.size) console.log(`Unmapped forms: ${[...problems.unmapped].join(', ')}`);
 
-const drift = changes.length > 0 || addedSpecials.length > 0;
+const drift = changes.length > 0 || addedSpecials.length > 0 || raidsChanged;
 
 if (flag('write')) {
   for (const c of changes) {
