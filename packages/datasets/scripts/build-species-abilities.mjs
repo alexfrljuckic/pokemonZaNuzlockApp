@@ -40,18 +40,31 @@ const sd = JSON.parse(raw);
 const slugs = Object.keys(sd.stats);
 console.error(`fetching abilities for ${slugs.length} species…`);
 
+// Prior committed abilities — PokeAPI has no /pokemon/<slug> for some multi-form
+// base slugs (e.g. meowstic, dudunsparce, lycanroc), which 404. Those entries
+// were resolved by earlier builds; retain them on 404 so a regen never DROPS
+// ability data for a species the datasets still reference (non-destructive).
+const abPath = join(root, 'generated/species-abilities.json');
+const prior = existsSync(abPath) ? JSON.parse(readFileSync(abPath, 'utf8')) : {};
+
 const abilities = {};
 let done = 0;
 const missing = [];
+const kept = [];
 for (const slug of slugs) {
   const mon = await fetchJson(`https://pokeapi.co/api/v2/pokemon/${slug}`);
-  if (!mon) { missing.push(slug); continue; }
+  if (!mon) {
+    if (prior[slug]) { abilities[slug] = prior[slug]; kept.push(slug); }
+    else missing.push(slug);
+    continue;
+  }
   abilities[slug] = mon.abilities
     .sort((a, b) => a.slot - b.slot)
     .map((a) => a.ability.name);
   if (++done % 100 === 0) console.error(`  …${done}/${slugs.length}`);
 }
-if (missing.length) console.error(`WARN: ${missing.length} slugs 404’d on PokeAPI: ${missing.join(', ')}`);
+if (kept.length) console.error(`kept ${kept.length} prior entries on 404: ${kept.join(', ')}`);
+if (missing.length) console.error(`WARN: ${missing.length} slugs 404’d on PokeAPI with no prior entry: ${missing.join(', ')}`);
 
 // standalone generated artifact (build-species-data folds this in on full regen)
 writeFileSync(join(root, 'generated/species-abilities.json'), JSON.stringify(abilities) + '\n');
