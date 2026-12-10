@@ -4427,3 +4427,8 @@ button.link-danger:hover:not(:disabled) {
   align-items: center;
   gap: 0.4rem;
 }
+
+/* post-roll: toggle to reveal the rest of the area's (not-rolled) species */
+.encounter-roll-toggle {
+  margin-top: 0.6rem;
+}

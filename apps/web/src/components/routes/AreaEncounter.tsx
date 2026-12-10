@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { classifyEncounterPool, encounterRollInfo, rollEncounterSpecies, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
 import { appendEvent } from '../../lib/db';
 import { SpriteImg } from '../SpriteImg';
@@ -29,6 +30,9 @@ export function AreaEncounter({
   const pool = classifyEncounterPool(state, area, ctx);
   const roll = encounterRollInfo(state, area, ctx);
   const canRoll = runId != null && onChange != null;
+  // After a roll only one species is catchable, so the list collapses to it by
+  // default; "show all" is remembered per roll target, so a reroll collapses again.
+  const [expandedFor, setExpandedFor] = useState<string | null>(null);
 
   async function doRoll(reroll: boolean) {
     if (!runId || !onChange) return;
@@ -52,6 +56,10 @@ export function AreaEncounter({
   }
 
   const needsRoll = roll.enabled && !roll.target && roll.candidates.length > 0;
+  const collapsible = roll.enabled && roll.target != null;
+  const expanded = collapsible && expandedFor === roll.target;
+  const otherSpecies = collapsible ? new Set(pool.map((e) => e.slot.species).filter((s) => s !== roll.target)).size : 0;
+  const shownPool = collapsible && !expanded ? pool.filter((e) => e.slot.species === roll.target) : pool;
 
   return (
     <>
@@ -108,13 +116,23 @@ export function AreaEncounter({
           (first species in the area) and records the wrong Pokémon. */}
       <EncounterForm
         key={`${needsRoll ? 'preview' : 'form'}:${roll.target ?? ''}`}
-        pool={pool}
+        pool={shownPool}
         scope={dupesScope(state)}
         gameId={ctx.dataset.gameId}
         onResolve={onResolve}
         onSkip={onSkip}
         preview={needsRoll}
       />
+      {collapsible && otherSpecies > 0 && (
+        <button
+          type="button"
+          className="secondary encounter-roll-toggle"
+          aria-expanded={expanded}
+          onClick={() => setExpandedFor(expanded ? null : roll.target)}
+        >
+          {expanded ? 'Hide the other Pokémon here' : `Show all ${otherSpecies + 1} Pokémon here`}
+        </button>
+      )}
     </>
   );
 }
