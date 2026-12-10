@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseSpawnTables, parseSpeciesGrid } from '../scripts/serebii/lib/pokearth.mjs';
+import { parseRaidTier, parseSpawnTables, parseSpeciesGrid, parseWildTera } from '../scripts/serebii/lib/pokearth.mjs';
 import { defaultSlug, makeResolver } from '../scripts/serebii/lib/slugs.mjs';
 import { mergeEncounters } from '../scripts/serebii/lib/merge.mjs';
 import { text, unescapeHtml } from '../scripts/serebii/lib/html.mjs';
@@ -113,5 +113,42 @@ describe('mergeEncounters', () => {
   it('treats the same species with a different method as a different slot', () => {
     const out = mergeEncounters([slot('a')], [{ species: 'a', methods: ['surf'] }]);
     expect(out).toHaveLength(2);
+  });
+});
+
+describe('parseWildTera (SV wild Tera list)', () => {
+  const block = (area, mons) => `<table class="trainer" align="center">
+<tr><td class="interact" colspan="4"><a href="/pokearth/paldea/${area}.shtml"><h3>X</h3></a></td></tr>
+<tr>${mons.map(([s, sp]) => `<td class="pkmn"><a href="/pokedex-sv/${s}"><img src="/scarletviolet/pokemon/new/${sp}.png" class="sixsprite" /></a></td>`).join('')}</tr>
+<tr>${mons.map(([, , lv]) => `<td ><b>Level</b><br />Lv. ${lv}`).join('')}</tr>
+<tr>${mons.map(([, , , t]) => `<td ><b>Tera Type</b><br /><img src="/t.png" alt="Tera Type" /><br />${t}<br /></td>`).join('')}</tr></table>`;
+  it('returns area, species, sprite (for forms), fixed level and Tera Type per Pokémon', () => {
+    const rows = parseWildTera(block('alfornadacavern', [['houndoom', '229', 42, 'Ghost'], ['tauros', '128-p', 30, 'Fire']]));
+    expect(rows).toEqual([
+      { region: 'paldea', slug: 'alfornadacavern', dexSlug: 'houndoom', sprite: '229', level: 42, teraType: 'ghost' },
+      { region: 'paldea', slug: 'alfornadacavern', dexSlug: 'tauros', sprite: '128-p', level: 30, teraType: 'fire' },
+    ]);
+  });
+});
+
+describe('parseRaidTier (SV Tera Raid tier page)', () => {
+  const section = (region, mons) => `<h2><a name="${region}"></a>${region}</h2></td></tr>
+<tr>${mons.map(([s, sp]) => `<td class="pkmn"><a href="/pokedex-sv/${s}"><img src="/sv/small/${sp}.png" class="sixsprite" /></a></td>`).join('')}</tr>
+<tr>${mons.map(([, , g]) => `<td ><b>Game?</b><br  />${g}<br />`).join('')}</tr>
+<tr>${mons.map(([, , , lv]) => `<td ><b>Level</b><br  />${lv}`).join('')}</tr>`;
+  it('splits by region and reads version + catch level (the last level on 6★ cells)', () => {
+    const html = section('paldea', [['pichu', '172', 'Both', 'Lv. 12'], ['drifloon', '425', 'Scarlet', 'Battle<br />Lv. 90<br />Catch<br />Lv. 75']]) +
+      section('kitakami', [['ekans', '023', 'Violet', 'Lv. 12']]);
+    expect(parseRaidTier(html)).toEqual({
+      paldea: [
+        { dexSlug: 'pichu', sprite: '172', game: 'Both', level: 12 },
+        { dexSlug: 'drifloon', sprite: '425', game: 'Scarlet', level: 75 },
+      ],
+      kitakami: [{ dexSlug: 'ekans', sprite: '023', game: 'Violet', level: 12 }],
+    });
+  });
+  it('fails loudly when a table is malformed rather than mis-pairing columns', () => {
+    const broken = '<h2><a name="paldea"></a>p</h2><td class="pkmn"><a href="/pokedex-sv/pichu"><img src="/s/172.png" /></a></td>';
+    expect(() => parseRaidTier(broken)).toThrow(/mismatch/);
   });
 });

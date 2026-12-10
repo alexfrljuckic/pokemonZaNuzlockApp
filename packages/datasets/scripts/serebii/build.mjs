@@ -26,7 +26,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchPage, readCached } from './lib/cache.mjs';
 import { mergeEncounters, slotKey } from './lib/merge.mjs';
-import { parseSpawnTables, parseSpeciesGrid, parseWildTera } from './lib/pokearth.mjs';
+import { parseRaidTier, parseSpawnTables, parseSpeciesGrid, parseWildTera } from './lib/pokearth.mjs';
 
 const root = dirname(dirname(dirname(fileURLToPath(import.meta.url)))); // packages/datasets
 const args = process.argv.slice(2);
@@ -156,6 +156,48 @@ for (const region of config.regions) {
   }
 }
 
+// ── Tera Raid pools (dataset.raids) ───────────────────────────────────────
+let raidsChanged = false;
+if (config.raids && !wantRegion) {
+  const cfg = config.raids;
+  const pools = {};
+  const tiers = [];
+  let complete = true;
+  for (const stars of cfg.tiers) {
+    const page = flag('fetch') ? await fetchPage(config.id, '_raids', `${stars}star`, cfg.tierUrl(stars)) : readCached(config.id, '_raids', `${stars}star`);
+    if (page === null) {
+      problems.uncached.push(`_raids/${stars}star`);
+      complete = false;
+      continue;
+    }
+    let level = 0;
+    for (const [region, rows] of Object.entries(parseRaidTier(page))) {
+      const list = [];
+      for (const r of rows) {
+        const species = cfg.species(r.dexSlug, r.sprite, knownSpecies);
+        if (!knownSpecies.has(species)) {
+          problems.unresolved.add(`raid ${stars}★ ${r.dexSlug} (${r.sprite}) → ${species}`);
+          continue;
+        }
+        const version = r.game === 'Scarlet' ? ['scarlet'] : r.game === 'Violet' ? ['violet'] : undefined;
+        if (!list.some((m) => m.species === species && sameJson(m.version, version))) list.push(version ? { species, version } : { species });
+        level = Math.max(level, r.level);
+      }
+      (pools[region] ??= {})[String(stars)] = list;
+    }
+    tiers.push({ stars, level });
+  }
+  if (complete) {
+    const built = { tiers, unlocks: cfg.unlocks, defaultRegion: cfg.defaultRegion, regionByAreaTag: cfg.regionByAreaTag, pools };
+    raidsChanged = !sameJson(dataset.raids, built);
+    if (raidsChanged) {
+      const n = Object.values(pools).reduce((t, byStar) => t + Object.values(byStar).reduce((u, l) => u + l.length, 0), 0);
+      console.log(`Raid pools differ from the dataset (${n} raid entries across ${Object.keys(pools).length} regions, tiers ${cfg.tiers[0]}–${cfg.tiers.at(-1)}★)`);
+      dataset.raids = built;
+    }
+  }
+}
+
 // ── report ───────────────────────────────────────────────────────────────
 const speciesOf = (encs) => new Set((encs ?? []).map((e) => e.species));
 console.log(`Serebii ${config.id}: ${changes.length} area(s) differ from the dataset`);
@@ -174,7 +216,7 @@ if (problems.uncached.length) console.log(`No page for ${problems.uncached.lengt
 if (problems.unresolved.size) console.log(`Unresolved species (not in species-data; add a form/name override): ${[...problems.unresolved].join('; ')}`);
 if (problems.unmapped.size) console.log(`Unmapped forms: ${[...problems.unmapped].join(', ')}`);
 
-const drift = changes.length > 0 || addedSpecials.length > 0;
+const drift = changes.length > 0 || addedSpecials.length > 0 || raidsChanged;
 
 if (flag('write')) {
   for (const c of changes) {

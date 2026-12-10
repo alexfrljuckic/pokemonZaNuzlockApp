@@ -167,9 +167,58 @@ const wildTera = {
   },
 };
 
+// ── Tera Raids ──────────────────────────────────────────────────────────────
+// One page per star tier, each split into Paldea / Kitakami / Terarium.
+// Raids aren't location-based (Serebii: "not in set locations … randomly placed
+// throughout the region"), so pools are per region × tier, not per area.
+// Sprite suffix → form; -a/-g are Alolan/Galarian EXCEPT Tauros (-a = Aqua).
+const RAID_FORM_BY_SPRITE = {
+  '194-p': 'wooper-paldea',
+  '128-p': 'tauros-paldea-combat-breed', '128-b': 'tauros-paldea-blaze-breed', '128-a': 'tauros-paldea-aqua-breed',
+  '550-w': 'basculin-white-striped',
+  '745': 'lycanroc-midday', '745-m': 'lycanroc-midnight', '745-d': 'lycanroc-dusk',
+  '849': 'toxtricity-amped', '849-l': 'toxtricity-low-key',
+  '876': 'indeedee-male', '876-f': 'indeedee-female',
+  '916-f': 'oinkologne-female',
+  // forms species-data doesn't carry → the representative form (same typing)
+  '978': 'tatsugiri-curly', '978-d': 'tatsugiri-curly', '978-s': 'tatsugiri-curly',
+  '902-f': 'basculegion-male',
+};
+const RAID_NAME = {
+  oricorio: 'oricorio-baile', eiscue: 'eiscue-ice', squawkabilly: 'squawkabilly-green-plumage',
+  morpeko: 'morpeko-full-belly', mimikyu: 'mimikyu-disguised', minior: 'minior-red-meteor', basculegion: 'basculegion-male',
+};
+function raidSpecies(dexSlug, sprite, known) {
+  if (RAID_FORM_BY_SPRITE[sprite]) return RAID_FORM_BY_SPRITE[sprite];
+  const [, suffix] = sprite.split('-');
+  const regional = { a: 'alola', g: 'galar' }[suffix];
+  if (regional && known.has(`${dexSlug}-${regional}`)) return `${dexSlug}-${regional}`;
+  return RAID_NAME[dexSlug] ?? dexSlug; // other suffixes (sea/female/cosmetic) → base species
+}
+
+const raids = {
+  tierUrl: (stars) => `https://www.serebii.net/scarletviolet/teraraidbattles/${stars}star.shtml`,
+  tiers: [1, 2, 3, 4, 5, 6],
+  // Catch levels per tier (Serebii's tables; constant within a tier).
+  // Highest tier by progress, from Serebii's unlock table: start 2★, 3 badges
+  // 3★, 6 badges 4★, after the credits 5★, 6★ after Jacq's postgame raid quest
+  // (not a tracked milestone → a checkbox on the raid rule).
+  unlocks: [
+    { stars: 2 },
+    { stars: 3, gymsCleared: 3 },
+    { stars: 4, gymsCleared: 6 },
+    { stars: 5, afterAnyMilestone: ['finale-professor-sada', 'finale-professor-turo'] },
+    { stars: 6, ruleParam: 'sixStar' },
+  ],
+  defaultRegion: 'paldea',
+  regionByAreaTag: { 'dlc:teal-mask': 'kitakami', 'dlc:indigo-disk': 'terarium' },
+  species: raidSpecies,
+};
+
 export default {
   id: 'sv',
   supplements: [wildTera],
+  raids,
   layout: 'species-grid',
   datasetFile: 'sv.json',
   regions: [
