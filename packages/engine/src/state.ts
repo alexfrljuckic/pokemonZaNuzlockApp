@@ -13,6 +13,7 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
     status: 'active',
     pokemon: {},
     encounterOutcomes: {},
+    raidOutcomes: {},
     encounterRolls: {},
     encounterUsedAt: {},
     poolUpdatesHandled: [],
@@ -77,6 +78,34 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
         // or graveyard. Downstream events referencing a removed id no-op, since
         // every handler guards on the Pokémon still existing.
         resetArea(state, ev.payload.areaId);
+        break;
+      }
+      case 'raid_resolved': {
+        // An area's one raid catch ('raid-encounters' rule). Its own slot: it
+        // never touches the area's encounter outcome, and a second resolution
+        // (double-tap / merged devices) is ignored until raid_reset.
+        const { areaId } = ev.payload;
+        if (state.raidOutcomes[areaId]) break;
+        state.raidOutcomes[areaId] = ev.payload.outcome;
+        if (ev.payload.outcome === 'caught' && ev.payload.pokemonId) {
+          const inParty = Object.values(state.pokemon).filter((q) => q.status === 'party').length;
+          state.pokemon[ev.payload.pokemonId] = {
+            id: ev.payload.pokemonId,
+            species: ev.payload.species,
+            nickname: ev.payload.nickname ?? ev.payload.species,
+            level: ev.payload.level ?? 1,
+            status: inParty < 6 ? 'party' : 'box',
+            origin: { areaId, raid: true },
+            ...(ev.payload.shiny ? { shiny: true } : {}),
+          };
+        }
+        break;
+      }
+      case 'raid_reset': {
+        delete state.raidOutcomes[ev.payload.areaId];
+        for (const [id, p] of Object.entries(state.pokemon)) {
+          if (p.origin?.areaId === ev.payload.areaId && p.origin.raid) delete state.pokemon[id];
+        }
         break;
       }
       case 'encounter_pool_update_handled': {
@@ -313,9 +342,9 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
 }
 
 /** Whether a Pokémon's origin consumed the area's first encounter. Shiny Clause
- * bonus catches share the areaId but never use the encounter. */
-function usesAreaEncounter(p: { origin?: { areaId?: string; shinyClause?: boolean } }, areaId: string): boolean {
-  return p.origin?.areaId === areaId && !p.origin.shinyClause;
+ * bonus catches and raid catches share the areaId but never use the encounter. */
+function usesAreaEncounter(p: { origin?: { areaId?: string; shinyClause?: boolean; raid?: boolean } }, areaId: string): boolean {
+  return p.origin?.areaId === areaId && !p.origin.shinyClause && !p.origin.raid;
 }
 
 function resetArea(state: RunState, areaId: string) {

@@ -15,7 +15,25 @@ export interface GameDataset {
   milestones: Milestone[];
   /** Optional side quests (PLA requests): tracked separately from encounters. */
   quests?: Quest[];
+  /** Tera Raid pools (Scarlet/Violet) — see RaidData. */
+  raids?: RaidData;
   mechanics: GameMechanics;
+}
+
+/** Tera Raids aren't location-based: the species depends on the region and
+ * the star tier, and the highest tier unlocks with story progress. */
+export interface RaidData {
+  /** catch level per star tier */
+  tiers: { stars: number; level: number }[];
+  /** highest tier reachable; the highest entry whose condition holds wins,
+   * an entry with no condition is the starting tier */
+  unlocks: { stars: number; gymsCleared?: number; afterAnyMilestone?: string[]; ruleParam?: string }[];
+  /** region of areas without a regionByAreaTag tag */
+  defaultRegion?: string;
+  /** area tag → region (SV DLC areas → kitakami / terarium) */
+  regionByAreaTag?: Record<string, string>;
+  /** region → star tier (string) → raid Pokémon */
+  pools: Record<string, Record<string, { species: string; version?: string[] }[]>>;
 }
 
 export interface QuestRewardPokemon {
@@ -275,6 +293,13 @@ export type RunEvent =
   | { seq: number; at: string; type: 'run_started'; payload: { gameId: string; version: string; ruleset: Ruleset } }
   | { seq: number; at: string; type: 'encounter_resolved'; payload: { areaId: string; species: string; outcome: 'caught' | 'failed' | 'skipped'; pokemonId?: string; nickname?: string; level?: number; shiny?: boolean; /** Shiny Clause bonus catch: adds the Pokémon WITHOUT using up the area's first-encounter (so it works even in a resolved area). */ shinyClause?: boolean } }
   | { seq: number; at: string; type: 'encounter_reset'; payload: { areaId: string } }
+  | {
+      seq: number;
+      at: string;
+      type: 'raid_resolved';
+      payload: { areaId: string; species: string; outcome: 'caught' | 'failed' | 'skipped'; pokemonId?: string; nickname?: string; level?: number; shiny?: boolean };
+    }
+  | { seq: number; at: string; type: 'raid_reset'; payload: { areaId: string } }
   /** Open-world roll: the app picked which species is this area's one legal
    * catch. The species is chosen when the event is created (never re-rolled on
    * replay), so state stays deterministic. reroll: true spends a reroll. */
@@ -314,7 +339,9 @@ export interface PokemonInstance {
   nickname: string;
   level: number;
   status: 'party' | 'box' | 'dead';
-  origin: { areaId?: string; specialId?: string; imported?: boolean; shinyClause?: boolean };
+  /** `raid`: a raid catch credited to `areaId` ('raid-encounters' rule) — like
+   * a Shiny Clause catch it never uses the area's first encounter. */
+  origin: { areaId?: string; specialId?: string; imported?: boolean; shinyClause?: boolean; raid?: boolean };
   death?: { at: string; cause?: string; killer?: string; milestoneId?: string };
   heldItem?: string;
   moves?: string[];
@@ -344,6 +371,9 @@ export interface RunState {
   pokemon: Record<string, PokemonInstance>;
   /** areaId -> outcome of that area's one legal encounter */
   encounterOutcomes: Record<string, 'caught' | 'failed' | 'skipped'>;
+  /** areaId -> outcome of that area's one raid catch ('raid-encounters' rule),
+   * independent of the area's encounter */
+  raidOutcomes: Record<string, 'caught' | 'failed' | 'skipped'>;
   /** areaId -> the rolled target species ('random-encounter-roll' rule) and
    * how many rerolls have been spent on it. Cleared by encounter_reset. */
   encounterRolls: Record<string, { species: string; rerollsUsed: number }>;

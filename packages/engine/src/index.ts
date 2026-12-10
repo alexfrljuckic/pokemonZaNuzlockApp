@@ -41,4 +41,9 @@ export {
   milestoneRoster,
   difficultyForPreset,
   pendingWipeDecision,
+  currentLevelCap,
+  raidTier,
+  raidRegionFor,
+  raidInfo,
+  type RaidInfo,
 } from './rules/index.js';
