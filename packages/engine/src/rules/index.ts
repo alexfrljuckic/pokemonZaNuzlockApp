@@ -31,7 +31,9 @@ export const RULES: Record<string, RuleDef> = {
     description:
       "Open-world games show you many Pokémon at once, so there's no natural \"first encounter\". Instead the app rolls which species is your one legal catch in each area, from what you're still allowed to catch there (dupes excluded). You get a set number of rerolls per area.",
     category: 'encounter',
-    appliesTo: ['pla', 'plza'],
+    // open-world games with visible overworld spawns (SV included: no random
+    // grass encounters, so a roll stands in for the "first encounter")
+    appliesTo: ['pla', 'plza', 'sv'],
     enforcement: 'enforced',
     defaultEnabled: true,
     defaultParams: { rerolls: 1 },
