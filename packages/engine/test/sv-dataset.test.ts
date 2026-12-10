@@ -109,8 +109,18 @@ describe('SV dataset', () => {
     const on = areasFor(dataset, withDlc).map((a) => a.id);
     for (const id of kitakami) expect(on).toContain(id);
 
-    // the Loyal Three + Ogerpon are dlc-gated specials
-    const legendaries = ['ogerpon', 'okidogi', 'munkidori', 'fezandipiti'];
+    // Indigo Disk / Terarium areas are gated the same way, under their own tag
+    const terarium = ['savanna-biome', 'coastal-biome', 'canyon-biome', 'polar-biome', 'blueberry-academy'];
+    for (const id of terarium) {
+      const a = dataset.areas.find((x) => x.id === id)!;
+      expect(a, `area ${id} should exist`).toBeTruthy();
+      expect(a.tags).toContain('dlc:indigo-disk');
+      expect(off).not.toContain(id);
+      expect(on).toContain(id);
+    }
+
+    // the Loyal Three + Ogerpon + Terapagos are dlc-gated specials
+    const legendaries = ['ogerpon', 'okidogi', 'munkidori', 'fezandipiti', 'terapagos'];
     for (const id of legendaries) {
       const s = (dataset as { specials: Array<{ id: string; conditions?: { dlc?: boolean } }> }).specials.find(
         (x) => x.id === id,
