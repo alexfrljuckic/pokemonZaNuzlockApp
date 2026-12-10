@@ -11,6 +11,15 @@
   ],
   "areas": [
     {
+      "id": "aquacorde-town",
+      "name": "Aquacorde Town",
+      "unlockAfter": null,
+      "tags": [
+        "town"
+      ],
+      "encounters": []
+    },
+    {
       "id": "route-2",
       "name": "Route 2",
       "unlockAfter": null,
@@ -90,6 +99,18 @@
           "rate": 20,
           "levelMin": 2,
           "levelMax": 3
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Austin",
+          "class": "Youngster",
+          "team": [
+            {
+              "species": "zigzagoon",
+              "level": 5
+            }
+          ]
         }
       ]
     },
@@ -200,6 +221,46 @@
           "rate": 20,
           "levelMin": 2,
           "levelMax": 3
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Joey",
+          "class": "Youngster",
+          "team": [
+            {
+              "species": "scatterbug",
+              "level": 3
+            },
+            {
+              "species": "fletchling",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "name": "Anna",
+          "class": "Lass",
+          "team": [
+            {
+              "species": "pikachu",
+              "level": 5
+            }
+          ]
+        },
+        {
+          "name": "Lise",
+          "class": "Lass",
+          "team": [
+            {
+              "species": "weedle",
+              "level": 2
+            },
+            {
+              "species": "bunnelby",
+              "level": 4
+            }
+          ]
         }
       ]
     },
@@ -355,6 +416,60 @@
           "levelMin": 3,
           "levelMax": 5
         }
+      ],
+      "trainers": [
+        {
+          "name": "Oliver",
+          "class": "Preschooler",
+          "team": [
+            {
+              "species": "caterpie",
+              "level": 2
+            },
+            {
+              "species": "azurill",
+              "level": 4
+            }
+          ]
+        },
+        {
+          "name": "Ella",
+          "class": "Preschooler",
+          "team": [
+            {
+              "species": "pichu",
+              "level": 5
+            }
+          ]
+        },
+        {
+          "name": "Bridget",
+          "class": "Schoolgirl",
+          "team": [
+            {
+              "species": "bidoof",
+              "level": 6
+            }
+          ]
+        },
+        {
+          "name": "Brighton",
+          "class": "Schoolboy",
+          "team": [
+            {
+              "species": "pansage",
+              "level": 3
+            },
+            {
+              "species": "pansear",
+              "level": 3
+            },
+            {
+              "species": "panpour",
+              "level": 3
+            }
+          ]
+        }
       ]
     },
     {
@@ -419,7 +534,120 @@
           "levelMin": 6,
           "levelMax": 8
         }
+      ],
+      "trainers": [
+        {
+          "name": "Wheaton",
+          "class": "Gardener",
+          "team": [
+            {
+              "species": "corphish",
+              "level": 10
+            }
+          ]
+        },
+        {
+          "name": "Calida",
+          "class": "Roller Skater",
+          "team": [
+            {
+              "species": "fletchling",
+              "level": 10
+            }
+          ]
+        },
+        {
+          "name": "Roland",
+          "class": "Roller Skater",
+          "team": [
+            {
+              "species": "pidgey",
+              "level": 10
+            }
+          ]
+        },
+        {
+          "name": "Agnes",
+          "class": "Poké Fan",
+          "team": [
+            {
+              "species": "burmy",
+              "level": 7
+            },
+            {
+              "species": "burmy",
+              "level": 7
+            },
+            {
+              "species": "burmy",
+              "level": 7
+            }
+          ]
+        },
+        {
+          "name": "Adrian",
+          "class": "Preschooler",
+          "team": [
+            {
+              "species": "magikarp",
+              "level": 9
+            }
+          ]
+        },
+        {
+          "name": "Mia",
+          "class": "Preschooler",
+          "team": [
+            {
+              "species": "budew",
+              "level": 9
+            }
+          ]
+        },
+        {
+          "name": "Gabe",
+          "class": "Poké Fan",
+          "team": [
+            {
+              "species": "pichu",
+              "level": 7
+            },
+            {
+              "species": "pikachu",
+              "level": 9
+            }
+          ]
+        },
+        {
+          "name": "Fabian",
+          "class": "Gardener",
+          "team": [
+            {
+              "species": "corphish",
+              "level": 10
+            }
+          ]
+        },
+        {
+          "name": "Rover",
+          "class": "Gardener",
+          "team": [
+            {
+              "species": "corphish",
+              "level": 10
+            }
+          ]
+        }
       ]
+    },
+    {
+      "id": "lumiose-city",
+      "name": "Lumiose City",
+      "unlockAfter": null,
+      "tags": [
+        "city"
+      ],
+      "encounters": []
     },
     {
       "id": "route-5",
@@ -611,6 +839,114 @@
           "levelMin": 10,
           "levelMax": 10
         }
+      ],
+      "trainers": [
+        {
+          "name": "Tierno",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "corphish",
+              "level": 12
+            }
+          ]
+        },
+        {
+          "name": "Faith & Joy",
+          "class": "Twins",
+          "team": [
+            {
+              "species": "plusle",
+              "level": 11
+            },
+            {
+              "species": "minun",
+              "level": 11
+            }
+          ]
+        },
+        {
+          "name": "Hamish",
+          "class": "Rising Star",
+          "team": [
+            {
+              "species": "kadabra",
+              "level": 13
+            }
+          ]
+        },
+        {
+          "name": "Winnie",
+          "class": "Roller Skater",
+          "team": [
+            {
+              "species": "bunnelby",
+              "level": 9
+            },
+            {
+              "species": "skiddo",
+              "level": 11
+            }
+          ]
+        },
+        {
+          "name": "Florin",
+          "class": "Roller Skater",
+          "team": [
+            {
+              "species": "doduo",
+              "level": 12
+            }
+          ]
+        },
+        {
+          "name": "Tyson",
+          "class": "Rising Star",
+          "team": [
+            {
+              "species": "bidoof",
+              "level": 12
+            },
+            {
+              "species": "oddish",
+              "level": 12
+            }
+          ]
+        },
+        {
+          "name": "Heike",
+          "class": "Backpacker",
+          "team": [
+            {
+              "species": "sentret",
+              "level": 12
+            }
+          ]
+        },
+        {
+          "name": "Keita",
+          "class": "Youngster",
+          "team": [
+            {
+              "species": "pansage",
+              "level": 12
+            }
+          ]
+        },
+        {
+          "name": "Anthony",
+          "class": "Youngster",
+          "team": [
+            {
+              "species": "carvanha",
+              "level": 10
+            },
+            {
+              "species": "pancham",
+              "level": 10
+            }
+          ]
+        }
       ]
     },
     {
@@ -692,6 +1028,140 @@
           "rate": 15,
           "levelMin": 11,
           "levelMax": 12
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Hiroko",
+          "class": "Tourist",
+          "team": [
+            {
+              "species": "pikachu",
+              "level": 11
+            },
+            {
+              "species": "pidgey",
+              "level": 11
+            },
+            {
+              "species": "psyduck",
+              "level": 11
+            }
+          ]
+        },
+        {
+          "name": "Eriko",
+          "class": "Tourist",
+          "team": [
+            {
+              "species": "zigzagoon",
+              "level": 11
+            },
+            {
+              "species": "ralts",
+              "level": 11
+            },
+            {
+              "species": "gulpin",
+              "level": 11
+            }
+          ]
+        },
+        {
+          "name": "Jerome",
+          "class": "Backpacker",
+          "team": [
+            {
+              "species": "fletchling",
+              "level": 14
+            }
+          ]
+        },
+        {
+          "name": "Takemi",
+          "class": "Tourist",
+          "team": [
+            {
+              "species": "volbeat",
+              "level": 14
+            }
+          ]
+        },
+        {
+          "name": "Mari",
+          "class": "Tourist",
+          "team": [
+            {
+              "species": "illumise",
+              "level": 14
+            }
+          ]
+        },
+        {
+          "name": "Jacob",
+          "class": "Youngster",
+          "team": [
+            {
+              "species": "croagunk",
+              "level": 13
+            },
+            {
+              "species": "beedrill",
+              "level": 13
+            }
+          ]
+        },
+        {
+          "name": "Jan & Erin",
+          "class": "PokéFan Family",
+          "team": [
+            {
+              "species": "furfrou",
+              "level": 14
+            },
+            {
+              "species": "furfrou",
+              "level": 14
+            }
+          ]
+        },
+        {
+          "name": "Brigitte",
+          "class": "Beauty",
+          "team": [
+            {
+              "species": "espurr",
+              "level": 12
+            },
+            {
+              "species": "butterfree",
+              "level": 12
+            }
+          ]
+        },
+        {
+          "name": "Tyler",
+          "class": "Youngster",
+          "team": [
+            {
+              "species": "venipede",
+              "level": 12
+            },
+            {
+              "species": "scraggy",
+              "level": 12
+            }
+          ]
+        },
+        {
+          "name": "Roderick",
+          "class": "Backpacker",
+          "team": [
+            {
+              "species": "bunnelby",
+              "level": 14
+            }
+          ]
         }
       ]
     },
@@ -949,6 +1419,66 @@
             ]
           }
         }
+      ],
+      "trainers": [
+        {
+          "name": "Georgia",
+          "class": "Artist",
+          "team": [
+            {
+              "species": "smeargle",
+              "level": 16
+            }
+          ]
+        },
+        {
+          "name": "Mona & Paolo",
+          "class": "Artist",
+          "team": [
+            {
+              "species": "smeargle",
+              "level": 16
+            },
+            {
+              "species": "smeargle",
+              "level": 16
+            }
+          ]
+        },
+        {
+          "name": "Pierre",
+          "class": "Artist",
+          "team": [
+            {
+              "species": "smeargle",
+              "level": 16
+            }
+          ]
+        },
+        {
+          "name": "Tierno",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "corphish",
+              "level": 14
+            }
+          ]
+        },
+        {
+          "name": "Trevor",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "pikachu",
+              "level": 16
+            },
+            {
+              "species": "flabebe",
+              "level": 14
+            }
+          ]
+        }
       ]
     },
     {
@@ -1105,6 +1635,78 @@
               "x"
             ]
           }
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Didier",
+          "class": "Rising Star",
+          "team": [
+            {
+              "species": "dwebble",
+              "level": 21
+            },
+            {
+              "species": "relicanth",
+              "level": 23
+            }
+          ]
+        },
+        {
+          "name": "Craig",
+          "class": "Hiker",
+          "team": [
+            {
+              "species": "roggenrola",
+              "level": 24
+            }
+          ]
+        },
+        {
+          "name": "Manon",
+          "class": "Rising Star",
+          "team": [
+            {
+              "species": "lunatone",
+              "level": 22
+            },
+            {
+              "species": "solrock",
+              "level": 22
+            }
+          ]
+        },
+        {
+          "name": "Bernard",
+          "class": "Hiker",
+          "team": [
+            {
+              "species": "rhyhorn",
+              "level": 21
+            },
+            {
+              "species": "nosepass",
+              "level": 21
+            },
+            {
+              "species": "onix",
+              "level": 21
+            }
+          ]
+        },
+        {
+          "name": "Grant",
+          "class": "Leader",
+          "team": [
+            {
+              "species": "tyrunt",
+              "level": 25
+            },
+            {
+              "species": "amaura",
+              "level": 25
+            }
+          ]
         }
       ]
     },
@@ -1446,6 +2048,168 @@
             ]
           }
         }
+      ],
+      "trainers": [
+        {
+          "name": "Paulette",
+          "class": "Rising Star",
+          "team": [
+            {
+              "species": "axew",
+              "level": 19
+            }
+          ]
+        },
+        {
+          "name": "Rhys",
+          "class": "Rising Star",
+          "team": [
+            {
+              "species": "pancham",
+              "level": 17
+            },
+            {
+              "species": "skiddo",
+              "level": 17
+            },
+            {
+              "species": "goldeen",
+              "level": 17
+            }
+          ]
+        },
+        {
+          "name": "Cadoc",
+          "class": "Black Belt",
+          "team": [
+            {
+              "species": "machop",
+              "level": 20
+            }
+          ]
+        },
+        {
+          "name": "Howe",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "drifloon",
+              "level": 15
+            },
+            {
+              "species": "pidgeotto",
+              "level": 18
+            }
+          ]
+        },
+        {
+          "name": "Genevieve",
+          "class": "Swimmer F",
+          "team": [
+            {
+              "species": "wingull",
+              "level": 19
+            },
+            {
+              "species": "psyduck",
+              "level": 21
+            }
+          ]
+        },
+        {
+          "name": "Aveza",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "skiploom",
+              "level": 19
+            },
+            {
+              "species": "swoobat",
+              "level": 22
+            }
+          ]
+        },
+        {
+          "name": "Wharton",
+          "class": "Fisherman",
+          "team": [
+            {
+              "species": "tentacool",
+              "level": 19
+            },
+            {
+              "species": "tentacool",
+              "level": 19
+            },
+            {
+              "species": "tentacool",
+              "level": 19
+            }
+          ]
+        },
+        {
+          "name": "Shad",
+          "class": "Fisherman",
+          "team": [
+            {
+              "species": "shellder",
+              "level": 20
+            },
+            {
+              "species": "staryu",
+              "level": 20
+            }
+          ]
+        },
+        {
+          "name": "Marissa",
+          "class": "Swimmer F",
+          "team": [
+            {
+              "species": "masquerain",
+              "level": 22
+            }
+          ]
+        },
+        {
+          "name": "Colm",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "mantyke",
+              "level": 28
+            },
+            {
+              "species": "jumpluff",
+              "level": 29
+            }
+          ]
+        },
+        {
+          "name": "Estaban",
+          "class": "Swimmer M",
+          "team": [
+            {
+              "species": "skrelp",
+              "level": 28
+            },
+            {
+              "species": "horsea",
+              "level": 28
+            }
+          ]
+        },
+        {
+          "name": "Ramses",
+          "class": "Swimmer M",
+          "team": [
+            {
+              "species": "tentacool",
+              "level": 30
+            }
+          ]
+        }
       ]
     },
     {
@@ -1621,6 +2385,18 @@
           "levelMin": 15,
           "levelMax": 17
         }
+      ],
+      "trainers": [
+        {
+          "name": "Orion",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "ledian",
+              "level": 21
+            }
+          ]
+        }
       ]
     },
     {
@@ -1795,6 +2571,106 @@
           "levelMin": 21,
           "levelMax": 21
         }
+      ],
+      "trainers": [
+        {
+          "name": "Robert",
+          "class": "Psychic",
+          "team": [
+            {
+              "species": "solosis",
+              "level": 22
+            }
+          ]
+        },
+        {
+          "name": "Fumiko",
+          "class": "Tourist",
+          "team": [
+            {
+              "species": "skiploom",
+              "level": 19
+            },
+            {
+              "species": "dunsparce",
+              "level": 19
+            },
+            {
+              "species": "azumarill",
+              "level": 19
+            }
+          ]
+        },
+        {
+          "name": "Sayid",
+          "class": "Psychic",
+          "team": [
+            {
+              "species": "meditite",
+              "level": 19
+            },
+            {
+              "species": "kirlia",
+              "level": 21
+            }
+          ]
+        },
+        {
+          "name": "Tomoko",
+          "class": "Tourist",
+          "team": [
+            {
+              "species": "drifloon",
+              "level": 19
+            },
+            {
+              "species": "pachirisu",
+              "level": 19
+            },
+            {
+              "species": "hippopotas",
+              "level": 19
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "houndour",
+              "level": 21
+            },
+            {
+              "species": "golbat",
+              "level": 23
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "electrike",
+              "level": 23
+            },
+            {
+              "species": "croagunk",
+              "level": 23
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "gulpin",
+              "level": 24
+            }
+          ]
+        }
       ]
     },
     {
@@ -1896,6 +2772,63 @@
           "levelMin": 21,
           "levelMax": 22
         }
+      ],
+      "trainers": [
+        {
+          "name": "Emanuel",
+          "class": "Psychic",
+          "team": [
+            {
+              "species": "solosis",
+              "level": 24
+            },
+            {
+              "species": "sigilyph",
+              "level": 24
+            }
+          ]
+        },
+        {
+          "name": "Gerardine",
+          "class": "Battle Girl",
+          "team": [
+            {
+              "species": "mienfoo",
+              "level": 28
+            }
+          ]
+        },
+        {
+          "name": "Brains & Brawn Frank & Sly",
+          "team": [
+            {
+              "species": "mr-mime",
+              "level": 28
+            },
+            {
+              "species": "machoke",
+              "level": 26
+            }
+          ]
+        },
+        {
+          "name": "Yvette",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "emolga",
+              "level": 23
+            },
+            {
+              "species": "staravia",
+              "level": 24
+            },
+            {
+              "species": "wingull",
+              "level": 23
+            }
+          ]
+        }
       ]
     },
     {
@@ -1987,6 +2920,140 @@
           "levelMin": 23,
           "levelMax": 23
         }
+      ],
+      "trainers": [
+        {
+          "name": "Lane",
+          "class": "Backpacker",
+          "team": [
+            {
+              "species": "linoone",
+              "level": 26
+            }
+          ]
+        },
+        {
+          "name": "Hedvig",
+          "class": "Battle Girl",
+          "team": [
+            {
+              "species": "throh",
+              "level": 25
+            },
+            {
+              "species": "hawlucha",
+              "level": 26
+            }
+          ]
+        },
+        {
+          "name": "Monique",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "doduo",
+              "level": 24
+            },
+            {
+              "species": "helioptile",
+              "level": 25
+            },
+            {
+              "species": "granbull",
+              "level": 24
+            }
+          ]
+        },
+        {
+          "name": "Dunstan",
+          "class": "Hiker",
+          "team": [
+            {
+              "species": "sandile",
+              "level": 22
+            },
+            {
+              "species": "dwebble",
+              "level": 23
+            },
+            {
+              "species": "diggersby",
+              "level": 24
+            }
+          ]
+        },
+        {
+          "name": "Monami",
+          "class": "Tourist",
+          "team": [
+            {
+              "species": "nidorina",
+              "level": 26
+            }
+          ]
+        },
+        {
+          "name": "Igor",
+          "class": "Black Belt",
+          "team": [
+            {
+              "species": "sawk",
+              "level": 28
+            }
+          ]
+        },
+        {
+          "name": "Franz",
+          "class": "Psychic",
+          "team": [
+            {
+              "species": "chimecho",
+              "level": 24
+            },
+            {
+              "species": "golett",
+              "level": 24
+            }
+          ]
+        },
+        {
+          "name": "Haruto",
+          "class": "Tourist",
+          "team": [
+            {
+              "species": "nidorino",
+              "level": 26
+            }
+          ]
+        },
+        {
+          "name": "Yuu & Ami",
+          "class": "Honeymooners",
+          "team": [
+            {
+              "species": "vespiquen",
+              "level": 26
+            },
+            {
+              "species": "combee",
+              "level": 26
+            }
+          ]
+        },
+        {
+          "name": "Emil",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "absol",
+              "level": 26
+            },
+            {
+              "species": "pinsir",
+              "level": 25
+            }
+          ]
+        }
       ]
     },
     {
@@ -2068,6 +3135,104 @@
           "rate": 60,
           "levelMin": 35,
           "levelMax": 35
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Shun",
+          "class": "Roller Skater",
+          "team": [
+            {
+              "species": "pancham",
+              "level": 27
+            },
+            {
+              "species": "throh",
+              "level": 27
+            },
+            {
+              "species": "machoke",
+              "level": 27
+            }
+          ]
+        },
+        {
+          "name": "Dash",
+          "class": "Roller Skater",
+          "team": [
+            {
+              "species": "heracross",
+              "level": 30
+            }
+          ]
+        },
+        {
+          "name": "Kate",
+          "class": "Roller Skater",
+          "team": [
+            {
+              "species": "meditite",
+              "level": 28
+            },
+            {
+              "species": "mienfoo",
+              "level": 28
+            }
+          ]
+        },
+        {
+          "name": "Rolanda",
+          "class": "Roller Skater",
+          "team": [
+            {
+              "species": "sawk",
+              "level": 29
+            },
+            {
+              "species": "hariyama",
+              "level": 29
+            }
+          ]
+        },
+        {
+          "name": "Korrina",
+          "class": "Leader",
+          "team": [
+            {
+              "species": "mienfoo",
+              "level": 29
+            },
+            {
+              "species": "hawlucha",
+              "level": 32
+            },
+            {
+              "species": "machoke",
+              "level": 28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tower-of-mastery",
+      "name": "Tower of Mastery",
+      "unlockAfter": null,
+      "tags": [
+        "landmark"
+      ],
+      "encounters": [],
+      "trainers": [
+        {
+          "name": "Korrina",
+          "class": "Successor",
+          "team": [
+            {
+              "species": "lucario",
+              "level": 32,
+              "heldItem": "lucarionite"
+            }
+          ]
         }
       ]
     },
@@ -2361,6 +3526,108 @@
           "levelMin": 23,
           "levelMax": 25
         }
+      ],
+      "trainers": [
+        {
+          "name": "Alessandro",
+          "class": "Swimmer M",
+          "team": [
+            {
+              "species": "qwilfish",
+              "level": 29
+            },
+            {
+              "species": "binacle",
+              "level": 29
+            }
+          ]
+        },
+        {
+          "name": "Joren",
+          "class": "Backpacker",
+          "team": [
+            {
+              "species": "linoone",
+              "level": 28
+            }
+          ]
+        },
+        {
+          "name": "Amala",
+          "class": "Pokémon Breeder",
+          "team": [
+            {
+              "species": "seviper",
+              "level": 27
+            },
+            {
+              "species": "miltank",
+              "level": 29
+            }
+          ]
+        },
+        {
+          "name": "Aidan",
+          "class": "Youngster",
+          "team": [
+            {
+              "species": "yanma",
+              "level": 27
+            },
+            {
+              "species": "whirlipede",
+              "level": 27
+            },
+            {
+              "species": "mothim",
+              "level": 27
+            }
+          ]
+        },
+        {
+          "name": "Foster",
+          "class": "Pokémon Breeder",
+          "team": [
+            {
+              "species": "zangoose",
+              "level": 27
+            },
+            {
+              "species": "tauros",
+              "level": 29
+            }
+          ]
+        },
+        {
+          "name": "Murray",
+          "class": "Fisherman",
+          "team": [
+            {
+              "species": "magikarp",
+              "level": 24
+            },
+            {
+              "species": "magikarp",
+              "level": 24
+            },
+            {
+              "species": "magikarp",
+              "level": 24
+            },
+            {
+              "species": "magikarp",
+              "level": 24
+            },
+            {
+              "species": "magikarp",
+              "level": 24
+            },
+            {
+              "species": "magikarp",
+              "level": 24
+            }
+          ]
+        }
       ]
     },
     {
@@ -2442,6 +3709,22 @@
           "rate": 20,
           "levelMin": 26,
           "levelMax": 28
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "houndoom",
+              "level": 31
+            },
+            {
+              "species": "golbat",
+              "level": 33
+            }
+          ]
         }
       ]
     },
@@ -2660,6 +3943,78 @@
           "levelMin": 31,
           "levelMax": 31
         }
+      ],
+      "trainers": [
+        {
+          "name": "Melina",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "arbok",
+              "level": 35
+            },
+            {
+              "species": "pyroar",
+              "level": 37
+            }
+          ]
+        },
+        {
+          "name": "Nash",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "goomy",
+              "level": 38
+            }
+          ]
+        },
+        {
+          "name": "Anina",
+          "class": "Hex Maniac",
+          "team": [
+            {
+              "species": "litwick",
+              "level": 34
+            },
+            {
+              "species": "haunter",
+              "level": 34
+            }
+          ]
+        },
+        {
+          "name": "Reed",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "poliwhirl",
+              "level": 35
+            },
+            {
+              "species": "fraxure",
+              "level": 36
+            },
+            {
+              "species": "loudred",
+              "level": 34
+            }
+          ]
+        },
+        {
+          "name": "Imogen",
+          "class": "Fairy Tale Girl",
+          "team": [
+            {
+              "species": "floette",
+              "level": 33
+            },
+            {
+              "species": "slurpuff",
+              "level": 35
+            }
+          ]
+        }
       ]
     },
     {
@@ -2752,6 +4107,78 @@
               "y"
             ]
           }
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Kali",
+          "class": "Furisode Girl",
+          "team": [
+            {
+              "species": "dedenne",
+              "level": 38
+            },
+            {
+              "species": "azumarill",
+              "level": 38
+            }
+          ]
+        },
+        {
+          "name": "Linnea",
+          "class": "Furisode Girl",
+          "team": [
+            {
+              "species": "aromatisse",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Blossom",
+          "class": "Furisode Girl",
+          "team": [
+            {
+              "species": "klefki",
+              "level": 37
+            },
+            {
+              "species": "kirlia",
+              "level": 37
+            },
+            {
+              "species": "granbull",
+              "level": 37
+            }
+          ]
+        },
+        {
+          "name": "Katherine",
+          "class": "Furisode Girl",
+          "team": [
+            {
+              "species": "slurpuff",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Valerie",
+          "class": "Leader",
+          "team": [
+            {
+              "species": "mawile",
+              "level": 38
+            },
+            {
+              "species": "mr-mime",
+              "level": 39
+            },
+            {
+              "species": "sylveon",
+              "level": 42
+            }
+          ]
         }
       ]
     },
@@ -3010,6 +4437,112 @@
             ]
           }
         }
+      ],
+      "trainers": [
+        {
+          "name": "Silas",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "quagsire",
+              "level": 39
+            },
+            {
+              "species": "beartic",
+              "level": 39
+            }
+          ]
+        },
+        {
+          "name": "Luna",
+          "class": "Hex Maniac",
+          "team": [
+            {
+              "species": "chimecho",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Dean",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "watchog",
+              "level": 39
+            },
+            {
+              "species": "swoobat",
+              "level": 39
+            },
+            {
+              "species": "seadra",
+              "level": 39
+            }
+          ]
+        },
+        {
+          "name": "Keith",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "gabite",
+              "level": 41
+            }
+          ]
+        },
+        {
+          "name": "Pedro",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "vileplume",
+              "level": 41
+            }
+          ]
+        },
+        {
+          "name": "Rune & Rime",
+          "class": "Mysterious Sisters",
+          "team": [
+            {
+              "species": "drifblim",
+              "level": 40
+            },
+            {
+              "species": "floette",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Mahalyn",
+          "class": "Fairy Tale Girl",
+          "team": [
+            {
+              "species": "dedenne",
+              "level": 37
+            },
+            {
+              "species": "aromatisse",
+              "level": 39
+            }
+          ]
+        },
+        {
+          "name": "Carrie",
+          "class": "Hex Maniac",
+          "team": [
+            {
+              "species": "litwick",
+              "level": 38
+            },
+            {
+              "species": "duosion",
+              "level": 38
+            }
+          ]
+        }
       ]
     },
     {
@@ -3238,6 +4771,164 @@
           "levelMin": 36,
           "levelMax": 36
         }
+      ],
+      "trainers": [
+        {
+          "name": "Clara",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "emolga",
+              "level": 38
+            },
+            {
+              "species": "swellow",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Jet",
+          "class": "Roller Skater",
+          "team": [
+            {
+              "species": "delcatty",
+              "level": 37
+            },
+            {
+              "species": "swanna",
+              "level": 39
+            }
+          ]
+        },
+        {
+          "name": "Olle",
+          "class": "Roller Skater",
+          "team": [
+            {
+              "species": "manectric",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Gavin",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "chimecho",
+              "level": 37
+            },
+            {
+              "species": "vibrava",
+              "level": 38
+            },
+            {
+              "species": "talonflame",
+              "level": 39
+            }
+          ]
+        },
+        {
+          "name": "Lee",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "crawdaunt",
+              "level": 39
+            },
+            {
+              "species": "sandslash",
+              "level": 39
+            }
+          ]
+        },
+        {
+          "name": "Osanna",
+          "class": "Hex Maniac",
+          "team": [
+            {
+              "species": "pumpkaboo",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Bjorn",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "sliggoo",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Achlys & Eos",
+          "class": "Mysterious Sisters",
+          "team": [
+            {
+              "species": "alakazam",
+              "level": 40
+            },
+            {
+              "species": "gardevoir",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Alice",
+          "class": "Fairy Tale Girl",
+          "team": [
+            {
+              "species": "klefki",
+              "level": 37
+            },
+            {
+              "species": "mawile",
+              "level": 39
+            }
+          ]
+        },
+        {
+          "name": "Seward",
+          "class": "Fisherman",
+          "team": [
+            {
+              "species": "whiscash",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Wade",
+          "class": "Fisherman",
+          "team": [
+            {
+              "species": "poliwhirl",
+              "level": 37
+            },
+            {
+              "species": "poliwhirl",
+              "level": 39
+            }
+          ]
+        },
+        {
+          "name": "Finn",
+          "class": "Fisherman",
+          "team": [
+            {
+              "species": "basculin",
+              "level": 38
+            },
+            {
+              "species": "basculin",
+              "level": 38
+            }
+          ]
+        }
       ]
     },
     {
@@ -3403,6 +5094,207 @@
           "levelMin": 39,
           "levelMax": 40
         }
+      ],
+      "trainers": [
+        {
+          "name": "Ross",
+          "class": "Hiker",
+          "team": [
+            {
+              "species": "vibrava",
+              "level": 44
+            }
+          ]
+        },
+        {
+          "name": "Celso",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "carnivine",
+              "level": 41
+            },
+            {
+              "species": "swanna",
+              "level": 44
+            }
+          ]
+        },
+        {
+          "name": "Era",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "cryogonal",
+              "level": 45
+            }
+          ]
+        },
+        {
+          "name": "Salvador",
+          "class": "Artist",
+          "team": [
+            {
+              "species": "smeargle",
+              "level": 44
+            }
+          ]
+        },
+        {
+          "name": "Cordelia",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "doublade",
+              "level": 46
+            }
+          ]
+        },
+        {
+          "name": "Neil",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "raichu",
+              "level": 42
+            },
+            {
+              "species": "marowak",
+              "level": 43
+            },
+            {
+              "species": "golduck",
+              "level": 42
+            }
+          ]
+        },
+        {
+          "name": "Alain",
+          "class": "Hiker",
+          "team": [
+            {
+              "species": "graveler",
+              "level": 40
+            },
+            {
+              "species": "graveler",
+              "level": 41
+            },
+            {
+              "species": "carbink",
+              "level": 42
+            }
+          ]
+        },
+        {
+          "name": "Delmon",
+          "class": "Hiker",
+          "team": [
+            {
+              "species": "relicanth",
+              "level": 42
+            },
+            {
+              "species": "rhydon",
+              "level": 42
+            }
+          ]
+        },
+        {
+          "name": "Brains & Brawn Eoin & Wolf",
+          "team": [
+            {
+              "species": "grumpig",
+              "level": 44
+            },
+            {
+              "species": "hariyama",
+              "level": 46
+            }
+          ]
+        },
+        {
+          "name": "Kinsey",
+          "class": "Battle Girl",
+          "team": [
+            {
+              "species": "sawk",
+              "level": 43
+            },
+            {
+              "species": "mienshao",
+              "level": 44
+            }
+          ]
+        },
+        {
+          "name": "Alonzo",
+          "class": "Black Belt",
+          "team": [
+            {
+              "species": "scrafty",
+              "level": 43
+            },
+            {
+              "species": "throh",
+              "level": 44
+            }
+          ]
+        },
+        {
+          "name": "Brent",
+          "class": "Hiker",
+          "team": [
+            {
+              "species": "probopass",
+              "level": 44
+            }
+          ]
+        },
+        {
+          "name": "Kenji",
+          "class": "Black Belt",
+          "team": [
+            {
+              "species": "gurdurr",
+              "level": 46
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "golbat",
+              "level": 42
+            },
+            {
+              "species": "manectric",
+              "level": 42
+            }
+          ]
+        },
+        {
+          "name": "Mable",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "houndoom",
+              "level": 48
+            }
+          ]
+        },
+        {
+          "name": "Gabrielle",
+          "class": "Battle Girl",
+          "team": [
+            {
+              "species": "medicham",
+              "level": 46
+            }
+          ]
+        }
       ]
     },
     {
@@ -3448,6 +5340,22 @@
           "rate": 1,
           "levelMin": 40,
           "levelMax": 40
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Anila",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "rotom",
+              "level": 42
+            },
+            {
+              "species": "butterfree",
+              "level": 44
+            }
+          ]
         }
       ]
     },
@@ -3659,6 +5567,178 @@
           "levelMin": 44,
           "levelMax": 46
         }
+      ],
+      "trainers": [
+        {
+          "name": "Jayden",
+          "class": "Youngster",
+          "team": [
+            {
+              "species": "scolipede",
+              "level": 48
+            },
+            {
+              "species": "pinsir",
+              "level": 48
+            }
+          ]
+        },
+        {
+          "name": "Sara",
+          "class": "Lass",
+          "team": [
+            {
+              "species": "granbull",
+              "level": 48
+            },
+            {
+              "species": "dedenne",
+              "level": 48
+            }
+          ]
+        },
+        {
+          "name": "Orestes",
+          "class": "Hiker",
+          "team": [
+            {
+              "species": "stunfisk",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Justine",
+          "class": "Battle Girl",
+          "team": [
+            {
+              "species": "mienshao",
+              "level": 52
+            }
+          ]
+        },
+        {
+          "name": "Yanis",
+          "class": "Black Belt",
+          "team": [
+            {
+              "species": "sawk",
+              "level": 49
+            },
+            {
+              "species": "pangoro",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Jeremy",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "ninjask",
+              "level": 46
+            },
+            {
+              "species": "drifblim",
+              "level": 48
+            },
+            {
+              "species": "flygon",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Inver",
+          "class": "Psychic",
+          "team": [
+            {
+              "species": "kecleon",
+              "level": 55
+            },
+            {
+              "species": "flareon",
+              "level": 55
+            },
+            {
+              "species": "weavile",
+              "level": 55
+            }
+          ]
+        },
+        {
+          "name": "Inver",
+          "class": "Psychic",
+          "team": [
+            {
+              "species": "golurk",
+              "level": 65
+            },
+            {
+              "species": "probopass",
+              "level": 65
+            },
+            {
+              "species": "emolga",
+              "level": 65
+            }
+          ]
+        },
+        {
+          "name": "Inver",
+          "class": "Psychic",
+          "team": [
+            {
+              "species": "bisharp",
+              "level": 65
+            },
+            {
+              "species": "marowak",
+              "level": 65
+            },
+            {
+              "species": "pyroar",
+              "level": 65
+            }
+          ]
+        },
+        {
+          "name": "Inver",
+          "class": "Psychic",
+          "team": [
+            {
+              "species": "magcargo",
+              "level": 65
+            },
+            {
+              "species": "jolteon",
+              "level": 65
+            },
+            {
+              "species": "amoonguss",
+              "level": 65
+            }
+          ]
+        },
+        {
+          "name": "Inver",
+          "class": "Psychic",
+          "team": [
+            {
+              "species": "skuntank",
+              "level": 65
+            },
+            {
+              "species": "granbull",
+              "level": 65
+            },
+            {
+              "species": "hawlucha",
+              "level": 65
+            }
+          ]
+        }
       ]
     },
     {
@@ -3769,6 +5849,26 @@
               "y"
             ]
           }
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Sycamore",
+          "class": "Pokémon Professor",
+          "team": [
+            {
+              "species": "venusaur",
+              "level": 50
+            },
+            {
+              "species": "charizard",
+              "level": 50
+            },
+            {
+              "species": "blastoise",
+              "level": 50
+            }
+          ]
         }
       ]
     },
@@ -3996,6 +6096,152 @@
           "levelMin": 47,
           "levelMax": 48
         }
+      ],
+      "trainers": [
+        {
+          "name": "Josette",
+          "class": "Hex Maniac",
+          "team": [
+            {
+              "species": "pumpkaboo",
+              "level": 50
+            },
+            {
+              "species": "pumpkaboo",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Ivy & Orrick",
+          "class": "Rangers",
+          "team": [
+            {
+              "species": "tauros",
+              "level": 53
+            },
+            {
+              "species": "miltank",
+              "level": 53
+            }
+          ]
+        },
+        {
+          "name": "Coral",
+          "class": "Swimmer F",
+          "team": [
+            {
+              "species": "stunfisk",
+              "level": 52
+            }
+          ]
+        },
+        {
+          "name": "Clementine",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "alomomola",
+              "level": 54
+            }
+          ]
+        },
+        {
+          "name": "Ambre",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "emolga",
+              "level": 51
+            },
+            {
+              "species": "grumpig",
+              "level": 51
+            }
+          ]
+        },
+        {
+          "name": "Shinobu",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "zangoose",
+              "level": 51
+            },
+            {
+              "species": "beartic",
+              "level": 51
+            }
+          ]
+        },
+        {
+          "name": "Sera",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "noctowl",
+              "level": 52
+            },
+            {
+              "species": "aerodactyl",
+              "level": 52
+            }
+          ]
+        },
+        {
+          "name": "Lovelyn",
+          "class": "Fairy Tale Girl",
+          "team": [
+            {
+              "species": "mr-mime",
+              "level": 49
+            },
+            {
+              "species": "aromatisse",
+              "level": 49
+            },
+            {
+              "species": "azumarill",
+              "level": 49
+            }
+          ]
+        },
+        {
+          "name": "Tierno",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "talonflame",
+              "level": 48
+            },
+            {
+              "species": "roserade",
+              "level": 49
+            },
+            {
+              "species": "crawdaunt",
+              "level": 52
+            }
+          ]
+        },
+        {
+          "name": "Trevor",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "raichu",
+              "level": 49
+            },
+            {
+              "species": "aerodactyl",
+              "level": 49
+            },
+            {
+              "species": "florges",
+              "level": 51
+            }
+          ]
+        }
       ]
     },
     {
@@ -4113,6 +6359,70 @@
           "rate": 20,
           "levelMin": 48,
           "levelMax": 49
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Nana & Nina",
+          "class": "Twins",
+          "team": [
+            {
+              "species": "aromatisse",
+              "level": 53
+            },
+            {
+              "species": "slurpuff",
+              "level": 53
+            }
+          ]
+        },
+        {
+          "name": "Roisin",
+          "class": "Poké Fan",
+          "team": [
+            {
+              "species": "snubbull",
+              "level": 51
+            },
+            {
+              "species": "granbull",
+              "level": 53
+            }
+          ]
+        },
+        {
+          "name": "Wynne",
+          "class": "Fairy Tale Girl",
+          "team": [
+            {
+              "species": "klefki",
+              "level": 52
+            },
+            {
+              "species": "azumarill",
+              "level": 52
+            }
+          ]
+        },
+        {
+          "name": "Corey",
+          "class": "Poké Fan",
+          "team": [
+            {
+              "species": "dedenne",
+              "level": 54
+            }
+          ]
+        },
+        {
+          "name": "Desdemona",
+          "class": "Hex Maniac",
+          "team": [
+            {
+              "species": "trevenant",
+              "level": 54
+            }
+          ]
         }
       ]
     },
@@ -4433,6 +6743,70 @@
           "levelMin": 50,
           "levelMax": 50
         }
+      ],
+      "trainers": [
+        {
+          "name": "Mireille",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "sableye",
+              "level": 55
+            },
+            {
+              "species": "crustle",
+              "level": 56
+            }
+          ]
+        },
+        {
+          "name": "Elina & Sean",
+          "class": "Ace Duo",
+          "team": [
+            {
+              "species": "wailord",
+              "level": 57
+            },
+            {
+              "species": "vileplume",
+              "level": 57
+            }
+          ]
+        },
+        {
+          "name": "Louis",
+          "class": "Veteran",
+          "team": [
+            {
+              "species": "hippowdon",
+              "level": 55
+            },
+            {
+              "species": "aurorus",
+              "level": 57
+            }
+          ]
+        },
+        {
+          "name": "Evan",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "chandelure",
+              "level": 58
+            }
+          ]
+        },
+        {
+          "name": "Trisha",
+          "class": "Veteran",
+          "team": [
+            {
+              "species": "tyrantrum",
+              "level": 59
+            }
+          ]
+        }
       ]
     },
     {
@@ -4658,6 +7032,104 @@
           "rate": 10,
           "levelMin": 25,
           "levelMax": 25
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Louise",
+          "class": "Rising Star",
+          "team": [
+            {
+              "species": "psyduck",
+              "level": 6
+            },
+            {
+              "species": "litleo",
+              "level": 7
+            }
+          ]
+        },
+        {
+          "name": "Elin",
+          "class": "Lass",
+          "team": [
+            {
+              "species": "goldeen",
+              "level": 6
+            },
+            {
+              "species": "marill",
+              "level": 6
+            }
+          ]
+        },
+        {
+          "name": "Loic",
+          "class": "Rising Star",
+          "team": [
+            {
+              "species": "riolu",
+              "level": 9
+            }
+          ]
+        },
+        {
+          "name": "Rabbie",
+          "class": "Schoolboy",
+          "team": [
+            {
+              "species": "pidgey",
+              "level": 7
+            },
+            {
+              "species": "metapod",
+              "level": 5
+            }
+          ]
+        },
+        {
+          "name": "Mackenzie",
+          "class": "Schoolgirl",
+          "team": [
+            {
+              "species": "bunnelby",
+              "level": 8
+            }
+          ]
+        },
+        {
+          "name": "Elsa",
+          "class": "Lass",
+          "team": [
+            {
+              "species": "flabebe",
+              "level": 8
+            }
+          ]
+        },
+        {
+          "name": "Hilde",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "sharpedo",
+              "level": 29
+            },
+            {
+              "species": "gardevoir",
+              "level": 30
+            }
+          ]
+        },
+        {
+          "name": "Adelbert",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "lucario",
+              "level": 31
+            }
+          ]
         }
       ]
     },
@@ -4914,6 +7386,291 @@
           "levelMin": 60,
           "levelMax": 60
         }
+      ],
+      "trainers": [
+        {
+          "name": "Robbie",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "carbink",
+              "level": 56
+            },
+            {
+              "species": "raichu",
+              "level": 56
+            },
+            {
+              "species": "kingdra",
+              "level": 57
+            }
+          ]
+        },
+        {
+          "name": "Alanza",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "weavile",
+              "level": 60
+            }
+          ]
+        },
+        {
+          "name": "Bence",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "steelix",
+              "level": 56
+            },
+            {
+              "species": "electrode",
+              "level": 56
+            },
+            {
+              "species": "kangaskhan",
+              "level": 57
+            }
+          ]
+        },
+        {
+          "name": "Markus",
+          "class": "Black Belt",
+          "team": [
+            {
+              "species": "machamp",
+              "level": 60
+            }
+          ]
+        },
+        {
+          "name": "Veronique",
+          "class": "Battle Girl",
+          "team": [
+            {
+              "species": "hawlucha",
+              "level": 57
+            },
+            {
+              "species": "mienshao",
+              "level": 58
+            }
+          ]
+        },
+        {
+          "name": "Farid",
+          "class": "Backpacker",
+          "team": [
+            {
+              "species": "haxorus",
+              "level": 58
+            }
+          ]
+        },
+        {
+          "name": "Sigrid",
+          "class": "Battle Girl",
+          "team": [
+            {
+              "species": "medicham",
+              "level": 60
+            }
+          ]
+        },
+        {
+          "name": "William",
+          "class": "Psychic",
+          "team": [
+            {
+              "species": "espeon",
+              "level": 58
+            }
+          ]
+        },
+        {
+          "name": "Ander",
+          "class": "Black Belt",
+          "team": [
+            {
+              "species": "pangoro",
+              "level": 57
+            },
+            {
+              "species": "heracross",
+              "level": 58
+            }
+          ]
+        },
+        {
+          "name": "Brains & Brawn Arman & Hugo",
+          "team": [
+            {
+              "species": "medicham",
+              "level": 58
+            },
+            {
+              "species": "gallade",
+              "level": 60
+            }
+          ]
+        },
+        {
+          "name": "Corinne",
+          "class": "Fairy Tale Girl",
+          "team": [
+            {
+              "species": "azumarill",
+              "level": 56
+            },
+            {
+              "species": "florges",
+              "level": 56
+            }
+          ]
+        },
+        {
+          "name": "Raziah",
+          "class": "Hex Maniac",
+          "team": [
+            {
+              "species": "gourgeist",
+              "level": 58
+            }
+          ]
+        },
+        {
+          "name": "Petra",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "slowbro",
+              "level": 57
+            },
+            {
+              "species": "altaria",
+              "level": 57
+            }
+          ]
+        },
+        {
+          "name": "Inga",
+          "class": "Veteran",
+          "team": [
+            {
+              "species": "talonflame",
+              "level": 61
+            }
+          ]
+        },
+        {
+          "name": "Ralf",
+          "class": "Pokémon Ranger",
+          "team": [
+            {
+              "species": "crobat",
+              "level": 59
+            }
+          ]
+        },
+        {
+          "name": "Gerard",
+          "class": "Veteran",
+          "team": [
+            {
+              "species": "banette",
+              "level": 57
+            },
+            {
+              "species": "leafeon",
+              "level": 59
+            }
+          ]
+        },
+        {
+          "name": "Vincent",
+          "class": "Artist",
+          "team": [
+            {
+              "species": "smeargle",
+              "level": 58
+            }
+          ]
+        },
+        {
+          "name": "Michele",
+          "class": "Ace Trainer",
+          "team": [
+            {
+              "species": "magcargo",
+              "level": 57
+            },
+            {
+              "species": "scizor",
+              "level": 58
+            }
+          ]
+        },
+        {
+          "name": "Corwin",
+          "class": "Hiker",
+          "team": [
+            {
+              "species": "torkoal",
+              "level": 56
+            },
+            {
+              "species": "golem",
+              "level": 56
+            }
+          ]
+        },
+        {
+          "name": "Timeo",
+          "class": "Veteran",
+          "team": [
+            {
+              "species": "trevenant",
+              "level": 57
+            },
+            {
+              "species": "gigalith",
+              "level": 59
+            }
+          ]
+        },
+        {
+          "name": "Catrina",
+          "class": "Veteran",
+          "team": [
+            {
+              "species": "glaceon",
+              "level": 57
+            },
+            {
+              "species": "snorlax",
+              "level": 59
+            }
+          ]
+        },
+        {
+          "name": "Gilles",
+          "class": "Veteran",
+          "team": [
+            {
+              "species": "skarmory",
+              "level": 55
+            },
+            {
+              "species": "alakazam",
+              "level": 57
+            },
+            {
+              "species": "umbreon",
+              "level": 55
+            }
+          ]
+        }
       ]
     },
     {
@@ -5059,6 +7816,88 @@
           "levelMin": 23,
           "levelMax": 25
         }
+      ],
+      "trainers": [
+        {
+          "name": "Kieran",
+          "class": "Swimmer M",
+          "team": [
+            {
+              "species": "remoraid",
+              "level": 27
+            },
+            {
+              "species": "skrelp",
+              "level": 27
+            },
+            {
+              "species": "wailmer",
+              "level": 27
+            }
+          ]
+        },
+        {
+          "name": "Romy",
+          "class": "Swimmer F",
+          "team": [
+            {
+              "species": "slowpoke",
+              "level": 30
+            }
+          ]
+        },
+        {
+          "name": "Ewan",
+          "class": "Fisherman",
+          "team": [
+            {
+              "species": "clauncher",
+              "level": 27
+            },
+            {
+              "species": "carvanha",
+              "level": 29
+            }
+          ]
+        },
+        {
+          "name": "Indra",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "sigilyph",
+              "level": 31
+            }
+          ]
+        },
+        {
+          "name": "Islad",
+          "class": "Swimmer F",
+          "team": [
+            {
+              "species": "corsola",
+              "level": 28
+            },
+            {
+              "species": "lanturn",
+              "level": 28
+            }
+          ]
+        },
+        {
+          "name": "Elata",
+          "class": "Sky Trainer",
+          "team": [
+            {
+              "species": "fletchinder",
+              "level": 28
+            },
+            {
+              "species": "pelipper",
+              "level": 29
+            }
+          ]
+        }
       ]
     },
     {
@@ -5177,6 +8016,56 @@
           "levelMin": 15,
           "levelMax": 17
         }
+      ],
+      "trainers": [
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "houndour",
+              "level": 18
+            },
+            {
+              "species": "zubat",
+              "level": 18
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "gulpin",
+              "level": 18
+            },
+            {
+              "species": "electrike",
+              "level": 18
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "scraggy",
+              "level": 20
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "croagunk",
+              "level": 20
+            }
+          ]
+        }
       ]
     },
     {
@@ -5222,6 +8111,149 @@
           "rate": 10,
           "levelMin": 13,
           "levelMax": 15
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Mercy",
+          "class": "Pokémon Breeder",
+          "team": [
+            {
+              "species": "ducklett",
+              "level": 12
+            },
+            {
+              "species": "pikachu",
+              "level": 12
+            },
+            {
+              "species": "litleo",
+              "level": 12
+            },
+            {
+              "species": "oddish",
+              "level": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-flare-secret-hq",
+      "name": "Team Flare Secret HQ",
+      "unlockAfter": null,
+      "tags": [
+        "landmark"
+      ],
+      "encounters": [],
+      "trainers": [
+        {
+          "name": "Admin",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "toxicroak",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "liepard",
+              "level": 48
+            }
+          ]
+        },
+        {
+          "name": "Admin",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "manectric",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "mightyena",
+              "level": 48
+            }
+          ]
+        },
+        {
+          "name": "Admin",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "houndoom",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "scrafty",
+              "level": 48
+            }
+          ]
+        },
+        {
+          "name": "Admin",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "liepard",
+              "level": 47
+            },
+            {
+              "species": "manectric",
+              "level": 48
+            }
+          ]
+        },
+        {
+          "name": "Admin",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "swalot",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Admin",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "mightyena",
+              "level": 47
+            },
+            {
+              "species": "houndoom",
+              "level": 48
+            }
+          ]
+        },
+        {
+          "name": "Admin",
+          "class": "Team Flare",
+          "team": [
+            {
+              "species": "golbat",
+              "level": 50
+            }
+          ]
         }
       ]
     },
@@ -5336,6 +8368,136 @@
           "levelMin": 44,
           "levelMax": 46
         }
+      ],
+      "trainers": [
+        {
+          "name": "Narek",
+          "class": "Worker",
+          "team": [
+            {
+              "species": "graveler",
+              "level": 46
+            },
+            {
+              "species": "graveler",
+              "level": 47
+            },
+            {
+              "species": "golem",
+              "level": 48
+            }
+          ]
+        },
+        {
+          "name": "Aaron",
+          "class": "Hiker",
+          "team": [
+            {
+              "species": "rhydon",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Dimitri",
+          "class": "Worker",
+          "team": [
+            {
+              "species": "octillery",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Bergin",
+          "class": "Hiker",
+          "team": [
+            {
+              "species": "boldore",
+              "level": 48
+            },
+            {
+              "species": "steelix",
+              "level": 48
+            }
+          ]
+        },
+        {
+          "name": "Andrea",
+          "class": "Battle Girl",
+          "team": [
+            {
+              "species": "throh",
+              "level": 49
+            },
+            {
+              "species": "conkeldurr",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Gunnar",
+          "class": "Black Belt",
+          "team": [
+            {
+              "species": "toxicroak",
+              "level": 49
+            },
+            {
+              "species": "sawk",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Hailey",
+          "class": "Battle Girl",
+          "team": [
+            {
+              "species": "medicham",
+              "level": 49
+            },
+            {
+              "species": "hawlucha",
+              "level": 51
+            }
+          ]
+        },
+        {
+          "name": "Fern & Lee",
+          "class": "Rangers",
+          "team": [
+            {
+              "species": "nidoqueen",
+              "level": 51
+            },
+            {
+              "species": "nidoking",
+              "level": 51
+            }
+          ]
+        },
+        {
+          "name": "Yusif",
+          "class": "Worker",
+          "team": [
+            {
+              "species": "probopass",
+              "level": 50
+            }
+          ]
+        },
+        {
+          "name": "Ricardo",
+          "class": "Black Belt",
+          "team": [
+            {
+              "species": "hariyama",
+              "level": 42
+            }
+          ]
+        }
       ]
     },
     {
@@ -5418,11 +8580,1180 @@
           "levelMin": 36,
           "levelMax": 38
         }
+      ],
+      "trainers": [
+        {
+          "name": "Sid",
+          "class": "Punk Guy",
+          "team": [
+            {
+              "species": "scrafty",
+              "level": 39
+            },
+            {
+              "species": "pawniard",
+              "level": 39
+            },
+            {
+              "species": "sharpedo",
+              "level": 39
+            }
+          ]
+        },
+        {
+          "name": "Zoya & Asa",
+          "class": "Punk Couple",
+          "team": [
+            {
+              "species": "pangoro",
+              "level": 42
+            },
+            {
+              "species": "garbodor",
+              "level": 42
+            }
+          ]
+        },
+        {
+          "name": "Jeanne",
+          "class": "Punk Girl",
+          "team": [
+            {
+              "species": "seviper",
+              "level": 40
+            },
+            {
+              "species": "arbok",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Slater",
+          "class": "Punk Guy",
+          "team": [
+            {
+              "species": "dunsparce",
+              "level": 42
+            }
+          ]
+        },
+        {
+          "name": "Jaques",
+          "class": "Punk Guy",
+          "team": [
+            {
+              "species": "skuntank",
+              "level": 40
+            },
+            {
+              "species": "crawdaunt",
+              "level": 40
+            }
+          ]
+        },
+        {
+          "name": "Cecile",
+          "class": "Punk Girl",
+          "team": [
+            {
+              "species": "liepard",
+              "level": 40
+            },
+            {
+              "species": "liepard",
+              "level": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea-spirits-den",
+      "name": "Sea Spirit's Den",
+      "unlockAfter": null,
+      "tags": [
+        "cave"
+      ],
+      "encounters": []
+    },
+    {
+      "id": "unknown-dungeon",
+      "name": "Unknown Dungeon",
+      "unlockAfter": null,
+      "tags": [
+        "cave"
+      ],
+      "encounters": []
+    }
+  ],
+  "specials": [
+    {
+      "id": "starter-chespin",
+      "type": "gift",
+      "species": "chespin",
+      "area": "aquacorde-town"
+    },
+    {
+      "id": "starter-fennekin",
+      "type": "gift",
+      "species": "fennekin",
+      "area": "aquacorde-town"
+    },
+    {
+      "id": "starter-froakie",
+      "type": "gift",
+      "species": "froakie",
+      "area": "aquacorde-town"
+    },
+    {
+      "id": "gift-bulbasaur",
+      "type": "gift",
+      "species": "bulbasaur",
+      "area": "lumiose-city"
+    },
+    {
+      "id": "gift-charmander",
+      "type": "gift",
+      "species": "charmander",
+      "area": "lumiose-city"
+    },
+    {
+      "id": "gift-squirtle",
+      "type": "gift",
+      "species": "squirtle",
+      "area": "lumiose-city"
+    },
+    {
+      "id": "static-snorlax",
+      "type": "static",
+      "species": "snorlax",
+      "area": "route-7"
+    },
+    {
+      "id": "fossil-tyrunt",
+      "type": "fossil",
+      "species": "tyrunt",
+      "area": "glittering-cave"
+    },
+    {
+      "id": "fossil-amaura",
+      "type": "fossil",
+      "species": "amaura",
+      "area": "glittering-cave"
+    },
+    {
+      "id": "gift-lucario",
+      "type": "gift",
+      "species": "lucario",
+      "area": "tower-of-mastery"
+    },
+    {
+      "id": "gift-lapras",
+      "type": "gift",
+      "species": "lapras",
+      "area": "route-12"
+    },
+    {
+      "id": "static-xerneas",
+      "type": "static",
+      "species": "xerneas",
+      "area": "team-flare-secret-hq",
+      "conditions": {
+        "version": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "static-yveltal",
+      "type": "static",
+      "species": "yveltal",
+      "area": "team-flare-secret-hq",
+      "conditions": {
+        "version": [
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "static-articuno",
+      "type": "static",
+      "species": "articuno",
+      "area": "sea-spirits-den"
+    },
+    {
+      "id": "static-zapdos",
+      "type": "static",
+      "species": "zapdos",
+      "area": "sea-spirits-den"
+    },
+    {
+      "id": "static-moltres",
+      "type": "static",
+      "species": "moltres",
+      "area": "sea-spirits-den"
+    },
+    {
+      "id": "static-zygarde",
+      "type": "static",
+      "species": "zygarde-50",
+      "area": "terminus-cave"
+    },
+    {
+      "id": "static-mewtwo",
+      "type": "static",
+      "species": "mewtwo",
+      "area": "unknown-dungeon"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "rival-shauna-aquacorde",
+      "name": "Shauna (Aquacorde Town)",
+      "type": "rival",
+      "order": 1,
+      "aceLevel": 5,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "froakie",
+          "level": 5
+        }
+      ],
+      "rosterByStarter": {
+        "chespin": [
+          {
+            "species": "froakie",
+            "level": 5
+          }
+        ],
+        "fennekin": [
+          {
+            "species": "chespin",
+            "level": 5
+          }
+        ],
+        "froakie": [
+          {
+            "species": "fennekin",
+            "level": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "gym-1-viola",
+      "name": "Viola (Santalune Gym)",
+      "type": "gym",
+      "order": 2,
+      "aceLevel": 12,
+      "roster": [
+        {
+          "species": "surskit",
+          "level": 10,
+          "ability": "swift-swim",
+          "moves": [
+            "bubble",
+            "water-sport",
+            "quick-attack"
+          ]
+        },
+        {
+          "species": "vivillon",
+          "level": 12,
+          "ability": "shield-dust",
+          "moves": [
+            "harden",
+            "tackle",
+            "infestation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gym-2-grant",
+      "name": "Grant (Cyllage Gym)",
+      "type": "gym",
+      "order": 3,
+      "aceLevel": 25,
+      "roster": [
+        {
+          "species": "tyrunt",
+          "level": 25,
+          "ability": "strong-jaw",
+          "moves": [
+            "bite",
+            "rock-tomb",
+            "stomp"
+          ]
+        },
+        {
+          "species": "amaura",
+          "level": 25,
+          "ability": "refrigerate",
+          "moves": [
+            "thunder-wave",
+            "rock-tomb",
+            "aurora-beam",
+            "take-down"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rival-tower-of-mastery",
+      "name": "Serena / Calem (Tower of Mastery)",
+      "type": "rival",
+      "order": 4,
+      "aceLevel": 30,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "meowstic",
+          "level": 28
+        },
+        {
+          "species": "braixen",
+          "level": 30
+        },
+        {
+          "species": "absol",
+          "level": 28
+        }
+      ],
+      "rosterByStarter": {
+        "froakie": [
+          {
+            "species": "meowstic",
+            "level": 28
+          },
+          {
+            "species": "quilladin",
+            "level": 30
+          },
+          {
+            "species": "absol",
+            "level": 28
+          }
+        ],
+        "chespin": [
+          {
+            "species": "meowstic",
+            "level": 28
+          },
+          {
+            "species": "braixen",
+            "level": 30
+          },
+          {
+            "species": "absol",
+            "level": 28
+          }
+        ],
+        "fennekin": [
+          {
+            "species": "meowstic",
+            "level": 28
+          },
+          {
+            "species": "frogadier",
+            "level": 30
+          },
+          {
+            "species": "absol",
+            "level": 28
+          }
+        ]
+      }
+    },
+    {
+      "id": "gym-3-korrina",
+      "name": "Korrina (Shalour Gym)",
+      "type": "gym",
+      "order": 5,
+      "aceLevel": 32,
+      "roster": [
+        {
+          "species": "mienfoo",
+          "level": 29,
+          "ability": "regenerator",
+          "moves": [
+            "fake-out",
+            "double-slap",
+            "power-up-punch"
+          ]
+        },
+        {
+          "species": "hawlucha",
+          "level": 32,
+          "ability": "unburden",
+          "moves": [
+            "hone-claws",
+            "flying-press",
+            "power-up-punch"
+          ]
+        },
+        {
+          "species": "machoke",
+          "level": 28,
+          "ability": "guts",
+          "moves": [
+            "rock-tomb",
+            "power-up-punch",
+            "leer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gym-4-ramos",
+      "name": "Ramos (Coumarine Gym)",
+      "type": "gym",
+      "order": 6,
+      "aceLevel": 34,
+      "roster": [
+        {
+          "species": "jumpluff",
+          "level": 30,
+          "ability": "chlorophyll",
+          "moves": [
+            "bullet-seed",
+            "acrobatics",
+            "leech-seed"
+          ]
+        },
+        {
+          "species": "gogoat",
+          "level": 34,
+          "ability": "sap-sipper",
+          "moves": [
+            "bulldoze",
+            "grass-knot",
+            "take-down"
+          ]
+        },
+        {
+          "species": "weepinbell",
+          "level": 31,
+          "ability": "chlorophyll",
+          "moves": [
+            "grass-knot",
+            "poison-powder",
+            "acid",
+            "gastro-acid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gym-5-clemont",
+      "name": "Clemont (Lumiose Gym)",
+      "type": "gym",
+      "order": 7,
+      "aceLevel": 37,
+      "roster": [
+        {
+          "species": "emolga",
+          "level": 35,
+          "ability": "static",
+          "moves": [
+            "volt-switch",
+            "quick-attack",
+            "aerial-ace"
+          ]
+        },
+        {
+          "species": "magneton",
+          "level": 35,
+          "ability": "sturdy",
+          "moves": [
+            "thunderbolt",
+            "electric-terrain",
+            "mirror-shot"
+          ]
+        },
+        {
+          "species": "heliolisk",
+          "level": 37,
+          "ability": "dry-skin",
+          "moves": [
+            "thunderbolt",
+            "quick-attack",
+            "grass-knot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rival-route-14",
+      "name": "Serena / Calem (Route 14)",
+      "type": "rival",
+      "order": 8,
+      "aceLevel": 37,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "meowstic",
+          "level": 35
+        },
+        {
+          "species": "absol",
+          "level": 35
+        },
+        {
+          "species": "delphox",
+          "level": 37
+        }
+      ],
+      "rosterByStarter": {
+        "froakie": [
+          {
+            "species": "meowstic",
+            "level": 35
+          },
+          {
+            "species": "absol",
+            "level": 35
+          },
+          {
+            "species": "chesnaught",
+            "level": 37
+          }
+        ],
+        "chespin": [
+          {
+            "species": "meowstic",
+            "level": 35
+          },
+          {
+            "species": "absol",
+            "level": 35
+          },
+          {
+            "species": "delphox",
+            "level": 37
+          }
+        ],
+        "fennekin": [
+          {
+            "species": "meowstic",
+            "level": 35
+          },
+          {
+            "species": "absol",
+            "level": 35
+          },
+          {
+            "species": "greninja",
+            "level": 37
+          }
+        ]
+      }
+    },
+    {
+      "id": "gym-6-valerie",
+      "name": "Valerie (Laverre Gym)",
+      "type": "gym",
+      "order": 9,
+      "aceLevel": 42,
+      "roster": [
+        {
+          "species": "mawile",
+          "level": 38,
+          "ability": "hyper-cutter",
+          "moves": [
+            "feint-attack",
+            "crunch",
+            "iron-defense"
+          ]
+        },
+        {
+          "species": "mr-mime",
+          "level": 39,
+          "ability": "soundproof",
+          "moves": [
+            "light-screen",
+            "reflect",
+            "psychic",
+            "dazzling-gleam"
+          ]
+        },
+        {
+          "species": "sylveon",
+          "level": 42,
+          "ability": "cute-charm",
+          "moves": [
+            "dazzling-gleam",
+            "quick-attack",
+            "swift",
+            "charm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gym-7-olympia",
+      "name": "Olympia (Anistar Gym)",
+      "type": "gym",
+      "order": 10,
+      "aceLevel": 48,
+      "roster": [
+        {
+          "species": "sigilyph",
+          "level": 44,
+          "ability": "magic-guard",
+          "moves": [
+            "psychic",
+            "air-slash",
+            "light-screen",
+            "reflect"
+          ]
+        },
+        {
+          "species": "slowking",
+          "level": 45,
+          "ability": "oblivious",
+          "moves": [
+            "psychic",
+            "calm-mind",
+            "power-gem",
+            "yawn"
+          ]
+        },
+        {
+          "species": "meowstic",
+          "level": 48,
+          "ability": "infiltrator",
+          "moves": [
+            "psychic",
+            "calm-mind",
+            "fake-out",
+            "shadow-ball"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-flare-lysandre",
+      "name": "Lysandre (Team Flare HQ)",
+      "type": "team-flare",
+      "order": 11,
+      "aceLevel": 53,
+      "roster": [
+        {
+          "species": "mienshao",
+          "level": 49
+        },
+        {
+          "species": "pyroar",
+          "level": 51
+        },
+        {
+          "species": "honchkrow",
+          "level": 49
+        },
+        {
+          "species": "gyarados",
+          "level": 53,
+          "heldItem": "gyaradosite"
+        }
+      ]
+    },
+    {
+      "id": "gym-8-wulfric",
+      "name": "Wulfric (Snowbelle Gym)",
+      "type": "gym",
+      "order": 12,
+      "aceLevel": 59,
+      "roster": [
+        {
+          "species": "abomasnow",
+          "level": 56,
+          "ability": "snow-warning",
+          "moves": [
+            "ice-beam",
+            "ice-shard",
+            "energy-ball"
+          ]
+        },
+        {
+          "species": "cryogonal",
+          "level": 55,
+          "ability": "levitate",
+          "moves": [
+            "ice-beam",
+            "confuse-ray",
+            "flash-cannon",
+            "hail"
+          ]
+        },
+        {
+          "species": "avalugg",
+          "level": 59,
+          "ability": "ice-body",
+          "moves": [
+            "avalanche",
+            "crunch",
+            "curse",
+            "gyro-ball"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rival-shauna-route-19",
+      "name": "Shauna (Route 19)",
+      "type": "rival",
+      "order": 13,
+      "aceLevel": 51,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "delcatty",
+          "level": 49
+        },
+        {
+          "species": "goodra",
+          "level": 49
+        },
+        {
+          "species": "greninja",
+          "level": 51
+        }
+      ],
+      "rosterByStarter": {
+        "chespin": [
+          {
+            "species": "delcatty",
+            "level": 49
+          },
+          {
+            "species": "goodra",
+            "level": 49
+          },
+          {
+            "species": "greninja",
+            "level": 51
+          }
+        ],
+        "fennekin": [
+          {
+            "species": "delcatty",
+            "level": 49
+          },
+          {
+            "species": "goodra",
+            "level": 49
+          },
+          {
+            "species": "chesnaught",
+            "level": 51
+          }
+        ],
+        "froakie": [
+          {
+            "species": "delcatty",
+            "level": 49
+          },
+          {
+            "species": "goodra",
+            "level": 49
+          },
+          {
+            "species": "delphox",
+            "level": 51
+          }
+        ]
+      }
+    },
+    {
+      "id": "rival-victory-road",
+      "name": "Serena / Calem (Victory Road)",
+      "type": "rival",
+      "order": 14,
+      "aceLevel": 61,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "meowstic",
+          "level": 57
+        },
+        {
+          "species": "altaria",
+          "level": 57
+        },
+        {
+          "species": "jolteon",
+          "level": 57
+        },
+        {
+          "species": "absol",
+          "level": 59
+        },
+        {
+          "species": "delphox",
+          "level": 61
+        }
+      ],
+      "rosterByStarter": {
+        "froakie": [
+          {
+            "species": "meowstic",
+            "level": 57
+          },
+          {
+            "species": "altaria",
+            "level": 57
+          },
+          {
+            "species": "vaporeon",
+            "level": 57
+          },
+          {
+            "species": "absol",
+            "level": 59
+          },
+          {
+            "species": "chesnaught",
+            "level": 61
+          }
+        ],
+        "chespin": [
+          {
+            "species": "meowstic",
+            "level": 57
+          },
+          {
+            "species": "altaria",
+            "level": 57
+          },
+          {
+            "species": "jolteon",
+            "level": 57
+          },
+          {
+            "species": "absol",
+            "level": 59
+          },
+          {
+            "species": "delphox",
+            "level": 61
+          }
+        ],
+        "fennekin": [
+          {
+            "species": "meowstic",
+            "level": 57
+          },
+          {
+            "species": "altaria",
+            "level": 57
+          },
+          {
+            "species": "flareon",
+            "level": 57
+          },
+          {
+            "species": "absol",
+            "level": 59
+          },
+          {
+            "species": "greninja",
+            "level": 61
+          }
+        ]
+      }
+    },
+    {
+      "id": "e4-malva",
+      "name": "Malva (Elite Four)",
+      "type": "elite-four",
+      "order": 15,
+      "aceLevel": 65,
+      "roster": [
+        {
+          "species": "pyroar",
+          "level": 63,
+          "ability": "rivalry",
+          "moves": [
+            "hyper-voice",
+            "noble-roar",
+            "flamethrower",
+            "wild-charge"
+          ]
+        },
+        {
+          "species": "torkoal",
+          "level": 63,
+          "ability": "white-smoke",
+          "moves": [
+            "curse",
+            "flame-wheel",
+            "stone-edge",
+            "earthquake"
+          ]
+        },
+        {
+          "species": "chandelure",
+          "level": 63,
+          "ability": "flame-body",
+          "moves": [
+            "flamethrower",
+            "confuse-ray",
+            "confide",
+            "shadow-ball"
+          ]
+        },
+        {
+          "species": "talonflame",
+          "level": 65,
+          "ability": "flame-body",
+          "moves": [
+            "quick-attack",
+            "brave-bird",
+            "flare-blitz",
+            "flail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e4-wikstrom",
+      "name": "Wikstrom (Elite Four)",
+      "type": "elite-four",
+      "order": 16,
+      "aceLevel": 65,
+      "roster": [
+        {
+          "species": "klefki",
+          "level": 63,
+          "ability": "prankster",
+          "moves": [
+            "spikes",
+            "torment",
+            "dazzling-gleam",
+            "flash-cannon"
+          ]
+        },
+        {
+          "species": "probopass",
+          "level": 63,
+          "ability": "sturdy",
+          "moves": [
+            "power-gem",
+            "earth-power",
+            "flash-cannon",
+            "discharge"
+          ]
+        },
+        {
+          "species": "scizor",
+          "level": 63,
+          "ability": "technician",
+          "moves": [
+            "x-scissor",
+            "iron-head",
+            "bullet-punch",
+            "night-slash"
+          ]
+        },
+        {
+          "species": "aegislash",
+          "level": 65,
+          "ability": "stance-change",
+          "moves": [
+            "sacred-sword",
+            "iron-head",
+            "kings-shield",
+            "shadow-claw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e4-drasna",
+      "name": "Drasna (Elite Four)",
+      "type": "elite-four",
+      "order": 17,
+      "aceLevel": 65,
+      "roster": [
+        {
+          "species": "dragalge",
+          "level": 63,
+          "ability": "poison-point",
+          "moves": [
+            "sludge-bomb",
+            "surf",
+            "thunderbolt",
+            "dragon-pulse"
+          ]
+        },
+        {
+          "species": "altaria",
+          "level": 63,
+          "ability": "natural-cure",
+          "moves": [
+            "dragon-pulse",
+            "moonblast",
+            "sing",
+            "cotton-guard"
+          ]
+        },
+        {
+          "species": "druddigon",
+          "level": 63,
+          "ability": "rough-skin",
+          "moves": [
+            "dragon-tail",
+            "revenge",
+            "retaliate",
+            "chip-away"
+          ]
+        },
+        {
+          "species": "noivern",
+          "level": 65,
+          "ability": "frisk",
+          "moves": [
+            "flamethrower",
+            "boomburst",
+            "air-slash",
+            "dragon-pulse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e4-siebold",
+      "name": "Siebold (Elite Four)",
+      "type": "elite-four",
+      "order": 18,
+      "aceLevel": 65,
+      "roster": [
+        {
+          "species": "clawitzer",
+          "level": 63,
+          "ability": "mega-launcher",
+          "moves": [
+            "dragon-pulse",
+            "water-pulse",
+            "aura-sphere",
+            "dark-pulse"
+          ]
+        },
+        {
+          "species": "starmie",
+          "level": 63,
+          "ability": "illuminate",
+          "moves": [
+            "psychic",
+            "light-screen",
+            "surf",
+            "dazzling-gleam"
+          ]
+        },
+        {
+          "species": "gyarados",
+          "level": 63,
+          "ability": "intimidate",
+          "moves": [
+            "waterfall",
+            "ice-fang",
+            "dragon-dance",
+            "earthquake"
+          ]
+        },
+        {
+          "species": "barbaracle",
+          "level": 65,
+          "ability": "tough-claws",
+          "moves": [
+            "stone-edge",
+            "razor-shell",
+            "cross-chop",
+            "x-scissor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "champion-diantha",
+      "name": "Diantha (Champion)",
+      "type": "champion",
+      "order": 19,
+      "aceLevel": 68,
+      "roster": [
+        {
+          "species": "hawlucha",
+          "level": 64,
+          "ability": "limber",
+          "moves": [
+            "poison-jab",
+            "flying-press",
+            "swords-dance",
+            "x-scissor"
+          ]
+        },
+        {
+          "species": "tyrantrum",
+          "level": 65,
+          "ability": "strong-jaw",
+          "moves": [
+            "head-smash",
+            "dragon-claw",
+            "earthquake",
+            "crunch"
+          ]
+        },
+        {
+          "species": "aurorus",
+          "level": 65,
+          "ability": "refrigerate",
+          "moves": [
+            "thunder",
+            "blizzard",
+            "reflect",
+            "light-screen"
+          ]
+        },
+        {
+          "species": "gourgeist",
+          "level": 65,
+          "ability": "pickup",
+          "moves": [
+            "trick-or-treat",
+            "phantom-force",
+            "seed-bomb",
+            "shadow-sneak"
+          ]
+        },
+        {
+          "species": "goodra",
+          "level": 66,
+          "ability": "sap-sipper",
+          "moves": [
+            "focus-blast",
+            "dragon-pulse",
+            "fire-blast",
+            "muddy-water"
+          ]
+        },
+        {
+          "species": "gardevoir",
+          "level": 68,
+          "ability": "synchronize-pixilate",
+          "moves": [
+            "thunderbolt",
+            "moonblast",
+            "psychic",
+            "shadow-ball"
+          ],
+          "heldItem": "gardevoirite"
+        }
       ]
     }
   ],
-  "specials": [],
-  "milestones": [],
   "mechanics": {
     "heldItems": true,
     "wildBattles": true,
