@@ -36,8 +36,13 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
         break;
       }
       case 'encounter_resolved': {
-        state.encounterOutcomes[ev.payload.areaId] = ev.payload.outcome;
-        state.encounterUsedAt[ev.payload.areaId] ??= ev.at;
+        // A Shiny Clause catch is a BONUS: it adds the Pokémon but does NOT use
+        // up the area's first-encounter, so it works even in an already-resolved
+        // area and never blocks the normal encounter.
+        if (!ev.payload.shinyClause) {
+          state.encounterOutcomes[ev.payload.areaId] = ev.payload.outcome;
+          state.encounterUsedAt[ev.payload.areaId] ??= ev.at;
+        }
         if (ev.payload.outcome === 'caught' && ev.payload.pokemonId) {
           // A full party (6) auto-boxes the new catch, like the games.
           const inParty = Object.values(state.pokemon).filter((q) => q.status === 'party').length;
@@ -47,7 +52,7 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
             nickname: ev.payload.nickname ?? ev.payload.species,
             level: ev.payload.level ?? 1,
             status: inParty < 6 ? 'party' : 'box',
-            origin: { areaId: ev.payload.areaId },
+            origin: { areaId: ev.payload.areaId, ...(ev.payload.shinyClause ? { shinyClause: true } : {}) },
             ...(ev.payload.shiny ? { shiny: true } : {}),
           };
         }
@@ -297,6 +302,8 @@ function resetArea(state: RunState, areaId: string) {
   delete state.encounterRolls[areaId];
   delete state.encounterUsedAt[areaId];
   for (const [id, p] of Object.entries(state.pokemon)) {
-    if (p.origin?.areaId === areaId) delete state.pokemon[id];
+    // Keep Shiny Clause bonus catches — they didn't use the area's encounter,
+    // so resetting that encounter shouldn't delete them.
+    if (p.origin?.areaId === areaId && !p.origin?.shinyClause) delete state.pokemon[id];
   }
 }
