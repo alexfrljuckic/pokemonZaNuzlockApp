@@ -12,7 +12,8 @@ import { RaidSection } from './RaidSection';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-const area: Area = { id: 'south-province-area-one', name: 'South Province (Area One)', unlockAfter: null, tags: [], encounters: [] };
+// raids only apply to areas with wild encounters
+const area: Area = { id: 'south-province-area-one', name: 'South Province (Area One)', unlockAfter: null, tags: [], encounters: [{ species: 'lechonk', methods: ['walk'] }] };
 const dataset = {
   schemaVersion: 1,
   gameId: 'sv',
@@ -47,6 +48,12 @@ async function render(node: React.ReactElement) {
 const button = (c: HTMLElement, text: string) => [...c.querySelectorAll('button')].find((b) => b.textContent?.includes(text))!;
 
 describe('RaidSection', () => {
+  it('renders nothing for a town (no wild encounters)', async () => {
+    const town: Area = { ...area, id: 'cortondo', name: 'Cortondo', encounters: [] };
+    const c = await render(<RaidSection area={town} state={stateWith()} ctx={ctx} runId="r" onChange={async () => {}} />);
+    expect(c.textContent).toBe('');
+  });
+
   it('renders nothing while the raid rule is off', async () => {
     const c = await render(<RaidSection area={area} state={stateWith([], false, false)} ctx={ctx} runId="r" onChange={async () => {}} />);
     expect(c.textContent).toBe('');
