@@ -184,9 +184,34 @@ describe('raid slot in the event log', () => {
     expect(s.raidOutcomes[paldea.id]).toBe('caught');
   });
 
+  it('areas with no wild encounters (towns) get no raid slot', () => {
+    const town: Area = { id: 'cortondo', name: 'Cortondo', unlockAfter: null, tags: [], encounters: [] };
+    expect(raidInfo(deriveState([start()], ctx), town, ctx).enabled).toBe(false);
+  });
+
   it('records a failed or skipped raid without a Pokémon', () => {
     const s = deriveState([start(), ev('raid_resolved', { areaId: paldea.id, species: '', outcome: 'failed' })], ctx);
     expect(s.raidOutcomes[paldea.id]).toBe('failed');
     expect(Object.keys(s.pokemon)).toEqual([]);
+  });
+});
+
+describe('rule conflicts', () => {
+  it('raid-encounters and the honor no-raids rule declare each other (both sides)', async () => {
+    const { RULES } = await import('../src/index.js');
+    for (const def of Object.values(RULES)) {
+      for (const other of def.conflictsWith ?? []) {
+        expect(RULES[other], `${def.id} conflicts with unknown rule ${other}`).toBeTruthy();
+        expect(RULES[other].conflictsWith ?? [], `${other} must declare ${def.id} back`).toContain(def.id);
+      }
+    }
+    expect(RULES['raid-encounters'].conflictsWith).toContain('sv-no-raid-encounters');
+  });
+
+  it('no preset starts with both on', () => {
+    for (const preset of ['standard', 'hardcore', 'casual']) {
+      const r = buildRuleset(preset, 'sv').rules;
+      expect(r['raid-encounters']?.enabled && r['sv-no-raid-encounters']?.enabled).toBeFalsy();
+    }
   });
 });

@@ -3511,6 +3511,48 @@ button.back-icon:hover:not(:disabled) {
 .route-region-skipped .route-region-badge text {
   fill: var(--muted);
 }
+/* rolled (roll games): a species was rolled but not caught yet — dashed
+   outline so "rolled" reads differently from "untouched" at a glance */
+.route-region-rolled {
+  cursor: pointer;
+}
+.route-region-rolled .route-region {
+  fill: var(--highlight);
+  fill-opacity: 0.16;
+  stroke: var(--highlight);
+  stroke-opacity: 0.95;
+  stroke-dasharray: 7 5;
+}
+.route-region-rolled:hover .route-region {
+  fill-opacity: 0.3;
+}
+/* partial (raid-encounters rule): the encounter OR the raid is done, not both */
+.route-region-partial {
+  cursor: pointer;
+}
+.route-region-partial .route-region {
+  fill: var(--warning);
+  fill-opacity: 0.16;
+  stroke: var(--warning);
+  stroke-opacity: 0.8;
+}
+.route-region-partial:hover .route-region {
+  fill-opacity: 0.3;
+}
+.route-region-partial .route-region-badge text {
+  fill: var(--warning);
+}
+/* raid slot badge, bottom-left corner */
+.route-raid-badge text {
+  fill: var(--muted);
+}
+.route-raid-caught text {
+  fill: var(--warning-strong);
+}
+.route-raid-failed text {
+  fill: var(--danger);
+}
+
 /* Frontier: routes that just opened up per the story's progress — a light
  * breathing pulse on the border, never a hard lock/unlock signal. */
 @keyframes frontierBreathe {
@@ -3551,6 +3593,18 @@ button.back-icon:hover:not(:disabled) {
   font-weight: 700;
   line-height: 1;
   flex: none;
+}
+.rlg-rolled {
+  border: 1.5px dashed var(--highlight);
+  font-size: 0.55rem;
+}
+.rlg-partial {
+  background: color-mix(in srgb, var(--warning) 28%, transparent);
+  border: 1.5px solid var(--warning);
+}
+.rlg-raid {
+  color: var(--warning-strong);
+  font-size: 0.8rem;
 }
 .rlg-available {
   background: color-mix(in srgb, var(--highlight) 28%, transparent);
@@ -4333,4 +4387,43 @@ button.link-danger:hover:not(:disabled) {
   align-self: flex-start;
   font-size: 0.85rem;
   text-align: left;
+}
+
+/* Tera Raid catch (raid-encounters rule) — its own block in the area panel */
+.raid-section {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.raid-stars {
+  color: var(--warning-strong);
+  letter-spacing: 0.05em;
+}
+.raid-overcap {
+  color: var(--warning-strong);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.6rem;
+  font-size: 0.85rem;
+}
+.raid-result p {
+  margin: 0 0 0.5rem;
+}
+/* area list row: raid status chip */
+.raid-chip {
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.raid-chip-caught {
+  color: var(--warning-strong);
+}
+.raid-chip-failed {
+  color: var(--danger);
+}
+.rule-param-check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }

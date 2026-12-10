@@ -10,6 +10,7 @@ import { AreaList } from '../../components/routes/AreaList';
 import { CaughtHere } from '../../components/routes/CaughtHere';
 import { type Outcome } from '../../components/routes/EncounterForm';
 import { ItemsHere } from '../../components/routes/ItemsHere';
+import { RaidSection } from '../../components/routes/RaidSection';
 import { ShinyClauseCatch } from '../../components/routes/ShinyClauseCatch';
 import { SpecialsHere } from '../../components/routes/SpecialsHere';
 import { TrainersHere } from '../../components/routes/TrainersHere';
@@ -329,6 +330,7 @@ export function RoutesTab({
               onSkip={() => resolve(selected, '', 'skipped')}
             />
           )}
+          <RaidSection area={selected} state={state} ctx={ctx} runId={runId} onChange={onChange} />
           <ShinyClauseCatch
             area={selected}
             state={state}

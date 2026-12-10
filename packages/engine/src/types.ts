@@ -272,6 +272,9 @@ export interface RuleDef {
    * 'alpha' for PLA's guaranteed Alphas, 'tera' for SV's overworld Tera
    * Pokémon). Absent rule = included (legacy). */
   excludesMethodWhenOff?: string;
+  /** Rules that contradict this one. Turning this rule ON turns those OFF
+   * (each change audited as its own rule_changed). Declared on both sides. */
+  conflictsWith?: string[];
   defaultParams: Record<string, unknown>;
   hooks: RuleHook[];
 }

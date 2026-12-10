@@ -44,6 +44,7 @@ export {
   currentLevelCap,
   raidTier,
   raidRegionFor,
+  hasRaidSlot,
   raidInfo,
   type RaidInfo,
 } from './rules/index.js';

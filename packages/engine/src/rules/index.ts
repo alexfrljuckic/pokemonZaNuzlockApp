@@ -142,6 +142,7 @@ export const RULES: Record<string, RuleDef> = {
     appliesTo: ['sv'],
     enforcement: 'enforced',
     defaultEnabled: false,
+    conflictsWith: ['sv-no-raid-encounters'],
     // 6★ unlocks through Jacq's postgame raid quest, which the app doesn't track
     defaultParams: { sixStar: false },
     hooks: ['filterEncounterPool'],
@@ -274,6 +275,7 @@ export const RULES: Record<string, RuleDef> = {
     appliesTo: ['sv'],
     enforcement: 'honor',
     defaultEnabled: true,
+    conflictsWith: ['raid-encounters'],
     defaultParams: {},
     hooks: [],
   },
@@ -719,6 +721,11 @@ export function raidTier(state: RunState, ctx: EngineContext): { stars: number; 
   return tier ? { ...tier } : null;
 }
 
+/** Whether an area gets a raid slot: only areas with wild encounters do. */
+export function hasRaidSlot(area: Area): boolean {
+  return area.encounters.length > 0;
+}
+
 /** Which raid region an area belongs to (SV: Paldea, or a DLC region by tag). */
 export function raidRegionFor(area: Area, ctx: EngineContext): string | null {
   const raids = ctx.dataset.raids;
@@ -745,6 +752,8 @@ export type RaidInfo = {
 export function raidInfo(state: RunState, area: Area, ctx: EngineContext): RaidInfo {
   const off: RaidInfo = { enabled: false, stars: 0, level: 0, region: '', candidates: [], overCap: null };
   if (!state.ruleset.rules['raid-encounters']?.enabled) return off;
+  // one raid per ENCOUNTER area — towns/buildings with no wild Pokémon get none
+  if (!hasRaidSlot(area)) return off;
   const tier = raidTier(state, ctx);
   const region = raidRegionFor(area, ctx);
   const pool = tier && region ? ctx.dataset.raids?.pools[region]?.[String(tier.stars)] : undefined;

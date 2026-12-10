@@ -72,6 +72,18 @@ export function describeEvent(
         tone: 'catch',
       };
     }
+    case 'raid_resolved': {
+      // like encounter_resolved: only catches are history-worthy
+      if (event.payload.outcome !== 'caught') return null;
+      const area = ctx.dataset?.areas.find((a) => a.id === event.payload.areaId);
+      const name = displayName(event.payload.nickname, event.payload.species);
+      return {
+        key: `${event.seq}`,
+        text: `Caught ${name} in a Tera Raid${area ? ` (${area.name})` : ''}`,
+        species: event.payload.species,
+        tone: 'catch',
+      };
+    }
     case 'pokemon_evolved':
     case 'pokemon_devolved': {
       // evolved: the state map holds the POST-evolution species; the event carries the target.

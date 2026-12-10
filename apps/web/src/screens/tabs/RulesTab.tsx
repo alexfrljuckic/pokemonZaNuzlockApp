@@ -29,6 +29,18 @@ export function RulesTab({
     const absentOn = RULES[ruleId]?.absentMeansOn ?? false;
     const after = { enabled: !(before?.enabled ?? absentOn), params: before?.params ?? {} };
     await appendEvent(runId, { type: 'rule_changed', payload: { ruleId, before, after } });
+    // Turning a rule ON switches off the rules it contradicts — each one its
+    // own audited change, so the history shows exactly what happened.
+    if (after.enabled) {
+      for (const other of RULES[ruleId]?.conflictsWith ?? []) {
+        const cfg = state.ruleset.rules[other];
+        if (!cfg?.enabled) continue;
+        await appendEvent(runId, {
+          type: 'rule_changed',
+          payload: { ruleId: other, before: cfg, after: { ...cfg, enabled: false }, note: `turned off by ${RULES[ruleId].name}` },
+        });
+      }
+    }
     await onChange();
   }
 
@@ -91,6 +103,15 @@ export function RulesTab({
               </div>
             )}
             <p className="muted">{def.description}</p>
+            {editable && !enabled && (def.conflictsWith ?? []).some((id) => state.ruleset.rules[id]?.enabled) && (
+              <p className="muted rule-conflict-note">
+                Turning this on turns off:{' '}
+                {(def.conflictsWith ?? [])
+                  .filter((id) => state.ruleset.rules[id]?.enabled)
+                  .map((id) => RULES[id]?.name ?? id)
+                  .join(', ')}
+              </p>
+            )}
 
             {def.id === 'level-cap' && enabled && (
               editable ? (
@@ -142,6 +163,21 @@ export function RulesTab({
                 </label>
               ) : (
                 <p className="muted">Rerolls per area: {Number(cfg?.params.rerolls ?? 1)}</p>
+              )
+            )}
+
+            {def.id === 'raid-encounters' && enabled && (
+              editable ? (
+                <label className="rule-param-check">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(cfg?.params.sixStar)}
+                    onChange={(e) => setParam('raid-encounters', 'sixStar', e.target.checked)}
+                  />
+                  6★ raids unlocked (Jacq's postgame raid quest)
+                </label>
+              ) : (
+                <p className="muted">6★ raids unlocked: {cfg?.params.sixStar ? 'yes' : 'no'}</p>
               )
             )}
 
