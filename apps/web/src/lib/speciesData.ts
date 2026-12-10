@@ -272,18 +272,36 @@ export function evolutionOptionsFor(species: string, level: number, gameId?: str
  * arcanine-hisui, ambipom → aipom). Powers the devolve option for caught mons
  * that never evolved in-run. */
 export function preEvolutionOf(species: string, gameId?: string): string | null {
-  if (gameId) {
-    const overrides = EVOLUTION_OVERRIDES[gameId];
-    if (overrides) {
-      for (const [from, rows] of Object.entries(overrides)) {
-        if (rows.some((r) => r.to === species)) return from;
+  return (gameId ? overrideParents(gameId).get(species) : undefined) ?? derivedParents().get(species) ?? null;
+}
+
+// Reverse (target → pre-evolution) indexes, built once instead of scanning
+// every evolution row per lookup (called per MonCard render). First match
+// wins, matching the order a linear scan would find.
+const overrideParentCache = new Map<string, Map<string, string>>();
+function overrideParents(gameId: string): Map<string, string> {
+  let m = overrideParentCache.get(gameId);
+  if (!m) {
+    m = new Map();
+    for (const [from, rows] of Object.entries(EVOLUTION_OVERRIDES[gameId] ?? {})) {
+      for (const r of rows) if (!m.has(r.to)) m.set(r.to, from);
+    }
+    overrideParentCache.set(gameId, m);
+  }
+  return m;
+}
+let derivedParentCache: Map<string, string> | null = null;
+function derivedParents(): Map<string, string> {
+  if (!derivedParentCache) {
+    derivedParentCache = new Map();
+    for (const [from, steps] of Object.entries(data.evolutions)) {
+      for (const st of steps) {
+        const to = resolveEvolutionTarget(from, st.to);
+        if (!derivedParentCache.has(to)) derivedParentCache.set(to, from);
       }
     }
   }
-  for (const [from, steps] of Object.entries(data.evolutions)) {
-    if (steps.some((s) => resolveEvolutionTarget(from, s.to) === species)) return from;
-  }
-  return null;
+  return derivedParentCache;
 }
 
 /** Plain-language "evolves into X at Lv N / with item" summary, or null. */

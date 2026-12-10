@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Area, EngineContext, RunState } from '@nuzlocke/engine';
+import { previewSpecies } from '../../lib/previewSpecies';
 import { typesFor } from '../../lib/speciesData';
 import { CatchFields, clampLevel } from '../CatchFields';
 import { SpriteImg } from '../SpriteImg';
@@ -26,13 +27,7 @@ export function ShinyClauseCatch({
   runId?: string;
   onCatch: (species: string, nickname: string, level: number) => void;
 }) {
-  const species = [
-    ...new Set(
-      area.encounters
-        .filter((e) => !e.conditions?.version || e.conditions.version.includes(state.version))
-        .map((e) => e.species),
-    ),
-  ];
+  const species = previewSpecies(area, state.version).map((e) => e.species);
   const [open, setOpen] = useState(false);
   const [sp, setSp] = useState(species[0] ?? '');
   const [nickname, setNickname] = useState('');

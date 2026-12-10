@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { EngineContext } from '@nuzlocke/engine';
+import type { EngineContext, Ruleset } from '@nuzlocke/engine';
 import { aceLevel, trainerList } from './TrainersTab';
 
 // Minimal ctx: trainerList only reads ctx.dataset.areas[].trainers[].team[].level
@@ -34,6 +34,23 @@ describe('trainerList ordering', () => {
       { id: 'a', name: 'A', trainers: [trainer('shield-only', [50], { conditions: { version: ['shield'] } }), trainer('both', [10])] },
     ]);
     expect(trainerList(ctx, 'sword').map((e) => e.t.name)).toEqual(['both']);
+  });
+});
+
+describe('trainerList DLC gating', () => {
+  const ctx = mkCtx([
+    { id: 'base', name: 'Base', tags: [], trainers: [trainer('base-t', [10])] },
+    { id: 'dlc', name: 'DLC', tags: ['dlc:indigo-disk'], trainers: [trainer('dlc-t', [70])] },
+  ]);
+  const rs = (on: boolean) => ({ rules: { 'dlc-content': { enabled: on, params: {} } } }) as unknown as Ruleset;
+
+  it('hides DLC-region trainers when dlc-content is off', () => {
+    expect(trainerList(ctx, 'x', rs(false)).map((e) => e.t.name)).toEqual(['base-t']);
+  });
+
+  it('shows them when dlc-content is on, or when no ruleset is given', () => {
+    expect(trainerList(ctx, 'x', rs(true)).map((e) => e.t.name)).toEqual(['base-t', 'dlc-t']);
+    expect(trainerList(ctx, 'x').map((e) => e.t.name)).toEqual(['base-t', 'dlc-t']);
   });
 });
 

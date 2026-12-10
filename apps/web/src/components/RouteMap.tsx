@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { frontierAreas, type Area, type Milestone, type RunState } from '@nuzlocke/engine';
 import { mapHelpers, type GameMap, type MapNode } from '../lib/maps';
 import { SpriteImg } from './SpriteImg';
+import { previewSpecies } from '../lib/previewSpecies';
 
 type NodeState = 'locked' | 'available' | 'caught' | 'failed' | 'skipped';
 
@@ -10,19 +11,6 @@ function nodeStateFor(area: Area, state: RunState): NodeState {
   if (outcome) return outcome as NodeState;
   // Routes are never locked in the UI — every area is interactable at any time.
   return 'available';
-}
-
-/** Unique species present in an area for the active version, with best rate —
- * the at-a-glance "what lives here" preview (not the ruleset-legal catch pool,
- * which the resolution form computes separately via filterEncounterPool). */
-function previewSpecies(area: Area, version: string): { species: string; rate?: number }[] {
-  const byId = new Map<string, number | undefined>();
-  for (const slot of area.encounters) {
-    if (slot.conditions?.version && !slot.conditions.version.includes(version)) continue;
-    const prev = byId.get(slot.species);
-    byId.set(slot.species, slot.rate != null ? Math.max(prev ?? 0, slot.rate) : prev);
-  }
-  return [...byId].map(([species, rate]) => ({ species, rate }));
 }
 
 const BADGE_GLYPH: Partial<Record<NodeState, string>> = {

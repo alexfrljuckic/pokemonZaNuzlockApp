@@ -56,4 +56,17 @@ describe('Shiny Clause bonus catch (encounter_resolved shinyClause)', () => {
     expect(s.pokemon['p1']).toBeUndefined(); // normal catch removed
     expect(s.pokemon['p2']?.species).toBe('bidoof'); // shiny bonus kept
   });
+
+  it('undoing a special claim in an area frees the encounter even if a shiny bonus catch shares the area', () => {
+    const events = [
+      start(),
+      ev('special_claimed', { specialId: 'gift-1', species: 'starly', pokemonId: 's1', level: 3, areaId: 'route-201' }),
+      ev('encounter_resolved', { areaId: 'route-201', species: 'bidoof', outcome: 'caught', pokemonId: 'p2', level: 4, shiny: true, shinyClause: true }),
+      ev('special_reset', { specialId: 'gift-1' }),
+    ];
+    const s = deriveState(events, ctx);
+    expect(s.encounterOutcomes['route-201']).toBeUndefined(); // bonus catch never used the encounter
+    expect(s.pokemon['s1']).toBeUndefined();
+    expect(s.pokemon['p2']?.species).toBe('bidoof');
+  });
 });

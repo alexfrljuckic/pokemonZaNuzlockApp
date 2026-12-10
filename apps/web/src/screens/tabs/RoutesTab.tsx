@@ -77,19 +77,20 @@ export function RoutesTab({
     };
   }, []);
 
-  async function resolve(area: Area, species: string, outcome: Outcome, nickname?: string, level?: number, shiny?: boolean) {
-    await appendEvent(runId, {
+  const appendResolved = (area: Area, species: string, outcome: Outcome, extra: Record<string, unknown> = {}) =>
+    appendEvent(runId, {
       type: 'encounter_resolved',
       payload: {
         areaId: area.id,
         species,
         outcome,
         pokemonId: outcome === 'caught' ? crypto.randomUUID() : undefined,
-        nickname,
-        level,
-        ...(shiny ? { shiny: true } : {}),
+        ...extra,
       },
     });
+
+  async function resolve(area: Area, species: string, outcome: Outcome, nickname?: string, level?: number, shiny?: boolean) {
+    await appendResolved(area, species, outcome, { nickname, level, ...(shiny ? { shiny: true } : {}) });
     setOpenAreaId(null);
     await onChange();
   }
@@ -98,10 +99,7 @@ export function RoutesTab({
   // first encounter, so it works even when the area is resolved or the species
   // is a dupe. Stays on this area's panel (doesn't close it).
   async function shinyClauseCatch(area: Area, species: string, nickname: string, level: number) {
-    await appendEvent(runId, {
-      type: 'encounter_resolved',
-      payload: { areaId: area.id, species, outcome: 'caught', pokemonId: crypto.randomUUID(), nickname, level, shiny: true, shinyClause: true },
-    });
+    await appendResolved(area, species, 'caught', { nickname, level, shiny: true, shinyClause: true });
     await onChange();
   }
 

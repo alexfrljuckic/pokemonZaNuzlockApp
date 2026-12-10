@@ -183,7 +183,7 @@ export function RunView({
 
   const showWipeScreen = pendingWipeDecision(state);
   // Games with no documented trainer battles don't get a Trainers tab.
-  const trainerCount = trainerList(ctx, state.version).length;
+  const trainerCount = trainerList(ctx, state.version, state.ruleset).length;
   const questCount = ctx.dataset.quests?.length ?? 0;
   const tabs = TABS.filter((t) => (t !== 'Trainers' || trainerCount > 0) && (t !== 'Quests' || questCount > 0));
   const openQuest = (id: string) => {
