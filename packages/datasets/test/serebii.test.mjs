@@ -1,0 +1,117 @@
+import { describe, expect, it } from 'vitest';
+import { parseSpawnTables, parseSpeciesGrid } from '../scripts/serebii/lib/pokearth.mjs';
+import { defaultSlug, makeResolver } from '../scripts/serebii/lib/slugs.mjs';
+import { mergeEncounters } from '../scripts/serebii/lib/merge.mjs';
+import { text, unescapeHtml } from '../scripts/serebii/lib/html.mjs';
+import pla from '../scripts/serebii/games/pla.mjs';
+
+// Minimal pages in Serebii's real markup (trimmed).
+const spawnPage = (method, cond, sprites, rates, levels) => `
+<table class="extradextable"><tr><td class="interact">${method}</td></tr></table>
+<table class="extradextable">
+  <tr><td class="black">${cond}</td></tr>
+  <tr>${sprites.map(([n, dex]) => `<td><img alt="${n}" src="/pokemon/small/${dex}.png"></td>`).join('')}</tr>
+  <tr>${rates.map((r) => `<td>${r}</td>`).join('')}</tr>
+  <tr>${levels.map((l) => `<td>${l}</td>`).join('')}</tr>
+</table>`;
+
+describe('html helpers', () => {
+  it('decodes entities and collapses whitespace', () => {
+    expect(unescapeHtml('Flab&eacute;b&eacute; &amp; &#65;')).toBe('Flabébé & A');
+    expect(text('<b> Mr.\n  Mime </b>')).toBe('Mr. Mime');
+  });
+});
+
+describe('parseSpawnTables (Legends: Arceus layout)', () => {
+  const html = spawnPage('Standard Spawn', 'Day - Sunny', [['Starly', '396'], ['Bidoof', '399']], ['60.00%', '40.00%'], ['3 - 5', '4 - 6']);
+  it('returns one row per sprite with method, time, weather, rate and level range', () => {
+    expect(parseSpawnTables(html)).toEqual([
+      { method: 'Standard Spawn', time: 'Day', weather: 'Sunny', alt: 'Starly', dex: '396', suf: '', rate: 60, level: [3, 5] },
+      { method: 'Standard Spawn', time: 'Day', weather: 'Sunny', alt: 'Bidoof', dex: '399', suf: '', rate: 40, level: [4, 6] },
+    ]);
+  });
+  it('treats a condition with no weather as time-only', () => {
+    const rows = parseSpawnTables(spawnPage('Swimming', 'All Day', [['Magikarp', '129']], ['100.00%'], ['1 - 2']));
+    expect(rows[0]).toMatchObject({ method: 'Swimming', time: 'All Day', weather: '' });
+  });
+});
+
+describe('PLA buildEncounters', () => {
+  const row = (over) => ({ method: 'Standard Spawn', time: 'All Day', weather: 'All Weather', alt: 'Starly', dex: '396', suf: '', rate: 50, level: [3, 5], ...over });
+  it('collapses time/weather slots, keeps the headline rate, and omits all-day/all-weather conditions', () => {
+    const { encounters } = pla.buildEncounters([row({ rate: 30, level: [3, 4] }), row({ rate: 70, level: [5, 6] })]);
+    expect(encounters).toEqual([{ species: 'starly', methods: ['walk'], rate: 70, levelMin: 5, levelMax: 6 }]);
+  });
+  it('records restricted times and weather', () => {
+    const { encounters } = pla.buildEncounters([row({ time: 'Night', weather: 'Rain' })]);
+    expect(encounters[0].conditions).toEqual({ time: ['night'], weather: ['rain'] });
+  });
+  it('maps forms and drops event mechanics', () => {
+    const { encounters } = pla.buildEncounters([
+      row({ alt: 'Growlithe', suf: '-h' }),
+      row({ alt: 'Basculin', suf: '-w' }),
+      row({ alt: 'Wormadam', suf: '-t' }),
+      row({ method: 'Mass Outbreak' }),
+      row({ method: 'Space-time Distortion' }),
+    ]);
+    expect(encounters.map((e) => e.species).sort()).toEqual(['basculin-white-striped', 'growlithe-hisui', 'wormadam-trash']);
+  });
+  it('orders walk → surf → tree → ore → alpha, highest rate first', () => {
+    const { encounters } = pla.buildEncounters([
+      row({ method: 'Alpha Spawn', alt: 'Bidoof', rate: 100 }),
+      row({ method: 'Swimming', alt: 'Magikarp', rate: 90 }),
+      row({ alt: 'Starly', rate: 20 }),
+      row({ alt: 'Shinx', rate: 80 }),
+    ]);
+    expect(encounters.map((e) => e.species)).toEqual(['shinx', 'starly', 'magikarp', 'bidoof']);
+  });
+});
+
+describe('parseSpeciesGrid (Scarlet/Violet layout)', () => {
+  const header = (label) => `<td style="x" ><a href="#" style="font-weight: bold;
+list-style-type: none;">${label}</a></td>`;
+  const icon = (id, name) => `<td><a href="#id=${id}" onclick="return pokeToggle(${id},this)"><img src="/i/${id}.png" /><br />${name}</a></td>`;
+  it('reads only the grid after the "Pokémon" header, decoding names and dropping repeats', () => {
+    const html = `${icon(6690, 'Flab&eacute;b&eacute;')}  <!-- nav icon, must be ignored -->
+      ${header('Standard')}${header('Pok&eacute;mon')}${icon(540, 'Psyduck')}${icon(6690, 'Flab&eacute;b&eacute;')}${icon(540, 'Psyduck')}`;
+    expect(parseSpeciesGrid(html)).toEqual([{ id: 540, name: 'Psyduck' }, { id: 6690, name: 'Flabébé' }]);
+  });
+  it('returns nothing for a page without a grid (towns)', () => {
+    expect(parseSpeciesGrid('<p>No wild Pokémon</p>')).toEqual([]);
+  });
+});
+
+describe('slug resolution', () => {
+  it('normalises display names the way PokeAPI slugs look', () => {
+    expect(defaultSlug('Mr. Mime')).toBe('mr-mime');
+    expect(defaultSlug("Farfetch'd")).toBe('farfetchd');
+    expect(defaultSlug('Flabébé')).toBe('flabebe');
+  });
+  it('prefers id over name override over default, later layers winning, null = omit', () => {
+    const resolve = makeResolver({ formById: { 1941: 'wooper-paldea', 7452: null }, nameOverride: { Oricorio: 'oricorio-baile' } }, { nameOverride: { Oricorio: 'oricorio-pau' } });
+    expect(resolve(1941, 'Wooper')).toBe('wooper-paldea');
+    expect(resolve(7452, 'Lycanroc')).toBeNull();
+    expect(resolve(741, 'Oricorio')).toBe('oricorio-pau');
+    expect(resolve(25, 'Pikachu')).toBe('pikachu');
+  });
+});
+
+describe('mergeEncounters', () => {
+  const slot = (species, extra = {}) => ({ species, methods: ['walk'], ...extra });
+  it('refreshes derived slots in place, keeps unlisted ones, appends new ones', () => {
+    const existing = [slot('a', { rate: 1 }), slot('curated'), slot('b', { rate: 1 })];
+    const derived = [slot('b', { rate: 9 }), slot('a', { rate: 8 }), slot('new')];
+    expect(mergeEncounters(existing, derived)).toEqual([slot('a', { rate: 8 }), slot('curated'), slot('b', { rate: 9 }), slot('new')]);
+  });
+  it('drops unlisted slots with prune', () => {
+    expect(mergeEncounters([slot('a'), slot('curated')], [slot('a')], true)).toEqual([slot('a')]);
+  });
+  it('is a no-op when the dataset is already in sync', () => {
+    const synced = [slot('a', { rate: 1 }), slot('curated')];
+    expect(mergeEncounters(synced, [slot('a', { rate: 1 })])).toEqual(synced);
+  });
+  it('treats the same species with a different method as a different slot', () => {
+    const out = mergeEncounters([slot('a')], [{ species: 'a', methods: ['surf'] }]);
+    expect(out).toHaveLength(2);
+  });
+});
