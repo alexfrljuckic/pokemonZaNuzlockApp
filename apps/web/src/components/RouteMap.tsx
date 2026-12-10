@@ -68,7 +68,7 @@ export function RouteMap({
   // renders under the interactive regions. If absent (404), we fall back to
   // drawing visible region boxes + connector edges. Region geometry is
   // calibrated to whatever backdrop is in place — see lib/maps/*.
-  const [bgOk, setBgOk] = useState(true);
+  const [bgOk, setBgOk] = useState(Boolean(map.backdropSrc));
 
   const { mapNode } = useMemo(() => mapHelpers(map), [map]);
   const areaById = useMemo(() => new Map(areas.map((a) => [a.id, a])), [areas]);
@@ -402,6 +402,12 @@ export function RouteMap({
               }}
             >
               <rect className="route-region" x={node.x} y={node.y} width={node.w} height={node.h} rx={10} />
+              {/* no artwork to read the place from → name the box */}
+              {!bgOk && (
+                <text className="route-region-label" x={node.x + node.w / 2} y={node.y + node.h / 2 + 4} textAnchor="middle" fontSize={13}>
+                  {area.name}
+                </text>
+              )}
               {badge && (
                 <g className="route-region-badge" transform={`translate(${node.x + node.w - 12} ${node.y + 12})`}>
                   <circle r={11} />

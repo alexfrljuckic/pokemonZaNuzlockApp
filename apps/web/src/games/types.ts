@@ -13,6 +13,23 @@ export interface VersionAppConfig {
   theme: { id: ThemeId; name: string };
 }
 
+/** An alternate map the player toggles to from the main map — a region that
+ * isn't part of the main map's geography (BDSP's Grand Underground, SV's DLC
+ * regions). Areas carrying `tag` live on it: they're kept off the main map's
+ * "Other areas" spillover and listed under it instead. The toggle only shows
+ * while at least one such area is in the run (e.g. DLC areas hide when the
+ * 'dlc-content' rule is off). */
+export interface AltMapConfig {
+  id: string;
+  /** Display name, e.g. "Kitakami". */
+  name: string;
+  /** Toggle button text, e.g. "⛏ View Grand Underground". */
+  button: string;
+  /** Area tag that places an area on this map. */
+  tag: string;
+  map: GameMap;
+}
+
 export interface GameAppConfig {
   dataset: GameDataset;
   /** Accent color for the game-picker card (drives --card-color). */
@@ -23,6 +40,10 @@ export interface GameAppConfig {
    * tags (PLA). RoutesTab swaps one in while its zone is active; the main
    * `map` stays the zone-selector overview. */
   zoneMaps?: Record<string, GameMap>;
+  /** Alternate maps toggled from the main one (see AltMapConfig). */
+  altMaps?: AltMapConfig[];
+  /** Main map's region name, for the "← Back to …" button on an alt map. */
+  mapName?: string;
   /** Bosses can be tackled in a player-chosen order (open-order games like
    * Scarlet/Violet): shows the "fight this next" picker that pins the level
    * cap. Absent/false for linear games (BDSP, LGPE, SwSh, …) where the dataset

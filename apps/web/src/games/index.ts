@@ -1,7 +1,7 @@
 import type { GameDataset } from '@nuzlocke/engine';
 import type { GameMap } from '../lib/maps/types';
 import type { ThemeId } from '../lib/theme';
-import type { GameAppConfig } from './types';
+import type { AltMapConfig, GameAppConfig } from './types';
 import { bdspConfig } from './bdsp';
 import { plzaConfig } from './plza';
 import { lgpeConfig } from './lgpe';
@@ -34,6 +34,16 @@ export const GAME_MAPS: Record<string, GameMap> = Object.fromEntries(
 // its zone is active; the game's `map` stays the zone-selector overview.
 export const ZONE_MAPS: Record<string, Record<string, GameMap>> = Object.fromEntries(
   GAMES.filter((g) => g.zoneMaps).map((g) => [g.dataset.gameId, g.zoneMaps as Record<string, GameMap>]),
+);
+
+// Alternate maps (BDSP Grand Underground, SV DLC regions): gameId -> list.
+export const ALT_MAPS: Record<string, AltMapConfig[]> = Object.fromEntries(
+  GAMES.filter((g) => g.altMaps?.length).map((g) => [g.dataset.gameId, g.altMaps as AltMapConfig[]]),
+);
+
+// Main map region name ("Sinnoh", "Paldea") for the alt-map back button.
+export const MAP_NAME: Record<string, string> = Object.fromEntries(
+  GAMES.filter((g) => g.mapName).map((g) => [g.dataset.gameId, g.mapName as string]),
 );
 
 const versionEntries = GAMES.flatMap((g) => Object.entries(g.versions));
