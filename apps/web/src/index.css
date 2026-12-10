@@ -1337,12 +1337,15 @@ button.item-chip.item-picked .item-access {
   background: color-mix(in srgb, var(--highlight) 18%, var(--bg-chip));
 }
 .encounter-slot img { image-rendering: pixelated; }
-.encounter-slot-name { font-size: 0.8rem; text-transform: capitalize; text-align: center; line-height: 1.1; }
+.encounter-slot-name { font-size: 0.8rem; text-transform: capitalize; text-align: center; line-height: 1.1; max-width: 100%; overflow-wrap: anywhere; }
 /* small muted text was borderline AA on light per-theme panels — nudge both
    size and lightness (audit P2) */
 .encounter-slot-method {
   font-size: 0.72rem;
   color: color-mix(in srgb, var(--muted) 70%, var(--text));
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 /* Grand Underground progression-tier badge — an honor-style label ("Nat'l
    Dex", "Icicle Badge", …) marking a slot the player can't reach yet. */
@@ -1366,6 +1369,8 @@ button.item-chip.item-picked .item-access {
   line-height: 1.2;
   text-align: center;
   color: color-mix(in srgb, var(--muted) 70%, var(--text));
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .encounter-slot-time-only {
   font-weight: 600;
@@ -1373,7 +1378,8 @@ button.item-chip.item-picked .item-access {
   border-radius: 999px;
   background: color-mix(in srgb, var(--warning-strong) 22%, transparent);
   color: color-mix(in srgb, var(--warning-strong) 70%, var(--text));
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 /* Floor-restriction badge (multi-floor caves): "B1F", "4F/5F" — set only for
    species that don't appear on every floor, so it always means "only here". */
@@ -1397,6 +1403,8 @@ button.item-chip.item-picked .item-access {
   align-items: center;
   gap: 0.2rem 0.3rem;
   margin-top: 0.1rem;
+  max-width: 100%;
+  min-width: 0;
 }
 .encounter-slot-level {
   font-size: 0.64rem;
@@ -1410,7 +1418,8 @@ button.item-chip.item-picked .item-access {
   border-radius: 999px;
   background: color-mix(in srgb, var(--info, #3a7fc0) 18%, transparent);
   color: color-mix(in srgb, var(--info, #3a7fc0) 70%, var(--text));
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 /* Dupes-clause species: still shown so the player sees what lives here, but
    dimmed and non-catchable (the clause stands). Reason surfaces in the tag +
