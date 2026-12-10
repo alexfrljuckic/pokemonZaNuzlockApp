@@ -134,6 +134,8 @@ export interface EncounterSlot {
    * the alpha's level. DISPLAY-ONLY — the engine never gates on it. */
   levelMin?: number;
   levelMax?: number;
+  /** Fixed Tera Type of a 'tera'-method slot (SV overworld Tera Pokémon). Display-only. */
+  teraType?: string;
   /** Progression tier at which this slot first becomes available, for areas
    * (BDSP Grand Underground hideaways) whose pool grows in fixed steps.
    * 1 = base, 2 = +Strength(TM96), 3 = +Defog(TM97), 4 = +Icicle Badge,
@@ -247,6 +249,11 @@ export interface RuleDef {
    * legacy behaviour, which is ON (never "off"). The Rules tab reads this so a
    * legacy run shows the rule as ticked, matching what the engine applies. */
   absentMeansOn?: boolean;
+  /** Toggle rules that gate a whole encounter method: while the rule is
+   * present and OFF, slots with this method leave the encounter pool (e.g.
+   * 'alpha' for PLA's guaranteed Alphas, 'tera' for SV's overworld Tera
+   * Pokémon). Absent rule = included (legacy). */
+  excludesMethodWhenOff?: string;
   defaultParams: Record<string, unknown>;
   hooks: RuleHook[];
 }

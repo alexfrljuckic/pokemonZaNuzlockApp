@@ -89,3 +89,22 @@ export function parseSpeciesGrid(html) {
   }
   return grid;
 }
+
+/**
+ * Serebii's "Wild Tera Type Pokémon" list (scarletviolet/wildteratypepokemon.shtml)
+ * → one row per overworld Tera Pokémon: the pokearth area it's in
+ * (`region`/`slug` from the area link), the species (`dexSlug` from the dex
+ * link, `sprite` file for forms), its fixed level and Tera Type.
+ */
+export function parseWildTera(html) {
+  const out = [];
+  for (const [, tbl] of html.matchAll(/<table class="trainer" align="center">([\s\S]*?)<\/table>/g)) {
+    const area = tbl.match(/href="\/pokearth\/(\w+)\/([^"]+)\.shtml"><h3>/);
+    if (!area) continue;
+    const mons = [...tbl.matchAll(/href="\/pokedex-sv\/([^"]+)"><img src="[^"]*\/([^"/]+)\.png"/g)].map((m) => ({ dexSlug: m[1], sprite: m[2] }));
+    const levels = [...tbl.matchAll(/<b>Level<\/b><br\s*\/>\s*Lv\.\s*(\d+)/g)].map((m) => Number(m[1]));
+    const teras = [...tbl.matchAll(/alt="Tera Type"\s*\/><br\s*\/>\s*([A-Za-z]+)/g)].map((m) => m[1].toLowerCase());
+    mons.forEach((m, i) => out.push({ region: area[1], slug: unescapeHtml(area[2]), ...m, level: levels[i], teraType: teras[i] }));
+  }
+  return out;
+}

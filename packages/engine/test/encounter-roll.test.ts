@@ -151,3 +151,49 @@ describe('random-encounter-roll', () => {
     expect(rollEncounterSpecies([], null)).toBeNull();
   });
 });
+
+describe('tera-pokemon-count (SV overworld Tera Pokémon)', () => {
+  const svArea: Area = {
+    id: 'alfornada-cavern',
+    name: 'Alfornada Cavern',
+    unlockAfter: null,
+    tags: [],
+    encounters: [
+      { species: 'umbreon', methods: ['walk'] },
+      { species: 'umbreon', methods: ['tera'], levelMin: 50, levelMax: 50, teraType: 'dark' },
+      { species: 'houndoom', methods: ['tera'], levelMin: 42, levelMax: 42, teraType: 'ghost' },
+    ],
+  };
+  const svCtx: EngineContext = {
+    dataset: { ...dataset, gameId: 'sv', versions: ['scarlet', 'violet'], areas: [svArea] },
+    speciesToLine: {},
+  };
+  const pool = (tera: boolean | undefined) => {
+    const ruleset = buildRuleset('standard', 'sv');
+    if (tera === undefined) delete ruleset.rules['tera-pokemon-count'];
+    else ruleset.rules['tera-pokemon-count'] = { enabled: tera, params: {} };
+    const s = deriveState([ev('run_started', { gameId: 'sv', version: 'scarlet', ruleset })], svCtx);
+    return encounterRollInfo(s, svArea, svCtx).candidates;
+  };
+
+  it('is on by default for SV only', () => {
+    expect(buildRuleset('standard', 'sv').rules['tera-pokemon-count']?.enabled).toBe(true);
+    expect(buildRuleset('standard', 'pla').rules['tera-pokemon-count']).toBeUndefined();
+  });
+
+  it('on (and absent, for older runs): Tera-only species can be rolled', () => {
+    expect(pool(true)).toEqual(['umbreon', 'houndoom']);
+    expect(pool(undefined)).toEqual(['umbreon', 'houndoom']);
+  });
+
+  it('off: Tera slots leave the pool, but the species ordinary spawn there still counts', () => {
+    expect(pool(false)).toEqual(['umbreon']);
+  });
+
+  it('alphas-count still gates PLA alphas through the same mechanism', () => {
+    const ruleset = buildRuleset('standard', 'pla'); // alphas-count off by default
+    const s = deriveState([ev('run_started', { gameId: 'pla', version: 'legends-arceus', ruleset })], ctx);
+    const alphaArea: Area = { ...area, id: 'alpha-test', encounters: [...area.encounters, { species: 'rapidash', methods: ['alpha'] }] };
+    expect(encounterRollInfo(s, alphaArea, ctx).candidates).not.toContain('rapidash');
+  });
+});

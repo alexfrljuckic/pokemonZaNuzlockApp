@@ -1099,6 +1099,14 @@
           ],
           "levelMin": 2,
           "levelMax": 7
+        },
+        {
+          "species": "flabebe",
+          "methods": [
+            "walk"
+          ],
+          "levelMin": 2,
+          "levelMax": 7
         }
       ],
       "trainers": [
@@ -2194,6 +2202,33 @@
           ],
           "levelMin": 11,
           "levelMax": 15
+        },
+        {
+          "species": "fletchling",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 15,
+          "levelMax": 15,
+          "teraType": "fire"
+        },
+        {
+          "species": "diglett",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 17,
+          "levelMax": 17,
+          "teraType": "rock"
+        },
+        {
+          "species": "meowth",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 15,
+          "levelMax": 15,
+          "teraType": "flying"
         }
       ],
       "trainers": [
@@ -2834,6 +2869,24 @@
           ],
           "levelMin": 36,
           "levelMax": 41
+        },
+        {
+          "species": "dragonair",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 54,
+          "levelMax": 54,
+          "teraType": "electric"
+        },
+        {
+          "species": "hawlucha",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 41,
+          "levelMax": 41,
+          "teraType": "bug"
         }
       ],
       "items": [
@@ -3253,6 +3306,24 @@
           ],
           "levelMin": 42,
           "levelMax": 50
+        },
+        {
+          "species": "houndoom",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 42,
+          "levelMax": 42,
+          "teraType": "ghost"
+        },
+        {
+          "species": "umbreon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "dark"
         }
       ],
       "items": [
@@ -3735,6 +3806,24 @@
           ],
           "levelMin": 13,
           "levelMax": 17
+        },
+        {
+          "species": "jigglypuff",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 14,
+          "levelMax": 14,
+          "teraType": "water"
+        },
+        {
+          "species": "dunsparce",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 16,
+          "levelMax": 16,
+          "teraType": "poison"
         }
       ],
       "trainers": [
@@ -4495,6 +4584,50 @@
           ],
           "levelMin": 16,
           "levelMax": 21
+        },
+        {
+          "species": "flabebe",
+          "methods": [
+            "walk"
+          ],
+          "levelMin": 16,
+          "levelMax": 21
+        },
+        {
+          "species": "sliggoo",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 30,
+          "levelMax": 30,
+          "teraType": "poison"
+        },
+        {
+          "species": "golduck",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 33,
+          "levelMax": 33,
+          "teraType": "psychic"
+        },
+        {
+          "species": "leafeon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "grass"
+        },
+        {
+          "species": "scyther",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 22,
+          "levelMax": 22,
+          "teraType": "normal"
         }
       ],
       "trainers": [
@@ -5336,6 +5469,42 @@
           ],
           "levelMin": 25,
           "levelMax": 30
+        },
+        {
+          "species": "shinx",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 14,
+          "levelMax": 14,
+          "teraType": "ice"
+        },
+        {
+          "species": "flareon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "fire"
+        },
+        {
+          "species": "houndstone",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 40,
+          "levelMax": 40,
+          "teraType": "ground"
+        },
+        {
+          "species": "flamigo",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 40,
+          "levelMax": 40,
+          "teraType": "bug"
         }
       ],
       "items": [
@@ -5788,6 +5957,33 @@
           ],
           "levelMin": 18,
           "levelMax": 23
+        },
+        {
+          "species": "toxapex",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 37,
+          "levelMax": 37,
+          "teraType": "normal"
+        },
+        {
+          "species": "salandit",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 27,
+          "levelMax": 27,
+          "teraType": "dragon"
+        },
+        {
+          "species": "floette",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 22,
+          "levelMax": 22,
+          "teraType": "grass"
         }
       ],
       "trainers": [
@@ -6749,6 +6945,24 @@
           ],
           "levelMin": 23,
           "levelMax": 28
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 24,
+          "levelMax": 24,
+          "teraType": "ground"
+        },
+        {
+          "species": "tauros-paldea-combat-breed",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 32,
+          "levelMax": 32,
+          "teraType": "electric"
         }
       ],
       "items": [
@@ -7001,6 +7215,14 @@
         },
         {
           "species": "finizen",
+          "methods": [
+            "walk"
+          ],
+          "levelMin": 20,
+          "levelMax": 35
+        },
+        {
+          "species": "flabebe",
           "methods": [
             "walk"
           ],
@@ -7501,6 +7723,42 @@
           ],
           "levelMin": 27,
           "levelMax": 32
+        },
+        {
+          "species": "kirlia",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "fire"
+        },
+        {
+          "species": "falinks",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 30,
+          "levelMax": 30,
+          "teraType": "steel"
+        },
+        {
+          "species": "pyroar",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 36,
+          "levelMax": 36,
+          "teraType": "dark"
+        },
+        {
+          "species": "espeon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "psychic"
         }
       ],
       "trainers": [
@@ -8373,6 +8631,42 @@
           ],
           "levelMin": 20,
           "levelMax": 27
+        },
+        {
+          "species": "ursaring",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 44,
+          "levelMax": 44,
+          "teraType": "flying"
+        },
+        {
+          "species": "espathra",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 45,
+          "levelMax": 45,
+          "teraType": "steel"
+        },
+        {
+          "species": "sneasel",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 41,
+          "levelMax": 41,
+          "teraType": "fighting"
+        },
+        {
+          "species": "lucario",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 75,
+          "levelMax": 75,
+          "teraType": "ice"
         }
       ],
       "items": [
@@ -8835,6 +9129,86 @@
           ],
           "levelMin": 18,
           "levelMax": 23
+        },
+        {
+          "species": "flabebe",
+          "methods": [
+            "walk"
+          ],
+          "levelMin": 18,
+          "levelMax": 23
+        },
+        {
+          "species": "torkoal",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "normal"
+        },
+        {
+          "species": "altaria",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "fairy"
+        },
+        {
+          "species": "lokix",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 25,
+          "levelMax": 25,
+          "teraType": "fighting"
+        },
+        {
+          "species": "buizel",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 21,
+          "levelMax": 21,
+          "teraType": "ice"
+        },
+        {
+          "species": "jolteon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "electric"
+        },
+        {
+          "species": "axew",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 36,
+          "levelMax": 36,
+          "teraType": "ground"
+        },
+        {
+          "species": "tinkatuff",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 36,
+          "levelMax": 36,
+          "teraType": "dark"
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 25,
+          "levelMax": 25,
+          "teraType": "psychic"
         }
       ],
       "trainers": [
@@ -9863,6 +10237,24 @@
           ],
           "levelMin": 33,
           "levelMax": 38
+        },
+        {
+          "species": "garchomp",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "water"
+        },
+        {
+          "species": "naclstack",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 33,
+          "levelMax": 33,
+          "teraType": "ghost"
         }
       ],
       "trainers": [
@@ -10632,6 +11024,24 @@
           ],
           "levelMin": 24,
           "levelMax": 29
+        },
+        {
+          "species": "breloom",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 30,
+          "levelMax": 30,
+          "teraType": "rock"
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 25,
+          "levelMax": 25,
+          "teraType": "psychic"
         }
       ],
       "items": [
@@ -10972,6 +11382,24 @@
           ],
           "levelMin": 28,
           "levelMax": 34
+        },
+        {
+          "species": "sandygast",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 30,
+          "levelMax": 30,
+          "teraType": "grass"
+        },
+        {
+          "species": "cyclizar",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 45,
+          "levelMax": 45,
+          "teraType": "flying"
         }
       ],
       "trainers": [
@@ -11721,6 +12149,15 @@
           ],
           "levelMin": 44,
           "levelMax": 50
+        },
+        {
+          "species": "grafaiai",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 48,
+          "levelMax": 48,
+          "teraType": "bug"
         }
       ],
       "trainers": [
@@ -12352,6 +12789,24 @@
           ],
           "levelMin": 56,
           "levelMax": 61
+        },
+        {
+          "species": "wugtrio",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 60,
+          "levelMax": 60,
+          "teraType": "ground"
+        },
+        {
+          "species": "eelektross",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "dragon"
         }
       ],
       "trainers": [
@@ -12736,6 +13191,15 @@
           ],
           "levelMin": 55,
           "levelMax": 62
+        },
+        {
+          "species": "raichu",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 60,
+          "levelMax": 60,
+          "teraType": "fighting"
         }
       ],
       "items": [
@@ -13290,6 +13754,42 @@
           ],
           "levelMin": 52,
           "levelMax": 57
+        },
+        {
+          "species": "slaking",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "ghost"
+        },
+        {
+          "species": "corviknight",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "fighting"
+        },
+        {
+          "species": "dragonite",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 75,
+          "levelMax": 75,
+          "teraType": "steel"
+        },
+        {
+          "species": "mimikyu-disguised",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "fairy"
         }
       ],
       "trainers": [
@@ -13747,6 +14247,24 @@
           ],
           "levelMin": 48,
           "levelMax": 53
+        },
+        {
+          "species": "sylveon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "fairy"
+        },
+        {
+          "species": "pawmo",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "steel"
         }
       ],
       "trainers": [
@@ -14463,6 +14981,69 @@
           ],
           "levelMin": 44,
           "levelMax": 52
+        },
+        {
+          "species": "primeape",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "poison"
+        },
+        {
+          "species": "frigibax",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 40,
+          "levelMax": 40,
+          "teraType": "dark"
+        },
+        {
+          "species": "veluza",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 49,
+          "levelMax": 49,
+          "teraType": "normal"
+        },
+        {
+          "species": "glaceon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "ice"
+        },
+        {
+          "species": "revavroom",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "fire"
+        },
+        {
+          "species": "pincurchin",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "electric"
+        },
+        {
+          "species": "avalugg",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 45,
+          "levelMax": 45,
+          "teraType": "rock"
         }
       ],
       "trainers": [
@@ -15565,6 +16146,69 @@
           ],
           "levelMin": 40,
           "levelMax": 47
+        },
+        {
+          "species": "tsareena",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "psychic"
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "dragon"
+        },
+        {
+          "species": "slowbro",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "grass"
+        },
+        {
+          "species": "vaporeon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "water"
+        },
+        {
+          "species": "drednaw",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "ice"
+        },
+        {
+          "species": "azumarill",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "fairy"
+        },
+        {
+          "species": "bellibolt",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 55,
+          "levelMax": 55,
+          "teraType": "water"
         }
       ],
       "trainers": [
@@ -16885,6 +17529,15 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "munchlax",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 20,
+          "levelMax": 20,
+          "teraType": "ghost"
         }
       ]
     },
@@ -17251,6 +17904,24 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "yanma",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 24,
+          "levelMax": 24,
+          "teraType": "psychic"
+        },
+        {
+          "species": "gurdurr",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "dark"
         }
       ]
     },
@@ -17638,6 +18309,33 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "arbok",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 24,
+          "levelMax": 24,
+          "teraType": "electric"
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 25,
+          "levelMax": 25,
+          "teraType": "fighting"
+        },
+        {
+          "species": "poltchageist",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "water"
         }
       ]
     },
@@ -17857,6 +18555,15 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "applin",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 15,
+          "levelMax": 15,
+          "teraType": "bug"
         }
       ]
     },
@@ -18673,6 +19380,24 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 20,
+          "levelMax": 20,
+          "teraType": "fighting"
+        },
+        {
+          "species": "hakamo-o",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 37,
+          "levelMax": 37,
+          "teraType": "steel"
         }
       ]
     },
@@ -19074,6 +19799,15 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "vullaby",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 30,
+          "levelMax": 30,
+          "teraType": "poison"
         }
       ]
     },
@@ -19450,6 +20184,15 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "nosepass",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "electric"
         }
       ]
     },
@@ -19658,6 +20401,15 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "glimmora",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 35,
+          "levelMax": 35,
+          "teraType": "grass"
         }
       ]
     },
@@ -20311,6 +21063,33 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "trevenant",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 54,
+          "levelMax": 54,
+          "teraType": "normal"
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "poison"
+        },
+        {
+          "species": "dusclops",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 53,
+          "levelMax": 53,
+          "teraType": "ice"
         }
       ]
     },
@@ -20495,6 +21274,24 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "slugma",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 28,
+          "levelMax": 28,
+          "teraType": "rock"
+        },
+        {
+          "species": "lampent",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 45,
+          "levelMax": 45,
+          "teraType": "grass"
         }
       ]
     },
@@ -21088,6 +21885,24 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "swanna",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 41,
+          "levelMax": 41,
+          "teraType": "ice"
+        },
+        {
+          "species": "vikavolt",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 41,
+          "levelMax": 41,
+          "teraType": "grass"
         }
       ]
     },
@@ -21470,6 +22285,42 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "tauros",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 68,
+          "levelMax": 68,
+          "teraType": "fighting"
+        },
+        {
+          "species": "vibrava",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 62,
+          "levelMax": 62,
+          "teraType": "steel"
+        },
+        {
+          "species": "rabsca",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "poison"
+        },
+        {
+          "species": "magmar",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 66,
+          "levelMax": 66,
+          "teraType": "electric"
         }
       ],
       "trainers": [
@@ -22195,6 +23046,42 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "trumbeak",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 58,
+          "levelMax": 58,
+          "teraType": "grass"
+        },
+        {
+          "species": "bruxish",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 53,
+          "levelMax": 53,
+          "teraType": "dark"
+        },
+        {
+          "species": "seadra",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 50,
+          "levelMax": 50,
+          "teraType": "dragon"
+        },
+        {
+          "species": "muk",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 75,
+          "levelMax": 75,
+          "teraType": "fire"
         }
       ],
       "trainers": [
@@ -22974,6 +23861,33 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "magneton",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 71,
+          "levelMax": 71,
+          "teraType": "grass"
+        },
+        {
+          "species": "hitmontop",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 65,
+          "levelMax": 65,
+          "teraType": "ice"
+        },
+        {
+          "species": "rhydon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 71,
+          "levelMax": 71,
+          "teraType": "water"
         }
       ],
       "trainers": [
@@ -23650,6 +24564,69 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "golurk",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 77,
+          "levelMax": 77,
+          "teraType": "flying"
+        },
+        {
+          "species": "dewgong",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 74,
+          "levelMax": 74,
+          "teraType": "fairy"
+        },
+        {
+          "species": "abomasnow",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 69,
+          "levelMax": 69,
+          "teraType": "water"
+        },
+        {
+          "species": "duraludon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 70,
+          "levelMax": 70,
+          "teraType": "fighting"
+        },
+        {
+          "species": "lapras",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 77,
+          "levelMax": 77,
+          "teraType": "bug"
+        },
+        {
+          "species": "reuniclus",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 75,
+          "levelMax": 75,
+          "teraType": "fairy"
+        },
+        {
+          "species": "metang",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 64,
+          "levelMax": 64,
+          "teraType": "ghost"
         }
       ],
       "trainers": [
@@ -24215,6 +25192,24 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "eelektross",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 77,
+          "levelMax": 77,
+          "teraType": "steel"
+        },
+        {
+          "species": "porygon",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 60,
+          "levelMax": 60,
+          "teraType": "electric"
         }
       ]
     },
@@ -24400,6 +25395,373 @@
           "methods": [
             "walk"
           ]
+        },
+        {
+          "species": "granbull",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 77,
+          "levelMax": 77,
+          "teraType": "normal"
+        }
+      ]
+    },
+    {
+      "id": "revelers-road",
+      "name": "Reveler's Road",
+      "unlockAfter": null,
+      "tags": [
+        "open-zone",
+        "dlc:teal-mask"
+      ],
+      "encounters": [
+        {
+          "species": "ekans",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sandshrew",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "sandslash",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "clefairy",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
+        },
+        {
+          "species": "growlithe",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poliwag",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "geodude",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sentret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "furret",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hoothoot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "spinarak",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pichu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "cleffa",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "aipom",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "wooper",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "heracross",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swinub",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "stantler",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "lotad",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "seedot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "nuzleaf",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "ralts",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "volbeat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "illumise",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "corphish",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "dusclops",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "starly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kricketot",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "kricketune",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "pachirisu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "bonsly",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "timburr",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "petilil",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "swanna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "phantump",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "noibat",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "rockruff",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "fomantis",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "salandit",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "skwovet",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "hatenna",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "morpeko-full-belly",
+          "methods": [
+            "walk"
+          ],
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "tandemaus",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "toedscool",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "orthworm",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "poltchageist",
+          "methods": [
+            "walk"
+          ]
+        },
+        {
+          "species": "sandslash",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 24,
+          "levelMax": 24,
+          "teraType": "rock",
+          "conditions": {
+            "version": [
+              "violet"
+            ]
+          }
+        },
+        {
+          "species": "vulpix",
+          "methods": [
+            "tera"
+          ],
+          "levelMin": 18,
+          "levelMax": 18,
+          "teraType": "fairy",
+          "conditions": {
+            "version": [
+              "scarlet"
+            ]
+          }
         }
       ]
     }

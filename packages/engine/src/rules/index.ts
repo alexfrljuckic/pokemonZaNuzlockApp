@@ -128,7 +128,22 @@ export const RULES: Record<string, RuleDef> = {
     appliesTo: ['pla', 'plza'],
     enforcement: 'enforced',
     absentMeansOn: true,
+    excludesMethodWhenOff: 'alpha',
     defaultEnabled: false,
+    defaultParams: {},
+    hooks: ['filterEncounterPool'],
+  },
+  'tera-pokemon-count': {
+    id: 'tera-pokemon-count',
+    name: 'Tera Pokémon Count as Encounters',
+    description:
+      "Scarlet/Violet's overworld Tera Pokémon — one fixed, glowing Pokémon per spot with a set Tera Type, often a species that doesn't otherwise live in that area — can be your area's encounter (and come up in a roll). Off: they're left out of every area's pool; the same species' ordinary spawns there still count.",
+    category: 'encounter',
+    appliesTo: ['sv'],
+    enforcement: 'enforced',
+    absentMeansOn: true,
+    excludesMethodWhenOff: 'tera',
+    defaultEnabled: true,
     defaultParams: {},
     hooks: ['filterEncounterPool'],
   },
@@ -408,12 +423,12 @@ export function classifyEncounterPool(
     (slot) => !slot.conditions?.version || slot.conditions.version.includes(state.version),
   );
 
-  // Guaranteed Alphas (method 'alpha') are excluded unless the run opted into
-  // the 'alphas-count' hard-mode toggle. ABSENT rule = included — runs started
-  // before the rule existed keep the pools they already had (absent ≠ off).
-  const alphas = rs['alphas-count'];
-  if (alphas != null && !alphas.enabled) {
-    base = base.filter((slot) => !slot.methods.includes('alpha'));
+  // Method-gating toggle rules (PLA's guaranteed Alphas, SV's Tera Pokémon):
+  // a rule that is present and OFF removes its method's slots. ABSENT rule =
+  // included — runs started before the rule existed keep the pools they had.
+  for (const def of Object.values(RULES)) {
+    const cfg = def.excludesMethodWhenOff ? rs[def.id] : undefined;
+    if (cfg != null && !cfg.enabled) base = base.filter((slot) => !slot.methods.includes(def.excludesMethodWhenOff!));
   }
 
   const dupes = rs['dupes-clause'];

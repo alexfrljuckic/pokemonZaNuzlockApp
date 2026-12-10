@@ -115,6 +115,8 @@ const KITAKAMI_AREAS = {
   mossuitown: area('mossui-town', 'Mossui Town', 'town'),
   onimountain: area('oni-mountain', 'Oni Mountain', 'mountain'),
   paradisebarrens: area('paradise-barrens', 'Paradise Barrens', 'open-zone'),
+  // linked differently on Serebii's Kitakami index, so the first import missed it
+  "reveler'sroad": area('revelers-road', "Reveler's Road", 'open-zone'),
   timelesswoods: area('timeless-woods', 'Timeless Woods', 'open-zone'),
   wistfulfields: area('wistful-fields', 'Wistful Fields', 'open-zone'),
 };
@@ -129,8 +131,45 @@ const TERARIUM_AREAS = {
   torchlitlabyrinth: area('torchlit-labyrinth', 'Torchlit Labyrinth', 'cave'),
 };
 
+// ── overworld Tera Pokémon (separate 'tera' slots) ──────────────────────────
+// Serebii's wild Tera list names the area each one is in, with a fixed level
+// and Tera Type. They become their OWN slots (method 'tera') — 41 of the 108
+// aren't in the area's species grid at all, and the rest must stay separable
+// from the species' ordinary spawn there for the 'tera-pokemon-count' rule.
+const TERA_FORM_BY_SPRITE = { '128-p': 'tauros-paldea-combat-breed' };
+const TERA_NAME = { mimikyu: 'mimikyu-disguised' };
+
+const wildTera = {
+  id: 'wild-tera',
+  url: 'https://www.serebii.net/scarletviolet/wildteratypepokemon.shtml',
+  /** rows (parseWildTera) → Map(areaId → slots); `ctx` resolves areas/versions. */
+  build(rows, ctx) {
+    const byArea = new Map();
+    for (const r of rows) {
+      const areaId = ctx.areaIdFor(r.region, r.slug);
+      if (!areaId) {
+        ctx.problem(`Tera ${r.dexSlug}: no dataset area for ${r.region}/${r.slug}`);
+        continue;
+      }
+      const species = TERA_FORM_BY_SPRITE[r.sprite] ?? TERA_NAME[r.dexSlug] ?? r.dexSlug;
+      if (!ctx.knownSpecies.has(species)) {
+        ctx.problem(`Tera ${species} (${r.sprite}) is not in species-data`);
+        continue;
+      }
+      const slot = { species, methods: ['tera'], levelMin: r.level, levelMax: r.level, teraType: r.teraType };
+      const version = ctx.versionFor(r.region, species);
+      if (version) slot.conditions = { version };
+      if (!byArea.has(areaId)) byArea.set(areaId, []);
+      const list = byArea.get(areaId);
+      if (!list.some((s) => s.species === species)) list.push(slot);
+    }
+    return byArea;
+  },
+};
+
 export default {
   id: 'sv',
+  supplements: [wildTera],
   layout: 'species-grid',
   datasetFile: 'sv.json',
   regions: [

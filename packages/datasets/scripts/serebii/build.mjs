@@ -26,7 +26,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchPage, readCached } from './lib/cache.mjs';
 import { mergeEncounters, slotKey } from './lib/merge.mjs';
-import { parseSpawnTables, parseSpeciesGrid } from './lib/pokearth.mjs';
+import { parseSpawnTables, parseSpeciesGrid, parseWildTera } from './lib/pokearth.mjs';
 
 const root = dirname(dirname(dirname(fileURLToPath(import.meta.url)))); // packages/datasets
 const args = process.argv.slice(2);
@@ -82,6 +82,38 @@ function gridEncounters(region, areaId, page) {
   return out;
 }
 
+// Supplements: extra slots from a whole-game page (e.g. SV's wild Tera list),
+// merged into each area's derived slots before the merge with the dataset.
+const SUPPLEMENT_PARSERS = { 'wild-tera': parseWildTera };
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const supplementSlots = new Map(); // areaId → slots
+for (const sup of config.supplements ?? []) {
+  const page = flag('fetch') ? await fetchPage(config.id, '_supplements', sup.id, sup.url) : readCached(config.id, '_supplements', sup.id);
+  if (page === null) {
+    problems.uncached.push(`_supplements/${sup.id}`);
+    continue;
+  }
+  const regionById = new Map(config.regions.map((r) => [r.id, r]));
+  const ctx = {
+    knownSpecies,
+    problem: (msg) => problems.unresolved.add(msg),
+    // a supplement row names a pokearth region + page slug → our area id
+    areaIdFor(regionId, slug) {
+      const region = regionById.get(regionId);
+      if (!region) return null;
+      if (region.areas) return region.areas[slug]?.id ?? Object.values(region.areas).find((m) => norm(m.id) === norm(slug))?.id ?? null;
+      return dataset.areas.find((a) => region.owns(a) && norm(region.pageSlug(a)) === norm(slug))?.id ?? null;
+    },
+    versionFor(regionId, species) {
+      const v = regionById.get(regionId)?.versions;
+      return v?.scarlet.has(species) ? ['scarlet'] : v?.violet.has(species) ? ['violet'] : null;
+    },
+  };
+  for (const [areaId, slots] of sup.build(SUPPLEMENT_PARSERS[sup.id](page), ctx)) {
+    supplementSlots.set(areaId, [...(supplementSlots.get(areaId) ?? []), ...slots]);
+  }
+}
+
 for (const region of config.regions) {
   if (wantRegion && wantRegion !== region.id) continue;
 
@@ -109,6 +141,7 @@ for (const region of config.regions) {
       encounters = gridEncounters(region, meta?.id ?? area.id, page);
     }
     const id = meta?.id ?? area.id;
+    encounters = [...encounters, ...(supplementSlots.get(id) ?? [])];
     if (!area) {
       changes.push({ areaId: id, before: null, after: encounters, created: { meta, region } });
       continue;

@@ -129,6 +129,11 @@
                   "maximum": 100,
                   "description": "Highest wild level for this slot (inclusive). Display-only."
                 },
+                "teraType": {
+                  "type": "string",
+                  "pattern": "^[a-z]+$",
+                  "description": "Fixed Tera Type of a 'tera'-method slot (SV overworld Tera Pokémon). Display-only."
+                },
                 "tier": {
                   "type": "integer",
                   "minimum": 1,
