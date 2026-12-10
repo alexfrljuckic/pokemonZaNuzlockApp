@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseRaidTier, parseSpawnTables, parseSpeciesGrid, parseWildTera } from '../scripts/serebii/lib/pokearth.mjs';
 import { defaultSlug, makeResolver } from '../scripts/serebii/lib/slugs.mjs';
-import { mergeEncounters } from '../scripts/serebii/lib/merge.mjs';
+import { mergeEncounters } from '../scripts/lib/merge.mjs';
 import { text, unescapeHtml } from '../scripts/serebii/lib/html.mjs';
 import pla from '../scripts/serebii/games/pla.mjs';
 

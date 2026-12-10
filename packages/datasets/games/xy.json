@@ -1,0 +1,5433 @@
+{
+  "schemaVersion": 1,
+  "gameId": "xy",
+  "name": "Pokémon X & Y",
+  "versions": [
+    "x",
+    "y"
+  ],
+  "pokeapiVersionGroups": [
+    "x-y"
+  ],
+  "areas": [
+    {
+      "id": "route-2",
+      "name": "Route 2",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "caterpie",
+          "methods": [
+            "walk"
+          ],
+          "rate": 11,
+          "levelMin": 3,
+          "levelMax": 4,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "weedle",
+          "methods": [
+            "walk"
+          ],
+          "rate": 11,
+          "levelMin": 3,
+          "levelMax": 4,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "pidgey",
+          "methods": [
+            "walk"
+          ],
+          "rate": 14,
+          "levelMin": 3,
+          "levelMax": 4
+        },
+        {
+          "species": "zigzagoon",
+          "methods": [
+            "walk"
+          ],
+          "rate": 15,
+          "levelMin": 3,
+          "levelMax": 4
+        },
+        {
+          "species": "bunnelby",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "fletchling",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "scatterbug",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 2,
+          "levelMax": 3
+        }
+      ]
+    },
+    {
+      "id": "santalune-forest",
+      "name": "Santalune Forest",
+      "unlockAfter": null,
+      "tags": [
+        "forest"
+      ],
+      "encounters": [
+        {
+          "species": "caterpie",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "metapod",
+          "methods": [
+            "walk"
+          ],
+          "rate": 4,
+          "levelMin": 4,
+          "levelMax": 4,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "weedle",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "kakuna",
+          "methods": [
+            "walk"
+          ],
+          "rate": 4,
+          "levelMin": 4,
+          "levelMax": 4,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ],
+          "rate": 6,
+          "levelMin": 3,
+          "levelMax": 4
+        },
+        {
+          "species": "pansage",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 4,
+          "levelMax": 4
+        },
+        {
+          "species": "pansear",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 4,
+          "levelMax": 4
+        },
+        {
+          "species": "panpour",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 4,
+          "levelMax": 4
+        },
+        {
+          "species": "fletchling",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 4,
+          "levelMax": 4
+        },
+        {
+          "species": "scatterbug",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 2,
+          "levelMax": 3
+        }
+      ]
+    },
+    {
+      "id": "route-3",
+      "name": "Route 3",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "pidgey",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 4,
+          "levelMax": 4
+        },
+        {
+          "species": "pikachu",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 4,
+          "levelMax": 5
+        },
+        {
+          "species": "goldeen",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "seaking",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 60,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "marill",
+          "methods": [
+            "surf"
+          ],
+          "rate": 34,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "dunsparce",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 5,
+          "levelMax": 5
+        },
+        {
+          "species": "masquerain",
+          "methods": [
+            "surf"
+          ],
+          "rate": 66,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "azurill",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 5,
+          "levelMax": 5
+        },
+        {
+          "species": "corphish",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "crawdaunt",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "bidoof",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 3,
+          "levelMax": 4
+        },
+        {
+          "species": "burmy",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 5,
+          "levelMax": 5
+        },
+        {
+          "species": "bunnelby",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 3,
+          "levelMax": 4
+        },
+        {
+          "species": "fletchling",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 3,
+          "levelMax": 5
+        }
+      ]
+    },
+    {
+      "id": "route-4",
+      "name": "Route 4",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "ledyba",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 6,
+          "levelMax": 8
+        },
+        {
+          "species": "ralts",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 8,
+          "levelMax": 8
+        },
+        {
+          "species": "skitty",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 8,
+          "levelMax": 8
+        },
+        {
+          "species": "budew",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 8,
+          "levelMax": 8
+        },
+        {
+          "species": "combee",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 6,
+          "levelMax": 8
+        },
+        {
+          "species": "flabebe",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 35,
+          "levelMin": 6,
+          "levelMax": 8
+        }
+      ]
+    },
+    {
+      "id": "route-5",
+      "name": "Route 5",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "abra",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 10,
+          "levelMax": 10
+        },
+        {
+          "species": "abra",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 10,
+          "levelMax": 10
+        },
+        {
+          "species": "doduo",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 10,
+          "levelMax": 10
+        },
+        {
+          "species": "doduo",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 10,
+          "levelMax": 10
+        },
+        {
+          "species": "plusle",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 9,
+          "levelMax": 10,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "plusle",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 9,
+          "levelMax": 10,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "minun",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 9,
+          "levelMax": 10,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "minun",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 9,
+          "levelMax": 10,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "gulpin",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 10,
+          "levelMax": 10
+        },
+        {
+          "species": "gulpin",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 10,
+          "levelMax": 10
+        },
+        {
+          "species": "bunnelby",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 8,
+          "levelMax": 10
+        },
+        {
+          "species": "bunnelby",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 10,
+          "levelMax": 10
+        },
+        {
+          "species": "skiddo",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 10,
+          "levelMax": 10
+        },
+        {
+          "species": "skiddo",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 8,
+          "levelMax": 10
+        },
+        {
+          "species": "pancham",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 10,
+          "levelMax": 10
+        },
+        {
+          "species": "pancham",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 8,
+          "levelMax": 9
+        },
+        {
+          "species": "furfrou",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 8,
+          "levelMax": 9
+        },
+        {
+          "species": "furfrou",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 10,
+          "levelMax": 10
+        }
+      ]
+    },
+    {
+      "id": "route-6",
+      "name": "Route 6",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "oddish",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 30,
+          "levelMin": 10,
+          "levelMax": 12
+        },
+        {
+          "species": "sentret",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 20,
+          "levelMin": 10,
+          "levelMax": 11
+        },
+        {
+          "species": "nincada",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 10,
+          "levelMin": 12,
+          "levelMax": 12
+        },
+        {
+          "species": "kecleon",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 5,
+          "levelMin": 11,
+          "levelMax": 12
+        },
+        {
+          "species": "audino",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 20,
+          "levelMin": 10,
+          "levelMax": 12
+        },
+        {
+          "species": "venipede",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 80,
+          "levelMin": 10,
+          "levelMax": 12
+        },
+        {
+          "species": "espurr",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 20,
+          "levelMin": 11,
+          "levelMax": 12
+        },
+        {
+          "species": "honedge",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 15,
+          "levelMin": 11,
+          "levelMax": 12
+        }
+      ]
+    },
+    {
+      "id": "parfum-palace",
+      "name": "Parfum Palace",
+      "unlockAfter": null,
+      "tags": [
+        "landmark"
+      ],
+      "encounters": [
+        {
+          "species": "goldeen",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "seaking",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 60,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "corphish",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "crawdaunt",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 35,
+          "levelMax": 35
+        }
+      ]
+    },
+    {
+      "id": "route-7",
+      "name": "Route 7",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "smeargle",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14
+        },
+        {
+          "species": "smeargle",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14
+        },
+        {
+          "species": "volbeat",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 13,
+          "levelMax": 13
+        },
+        {
+          "species": "volbeat",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 13,
+          "levelMax": 13
+        },
+        {
+          "species": "illumise",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 13,
+          "levelMax": 13
+        },
+        {
+          "species": "illumise",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 13,
+          "levelMax": 13
+        },
+        {
+          "species": "roselia",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14
+        },
+        {
+          "species": "roselia",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14
+        },
+        {
+          "species": "croagunk",
+          "methods": [
+            "walk"
+          ],
+          "rate": 35,
+          "levelMin": 12,
+          "levelMax": 14
+        },
+        {
+          "species": "croagunk",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 14,
+          "levelMax": 14
+        },
+        {
+          "species": "ducklett",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14
+        },
+        {
+          "species": "ducklett",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14
+        },
+        {
+          "species": "flabebe",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 13,
+          "levelMax": 14
+        },
+        {
+          "species": "flabebe",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 35,
+          "levelMin": 12,
+          "levelMax": 14
+        },
+        {
+          "species": "spritzee",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "spritzee",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "swirlix",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "swirlix",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyllage-city",
+      "name": "Cyllage City",
+      "unlockAfter": null,
+      "tags": [
+        "city"
+      ],
+      "encounters": [
+        {
+          "species": "tentacool",
+          "methods": [
+            "surf"
+          ],
+          "rate": 69,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "onix",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 35,
+          "levelMin": 15,
+          "levelMax": 17,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "horsea",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "seadra",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "wailmer",
+          "methods": [
+            "surf"
+          ],
+          "rate": 31,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "relicanth",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 60,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "luvdisc",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "dwebble",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 66,
+          "levelMin": 13,
+          "levelMax": 17
+        },
+        {
+          "species": "binacle",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 34,
+          "levelMin": 13,
+          "levelMax": 15,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "skrelp",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "dragalge",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "clauncher",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "clawitzer",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "route-8",
+      "name": "Route 8",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "tentacool",
+          "methods": [
+            "surf"
+          ],
+          "rate": 69,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "shellder",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "cloyster",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "staryu",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "starmie",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "qwilfish",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 60,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "wailmer",
+          "methods": [
+            "surf"
+          ],
+          "rate": 31,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "spoink",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 13,
+          "levelMax": 14
+        },
+        {
+          "species": "spoink",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "zangoose",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "zangoose",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "seviper",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "seviper",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 14,
+          "levelMax": 14,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "absol",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "absol",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 13,
+          "levelMax": 14
+        },
+        {
+          "species": "luvdisc",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "bagon",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 14,
+          "levelMax": 15
+        },
+        {
+          "species": "bagon",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 14,
+          "levelMax": 15
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 13,
+          "levelMax": 15
+        },
+        {
+          "species": "drifloon",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "dwebble",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 66,
+          "levelMin": 13,
+          "levelMax": 20
+        },
+        {
+          "species": "mienfoo",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "mienfoo",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 13,
+          "levelMax": 15
+        },
+        {
+          "species": "inkay",
+          "methods": [
+            "walk"
+          ],
+          "rate": 15,
+          "levelMin": 14,
+          "levelMax": 15
+        },
+        {
+          "species": "inkay",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 15,
+          "levelMin": 14,
+          "levelMax": 15
+        },
+        {
+          "species": "binacle",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 34,
+          "levelMin": 13,
+          "levelMax": 20
+        },
+        {
+          "species": "skrelp",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "dragalge",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "clauncher",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "clawitzer",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ambrette-town",
+      "name": "Ambrette Town",
+      "unlockAfter": null,
+      "tags": [
+        "town"
+      ],
+      "encounters": [
+        {
+          "species": "tentacool",
+          "methods": [
+            "surf"
+          ],
+          "rate": 69,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "horsea",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "seadra",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "wailmer",
+          "methods": [
+            "surf"
+          ],
+          "rate": 31,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "relicanth",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 60,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "luvdisc",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "dwebble",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 66,
+          "levelMin": 13,
+          "levelMax": 20
+        },
+        {
+          "species": "binacle",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 34,
+          "levelMin": 13,
+          "levelMax": 20
+        },
+        {
+          "species": "skrelp",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "dragalge",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "clauncher",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "clawitzer",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "route-9",
+      "name": "Route 9",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "hippopotas",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 40,
+          "levelMin": 15,
+          "levelMax": 17
+        },
+        {
+          "species": "sandile",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 40,
+          "levelMin": 15,
+          "levelMax": 17
+        },
+        {
+          "species": "helioptile",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 20,
+          "levelMin": 15,
+          "levelMax": 17
+        }
+      ]
+    },
+    {
+      "id": "route-10",
+      "name": "Route 10",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "eevee",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 21,
+          "levelMax": 21
+        },
+        {
+          "species": "eevee",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 19,
+          "levelMax": 20
+        },
+        {
+          "species": "snubbull",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 21,
+          "levelMax": 21
+        },
+        {
+          "species": "snubbull",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 19,
+          "levelMax": 21
+        },
+        {
+          "species": "houndour",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 21,
+          "levelMax": 21,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "houndour",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 19,
+          "levelMax": 20,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "electrike",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 21,
+          "levelMax": 21,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "electrike",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 19,
+          "levelMax": 20,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "sigilyph",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 19,
+          "levelMax": 20
+        },
+        {
+          "species": "sigilyph",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 21,
+          "levelMax": 21
+        },
+        {
+          "species": "emolga",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 19,
+          "levelMax": 20
+        },
+        {
+          "species": "emolga",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 19,
+          "levelMax": 20
+        },
+        {
+          "species": "golett",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 19,
+          "levelMax": 21
+        },
+        {
+          "species": "golett",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 21,
+          "levelMax": 21
+        },
+        {
+          "species": "hawlucha",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 19,
+          "levelMax": 20
+        },
+        {
+          "species": "hawlucha",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 21,
+          "levelMax": 21
+        }
+      ]
+    },
+    {
+      "id": "route-11",
+      "name": "Route 11",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "nidorina",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 21,
+          "levelMax": 21
+        },
+        {
+          "species": "nidorino",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 21,
+          "levelMax": 21
+        },
+        {
+          "species": "hariyama",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 22,
+          "levelMax": 23
+        },
+        {
+          "species": "staravia",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 22,
+          "levelMax": 23
+        },
+        {
+          "species": "chingling",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 21,
+          "levelMax": 21
+        },
+        {
+          "species": "stunky",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 21,
+          "levelMax": 21
+        },
+        {
+          "species": "throh",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 22,
+          "levelMax": 23,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "sawk",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 22,
+          "levelMax": 23,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "dedenne",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 21,
+          "levelMax": 22
+        }
+      ]
+    },
+    {
+      "id": "reflection-cave",
+      "name": "Reflection Cave",
+      "unlockAfter": null,
+      "tags": [
+        "cave"
+      ],
+      "encounters": [
+        {
+          "species": "mr-mime",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 22,
+          "levelMax": 23
+        },
+        {
+          "species": "wobbuffet",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 22,
+          "levelMax": 22
+        },
+        {
+          "species": "sableye",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 22,
+          "levelMax": 23
+        },
+        {
+          "species": "chingling",
+          "methods": [
+            "walk"
+          ],
+          "rate": 15,
+          "levelMin": 21,
+          "levelMax": 22
+        },
+        {
+          "species": "roggenrola",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 21,
+          "levelMax": 22
+        },
+        {
+          "species": "woobat",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 85,
+          "levelMin": 21,
+          "levelMax": 23
+        },
+        {
+          "species": "solosis",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 22,
+          "levelMax": 23
+        },
+        {
+          "species": "ferroseed",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 15,
+          "levelMin": 21,
+          "levelMax": 23
+        },
+        {
+          "species": "carbink",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 23,
+          "levelMax": 23
+        }
+      ]
+    },
+    {
+      "id": "shalour-city",
+      "name": "Shalour City",
+      "unlockAfter": null,
+      "tags": [
+        "city"
+      ],
+      "encounters": [
+        {
+          "species": "tentacool",
+          "methods": [
+            "surf"
+          ],
+          "rate": 84,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "chinchou",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "lanturn",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "remoraid",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "octillery",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "luvdisc",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "mantyke",
+          "methods": [
+            "surf"
+          ],
+          "rate": 16,
+          "levelMin": 27,
+          "levelMax": 27
+        },
+        {
+          "species": "alomomola",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 60,
+          "levelMin": 35,
+          "levelMax": 35
+        }
+      ]
+    },
+    {
+      "id": "route-12",
+      "name": "Route 12",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "tentacool",
+          "methods": [
+            "surf"
+          ],
+          "rate": 84,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "slowpoke",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 23,
+          "levelMax": 25
+        },
+        {
+          "species": "slowpoke",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 27,
+          "levelMax": 27
+        },
+        {
+          "species": "exeggcute",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 24,
+          "levelMax": 24
+        },
+        {
+          "species": "exeggcute",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 26,
+          "levelMax": 26
+        },
+        {
+          "species": "pinsir",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "pinsir",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 27,
+          "levelMax": 27,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "tauros",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "tauros",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "lapras",
+          "methods": [
+            "surf"
+          ],
+          "rate": 1,
+          "levelMin": 27,
+          "levelMax": 27
+        },
+        {
+          "species": "heracross",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "heracross",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 27,
+          "levelMax": 27,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "corsola",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 60,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "remoraid",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "octillery",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "miltank",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "miltank",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "clamperl",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "huntail",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "gorebyss",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "luvdisc",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "pachirisu",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 23,
+          "levelMax": 24
+        },
+        {
+          "species": "pachirisu",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 25,
+          "levelMax": 26
+        },
+        {
+          "species": "chatot",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 23,
+          "levelMax": 25
+        },
+        {
+          "species": "chatot",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 27,
+          "levelMax": 27
+        },
+        {
+          "species": "mantyke",
+          "methods": [
+            "surf"
+          ],
+          "rate": 15,
+          "levelMin": 27,
+          "levelMax": 27
+        },
+        {
+          "species": "dwebble",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 66,
+          "levelMin": 23,
+          "levelMax": 25
+        },
+        {
+          "species": "binacle",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 34,
+          "levelMin": 23,
+          "levelMax": 25
+        }
+      ]
+    },
+    {
+      "id": "route-13",
+      "name": "Route 13",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "dugtrio",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 40,
+          "levelMin": 26,
+          "levelMax": 28
+        },
+        {
+          "species": "dugtrio",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 40,
+          "levelMin": 26,
+          "levelMax": 28
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 66,
+          "levelMin": 26,
+          "levelMax": 28
+        },
+        {
+          "species": "slugma",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 34,
+          "levelMin": 26,
+          "levelMax": 28
+        },
+        {
+          "species": "trapinch",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 40,
+          "levelMin": 26,
+          "levelMax": 28
+        },
+        {
+          "species": "trapinch",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 40,
+          "levelMin": 26,
+          "levelMax": 28
+        },
+        {
+          "species": "gible",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 20,
+          "levelMin": 26,
+          "levelMax": 28
+        },
+        {
+          "species": "gible",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 20,
+          "levelMin": 26,
+          "levelMax": 28
+        }
+      ]
+    },
+    {
+      "id": "route-14",
+      "name": "Route 14",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "poliwag",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 65,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "weepinbell",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 31,
+          "levelMax": 32
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 31,
+          "levelMax": 31
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 5,
+          "levelMin": 31,
+          "levelMax": 31
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 30,
+          "levelMax": 30
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 30,
+          "levelMin": 30,
+          "levelMax": 32
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "surf"
+          ],
+          "rate": 50,
+          "levelMin": 30,
+          "levelMax": 30
+        },
+        {
+          "species": "barboach",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 35
+        },
+        {
+          "species": "whiscash",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "skorupi",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 30,
+          "levelMax": 31
+        },
+        {
+          "species": "carnivine",
+          "methods": [
+            "walk"
+          ],
+          "rate": 15,
+          "levelMin": 30,
+          "levelMax": 32
+        },
+        {
+          "species": "carnivine",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 5,
+          "levelMin": 31,
+          "levelMax": 32
+        },
+        {
+          "species": "karrablast",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 30,
+          "levelMax": 30
+        },
+        {
+          "species": "karrablast",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 10,
+          "levelMin": 30,
+          "levelMax": 30
+        },
+        {
+          "species": "shelmet",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 30,
+          "levelMax": 30
+        },
+        {
+          "species": "shelmet",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 10,
+          "levelMin": 30,
+          "levelMax": 30
+        },
+        {
+          "species": "stunfisk",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 20,
+          "levelMin": 31,
+          "levelMax": 32
+        },
+        {
+          "species": "stunfisk",
+          "methods": [
+            "surf"
+          ],
+          "rate": 35,
+          "levelMin": 30,
+          "levelMax": 32
+        },
+        {
+          "species": "goomy",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 30,
+          "levelMax": 30
+        },
+        {
+          "species": "goomy",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 20,
+          "levelMin": 31,
+          "levelMax": 32
+        },
+        {
+          "species": "goomy",
+          "methods": [
+            "surf"
+          ],
+          "rate": 15,
+          "levelMin": 31,
+          "levelMax": 31
+        }
+      ]
+    },
+    {
+      "id": "laverre-city",
+      "name": "Laverre City",
+      "unlockAfter": null,
+      "tags": [
+        "city"
+      ],
+      "encounters": [
+        {
+          "species": "poliwag",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 65,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "route-15",
+      "name": "Route 15",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "poliwag",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 65,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "mightyena",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 34,
+          "levelMax": 36,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "mightyena",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 36,
+          "levelMax": 36,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "surf"
+          ],
+          "rate": 66,
+          "levelMin": 34,
+          "levelMax": 36
+        },
+        {
+          "species": "floatzel",
+          "methods": [
+            "surf"
+          ],
+          "rate": 34,
+          "levelMin": 34,
+          "levelMax": 36
+        },
+        {
+          "species": "skorupi",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 34,
+          "levelMax": 35
+        },
+        {
+          "species": "skorupi",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 36,
+          "levelMax": 36
+        },
+        {
+          "species": "watchog",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 36,
+          "levelMax": 36
+        },
+        {
+          "species": "watchog",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 34,
+          "levelMax": 36
+        },
+        {
+          "species": "liepard",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 34,
+          "levelMax": 36,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "liepard",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 36,
+          "levelMax": 36,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "foongus",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 34,
+          "levelMax": 35
+        },
+        {
+          "species": "foongus",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 34,
+          "levelMax": 35
+        },
+        {
+          "species": "pawniard",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 36,
+          "levelMax": 36
+        },
+        {
+          "species": "pawniard",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 34,
+          "levelMax": 35
+        },
+        {
+          "species": "klefki",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 34,
+          "levelMax": 36
+        },
+        {
+          "species": "klefki",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 34,
+          "levelMax": 36
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "route-16",
+      "name": "Route 16",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "poliwag",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 65,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "weepinbell",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 35,
+          "levelMax": 36
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "surf"
+          ],
+          "rate": 66,
+          "levelMin": 34,
+          "levelMax": 36
+        },
+        {
+          "species": "floatzel",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 35,
+          "levelMax": 36
+        },
+        {
+          "species": "floatzel",
+          "methods": [
+            "surf"
+          ],
+          "rate": 34,
+          "levelMin": 34,
+          "levelMax": 36
+        },
+        {
+          "species": "skorupi",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 34,
+          "levelMax": 35
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "foongus",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 34,
+          "levelMax": 36
+        },
+        {
+          "species": "foongus",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 20,
+          "levelMin": 34,
+          "levelMax": 36
+        },
+        {
+          "species": "klefki",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 34,
+          "levelMax": 36
+        },
+        {
+          "species": "klefki",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 9,
+          "levelMin": 34,
+          "levelMax": 35
+        },
+        {
+          "species": "phantump",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "phantump",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 10,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "pumpkaboo-average",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 30,
+          "levelMin": 34,
+          "levelMax": 35
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "pumpkaboo-small",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 20,
+          "levelMin": 35,
+          "levelMax": 36
+        },
+        {
+          "species": "pumpkaboo-large",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 10,
+          "levelMin": 36,
+          "levelMax": 36
+        },
+        {
+          "species": "pumpkaboo-super",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 1,
+          "levelMin": 36,
+          "levelMax": 36
+        }
+      ]
+    },
+    {
+      "id": "frost-cavern",
+      "name": "Frost Cavern",
+      "unlockAfter": null,
+      "tags": [
+        "cave"
+      ],
+      "encounters": [
+        {
+          "species": "poliwag",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 20,
+          "levelMax": 20
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "surf"
+          ],
+          "rate": 66,
+          "levelMin": 38,
+          "levelMax": 40
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 30,
+          "levelMax": 30
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 65,
+          "levelMin": 40,
+          "levelMax": 40
+        },
+        {
+          "species": "floatzel",
+          "methods": [
+            "surf"
+          ],
+          "rate": 34,
+          "levelMin": 38,
+          "levelMax": 40
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 40,
+          "levelMax": 40,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 30,
+          "levelMax": 30,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 30,
+          "levelMax": 30,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 40,
+          "levelMax": 40,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 38,
+          "levelMax": 40
+        },
+        {
+          "species": "jynx",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 39,
+          "levelMax": 40
+        },
+        {
+          "species": "piloswine",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 38,
+          "levelMax": 39
+        },
+        {
+          "species": "beartic",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 39,
+          "levelMax": 40
+        },
+        {
+          "species": "cryogonal",
+          "methods": [
+            "walk"
+          ],
+          "rate": 4,
+          "levelMin": 40,
+          "levelMax": 40
+        },
+        {
+          "species": "bergmite",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 39,
+          "levelMax": 40
+        }
+      ]
+    },
+    {
+      "id": "route-17",
+      "name": "Route 17",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "sneasel",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 29,
+          "levelMin": 38,
+          "levelMax": 40
+        },
+        {
+          "species": "delibird",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 40,
+          "levelMin": 38,
+          "levelMax": 40
+        },
+        {
+          "species": "snover",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 30,
+          "levelMin": 38,
+          "levelMax": 39
+        },
+        {
+          "species": "abomasnow",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 1,
+          "levelMin": 40,
+          "levelMax": 40
+        }
+      ]
+    },
+    {
+      "id": "route-18",
+      "name": "Route 18",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "sandslash",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 46,
+          "levelMax": 46
+        },
+        {
+          "species": "sandslash",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 44,
+          "levelMax": 45
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ],
+          "rate": 15,
+          "levelMin": 45,
+          "levelMax": 46
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 15,
+          "levelMin": 45,
+          "levelMax": 46
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 95,
+          "levelMin": 44,
+          "levelMax": 46
+        },
+        {
+          "species": "shuckle",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 5,
+          "levelMin": 44,
+          "levelMax": 46
+        },
+        {
+          "species": "pupitar",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 46,
+          "levelMax": 46,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "pupitar",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 44,
+          "levelMax": 46,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "lairon",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 46,
+          "levelMax": 46,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "lairon",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 44,
+          "levelMax": 46,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "torkoal",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 44,
+          "levelMax": 45
+        },
+        {
+          "species": "torkoal",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 46,
+          "levelMax": 46
+        },
+        {
+          "species": "gurdurr",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 44,
+          "levelMax": 46
+        },
+        {
+          "species": "gurdurr",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 46,
+          "levelMax": 46
+        },
+        {
+          "species": "heatmor",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 45,
+          "levelMax": 46
+        },
+        {
+          "species": "heatmor",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 45,
+          "levelMax": 46
+        },
+        {
+          "species": "heatmor",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 10,
+          "levelMin": 45,
+          "levelMax": 45
+        },
+        {
+          "species": "durant",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 44,
+          "levelMax": 44
+        },
+        {
+          "species": "durant",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 44,
+          "levelMax": 44
+        },
+        {
+          "species": "durant",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 90,
+          "levelMin": 44,
+          "levelMax": 46
+        }
+      ]
+    },
+    {
+      "id": "couriway-town",
+      "name": "Couriway Town",
+      "unlockAfter": null,
+      "tags": [
+        "town"
+      ],
+      "encounters": [
+        {
+          "species": "poliwag",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 65,
+          "levelMin": 45,
+          "levelMax": 45
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "surf"
+          ],
+          "rate": 66,
+          "levelMin": 44,
+          "levelMax": 46
+        },
+        {
+          "species": "floatzel",
+          "methods": [
+            "surf"
+          ],
+          "rate": 34,
+          "levelMin": 44,
+          "levelMax": 46
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 45,
+          "levelMax": 45,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 35,
+          "levelMax": 35,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 45,
+          "levelMax": 45,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "route-19",
+      "name": "Route 19",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "poliwag",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 60,
+          "levelMin": 45,
+          "levelMax": 45
+        },
+        {
+          "species": "weepinbell",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 46,
+          "levelMax": 48
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 47,
+          "levelMax": 47
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 5,
+          "levelMin": 47,
+          "levelMax": 47
+        },
+        {
+          "species": "politoed",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 50,
+          "levelMax": 50
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 46,
+          "levelMax": 48
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 30,
+          "levelMin": 46,
+          "levelMax": 48
+        },
+        {
+          "species": "quagsire",
+          "methods": [
+            "surf"
+          ],
+          "rate": 50,
+          "levelMin": 46,
+          "levelMax": 46
+        },
+        {
+          "species": "barboach",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "whiscash",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 45,
+          "levelMax": 45
+        },
+        {
+          "species": "drapion",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 46,
+          "levelMax": 48
+        },
+        {
+          "species": "carnivine",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 46,
+          "levelMax": 48
+        },
+        {
+          "species": "carnivine",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 5,
+          "levelMin": 46,
+          "levelMax": 48
+        },
+        {
+          "species": "karrablast",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 47,
+          "levelMax": 47
+        },
+        {
+          "species": "karrablast",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 10,
+          "levelMin": 47,
+          "levelMax": 47
+        },
+        {
+          "species": "shelmet",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 47,
+          "levelMax": 47
+        },
+        {
+          "species": "shelmet",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 10,
+          "levelMin": 47,
+          "levelMax": 47
+        },
+        {
+          "species": "stunfisk",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 20,
+          "levelMin": 47,
+          "levelMax": 48
+        },
+        {
+          "species": "stunfisk",
+          "methods": [
+            "surf"
+          ],
+          "rate": 34,
+          "levelMin": 46,
+          "levelMax": 48
+        },
+        {
+          "species": "sliggoo",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 46,
+          "levelMax": 48
+        },
+        {
+          "species": "sliggoo",
+          "methods": [
+            "rough-terrain"
+          ],
+          "rate": 20,
+          "levelMin": 47,
+          "levelMax": 48
+        },
+        {
+          "species": "sliggoo",
+          "methods": [
+            "surf"
+          ],
+          "rate": 16,
+          "levelMin": 47,
+          "levelMax": 48
+        }
+      ]
+    },
+    {
+      "id": "route-20",
+      "name": "Route 20",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "jigglypuff",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 48,
+          "levelMax": 49
+        },
+        {
+          "species": "jigglypuff",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 50,
+          "levelMax": 50
+        },
+        {
+          "species": "noctowl",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "noctowl",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 50,
+          "levelMax": 50
+        },
+        {
+          "species": "zoroark",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "zoroark",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "gothorita",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 50,
+          "levelMax": 50
+        },
+        {
+          "species": "gothorita",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "amoonguss",
+          "methods": [
+            "walk"
+          ],
+          "rate": 25,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "amoonguss",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 25,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "trevenant",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 50,
+          "levelMax": 50
+        },
+        {
+          "species": "trevenant",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 48,
+          "levelMax": 49
+        }
+      ]
+    },
+    {
+      "id": "pokemon-village",
+      "name": "Pokémon Village",
+      "unlockAfter": null,
+      "tags": [
+        "town"
+      ],
+      "encounters": [
+        {
+          "species": "jigglypuff",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "poliwag",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 30,
+          "levelMax": 30
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "surf"
+          ],
+          "rate": 34,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 40,
+          "levelMax": 40
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 65,
+          "levelMin": 50,
+          "levelMax": 50
+        },
+        {
+          "species": "ditto",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "noctowl",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "surf"
+          ],
+          "rate": 66,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "banette",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 100,
+          "levelMin": 46,
+          "levelMax": 50
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 50,
+          "levelMax": 50,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 40,
+          "levelMax": 40,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "garbodor",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 100,
+          "levelMin": 46,
+          "levelMax": 50
+        },
+        {
+          "species": "zoroark",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "gothorita",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 30,
+          "levelMin": 48,
+          "levelMax": 50
+        },
+        {
+          "species": "amoonguss",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 49,
+          "levelMax": 50
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 40,
+          "levelMax": 40,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 50,
+          "levelMax": 50,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "route-21",
+      "name": "Route 21",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "poliwag",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 30,
+          "levelMax": 30
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 40,
+          "levelMax": 40
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 60,
+          "levelMin": 50,
+          "levelMax": 50
+        },
+        {
+          "species": "scyther",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 50,
+          "levelMax": 52
+        },
+        {
+          "species": "dratini",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 5,
+          "levelMin": 40,
+          "levelMax": 40
+        },
+        {
+          "species": "dragonair",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 50,
+          "levelMax": 50
+        },
+        {
+          "species": "ursaring",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 40,
+          "levelMin": 50,
+          "levelMax": 52
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "surf"
+          ],
+          "rate": 66,
+          "levelMin": 50,
+          "levelMax": 52
+        },
+        {
+          "species": "spinda",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 50,
+          "levelMax": 52
+        },
+        {
+          "species": "altaria",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 50,
+          "levelMax": 51
+        },
+        {
+          "species": "floatzel",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 40,
+          "levelMin": 50,
+          "levelMax": 52
+        },
+        {
+          "species": "floatzel",
+          "methods": [
+            "surf"
+          ],
+          "rate": 34,
+          "levelMin": 50,
+          "levelMax": 52
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 60,
+          "levelMin": 40,
+          "levelMax": 40
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 50,
+          "levelMax": 50
+        }
+      ]
+    },
+    {
+      "id": "route-22",
+      "name": "Route 22",
+      "unlockAfter": null,
+      "tags": [
+        "route"
+      ],
+      "encounters": [
+        {
+          "species": "psyduck",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 6,
+          "levelMax": 6
+        },
+        {
+          "species": "psyduck",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 25,
+          "levelMax": 26
+        },
+        {
+          "species": "psyduck",
+          "methods": [
+            "surf"
+          ],
+          "rate": 95,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "farfetchd",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 7,
+          "levelMax": 7
+        },
+        {
+          "species": "farfetchd",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 26,
+          "levelMax": 26
+        },
+        {
+          "species": "goldeen",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "seaking",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "gyarados",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 60,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "azumarill",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 25,
+          "levelMax": 26
+        },
+        {
+          "species": "azumarill",
+          "methods": [
+            "surf"
+          ],
+          "rate": 5,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "dunsparce",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 7,
+          "levelMax": 7
+        },
+        {
+          "species": "dunsparce",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 26,
+          "levelMax": 26
+        },
+        {
+          "species": "azurill",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 6,
+          "levelMax": 7
+        },
+        {
+          "species": "carvanha",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "sharpedo",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "bidoof",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 6,
+          "levelMax": 6
+        },
+        {
+          "species": "bibarel",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 20,
+          "levelMin": 26,
+          "levelMax": 27
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 6,
+          "levelMax": 7
+        },
+        {
+          "species": "riolu",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 5,
+          "levelMin": 25,
+          "levelMax": 26
+        },
+        {
+          "species": "bunnelby",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 5,
+          "levelMax": 6
+        },
+        {
+          "species": "diggersby",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 27,
+          "levelMax": 27
+        },
+        {
+          "species": "litleo",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 5,
+          "levelMax": 6
+        },
+        {
+          "species": "litleo",
+          "methods": [
+            "flowers"
+          ],
+          "rate": 10,
+          "levelMin": 25,
+          "levelMax": 25
+        }
+      ]
+    },
+    {
+      "id": "victory-road",
+      "name": "Victory Road",
+      "unlockAfter": null,
+      "tags": [
+        "cave"
+      ],
+      "encounters": [
+        {
+          "species": "poliwag",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "surf"
+          ],
+          "rate": 66,
+          "levelMin": 57,
+          "levelMax": 59
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 45,
+          "levelMax": 45
+        },
+        {
+          "species": "poliwhirl",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 65,
+          "levelMin": 55,
+          "levelMax": 55
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 57,
+          "levelMax": 58
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 95,
+          "levelMin": 57,
+          "levelMax": 59
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 45,
+          "levelMin": 57,
+          "levelMax": 57
+        },
+        {
+          "species": "haunter",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 58,
+          "levelMax": 58
+        },
+        {
+          "species": "lickitung",
+          "methods": [
+            "walk"
+          ],
+          "rate": 15,
+          "levelMin": 58,
+          "levelMax": 59
+        },
+        {
+          "species": "ariados",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 33,
+          "levelMin": 58,
+          "levelMax": 59
+        },
+        {
+          "species": "shuckle",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 5,
+          "levelMin": 57,
+          "levelMax": 59
+        },
+        {
+          "species": "floatzel",
+          "methods": [
+            "surf"
+          ],
+          "rate": 34,
+          "levelMin": 57,
+          "levelMax": 59
+        },
+        {
+          "species": "gurdurr",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 57,
+          "levelMax": 59
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 55,
+          "levelMax": 55,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-red-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 45,
+          "levelMax": 45,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "druddigon",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 58,
+          "levelMax": 59
+        },
+        {
+          "species": "zweilous",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 59,
+          "levelMax": 59
+        },
+        {
+          "species": "noibat",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 22,
+          "levelMin": 57,
+          "levelMax": 59
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 45,
+          "levelMax": 45,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "basculin-blue-striped",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 55,
+          "levelMax": 55,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "fearow",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 77,
+          "levelMin": 57,
+          "levelMax": 59
+        },
+        {
+          "species": "skarmory",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 18,
+          "levelMin": 57,
+          "levelMax": 59
+        },
+        {
+          "species": "lombre",
+          "methods": [
+            "surf"
+          ],
+          "rate": 66,
+          "levelMin": 57,
+          "levelMax": 59
+        },
+        {
+          "species": "hydreigon",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 5,
+          "levelMin": 59,
+          "levelMax": 59
+        },
+        {
+          "species": "poliwrath",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 60,
+          "levelMax": 60
+        }
+      ]
+    },
+    {
+      "id": "azure-bay",
+      "name": "Azure Bay",
+      "unlockAfter": null,
+      "tags": [
+        "landmark"
+      ],
+      "encounters": [
+        {
+          "species": "tentacool",
+          "methods": [
+            "surf"
+          ],
+          "rate": 84,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "slowpoke",
+          "methods": [
+            "walk"
+          ],
+          "rate": 40,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "exeggcute",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 26,
+          "levelMax": 26
+        },
+        {
+          "species": "lapras",
+          "methods": [
+            "surf"
+          ],
+          "rate": 1,
+          "levelMin": 27,
+          "levelMax": 27
+        },
+        {
+          "species": "chinchou",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "lanturn",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 5,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "remoraid",
+          "methods": [
+            "good-rod"
+          ],
+          "rate": 65,
+          "levelMin": 25,
+          "levelMax": 25
+        },
+        {
+          "species": "octillery",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 35,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "luvdisc",
+          "methods": [
+            "old-rod"
+          ],
+          "rate": 100,
+          "levelMin": 15,
+          "levelMax": 15
+        },
+        {
+          "species": "chatot",
+          "methods": [
+            "walk"
+          ],
+          "rate": 35,
+          "levelMin": 25,
+          "levelMax": 27
+        },
+        {
+          "species": "mantyke",
+          "methods": [
+            "surf"
+          ],
+          "rate": 15,
+          "levelMin": 27,
+          "levelMax": 27
+        },
+        {
+          "species": "dwebble",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 66,
+          "levelMin": 23,
+          "levelMax": 25
+        },
+        {
+          "species": "alomomola",
+          "methods": [
+            "super-rod"
+          ],
+          "rate": 60,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "inkay",
+          "methods": [
+            "walk"
+          ],
+          "rate": 15,
+          "levelMin": 26,
+          "levelMax": 27
+        },
+        {
+          "species": "binacle",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 34,
+          "levelMin": 23,
+          "levelMax": 25
+        }
+      ]
+    },
+    {
+      "id": "glittering-cave",
+      "name": "Glittering Cave",
+      "unlockAfter": null,
+      "tags": [
+        "cave"
+      ],
+      "encounters": [
+        {
+          "species": "machop",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 15,
+          "levelMax": 17
+        },
+        {
+          "species": "onix",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 17,
+          "levelMax": 17
+        },
+        {
+          "species": "cubone",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 15,
+          "levelMax": 16
+        },
+        {
+          "species": "rhyhorn",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 17,
+          "levelMax": 17
+        },
+        {
+          "species": "kangaskhan",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 17,
+          "levelMax": 17
+        },
+        {
+          "species": "mawile",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 15,
+          "levelMax": 16
+        },
+        {
+          "species": "lunatone",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 17,
+          "levelMax": 17
+        },
+        {
+          "species": "solrock",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 17,
+          "levelMax": 17
+        },
+        {
+          "species": "woobat",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 85,
+          "levelMin": 15,
+          "levelMax": 17
+        },
+        {
+          "species": "ferroseed",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 15,
+          "levelMin": 15,
+          "levelMax": 17
+        },
+        {
+          "species": "onix",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 35,
+          "levelMin": 15,
+          "levelMax": 17
+        },
+        {
+          "species": "dwebble",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 65,
+          "levelMin": 15,
+          "levelMax": 17
+        }
+      ]
+    },
+    {
+      "id": "connecting-cave",
+      "name": "Connecting Cave",
+      "unlockAfter": null,
+      "tags": [
+        "cave"
+      ],
+      "encounters": [
+        {
+          "species": "zubat",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 13,
+          "levelMax": 15
+        },
+        {
+          "species": "whismur",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 13,
+          "levelMax": 15
+        },
+        {
+          "species": "meditite",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 13,
+          "levelMax": 15
+        },
+        {
+          "species": "axew",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 13,
+          "levelMax": 15
+        }
+      ]
+    },
+    {
+      "id": "terminus-cave",
+      "name": "Terminus Cave",
+      "unlockAfter": null,
+      "tags": [
+        "cave"
+      ],
+      "encounters": [
+        {
+          "species": "sandslash",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 45,
+          "levelMax": 46
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 44,
+          "levelMax": 46
+        },
+        {
+          "species": "graveler",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 95,
+          "levelMin": 44,
+          "levelMax": 46,
+          "conditions": {
+            "floor": [
+              "1f",
+              "b1f"
+            ]
+          }
+        },
+        {
+          "species": "ariados",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 80,
+          "levelMin": 44,
+          "levelMax": 46
+        },
+        {
+          "species": "shuckle",
+          "methods": [
+            "rock-smash"
+          ],
+          "rate": 5,
+          "levelMin": 44,
+          "levelMax": 46,
+          "conditions": {
+            "floor": [
+              "1f",
+              "b1f"
+            ]
+          }
+        },
+        {
+          "species": "pupitar",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 45,
+          "levelMax": 46,
+          "conditions": {
+            "version": [
+              "y"
+            ]
+          }
+        },
+        {
+          "species": "lairon",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 45,
+          "levelMax": 46,
+          "conditions": {
+            "version": [
+              "x"
+            ]
+          }
+        },
+        {
+          "species": "durant",
+          "methods": [
+            "walk"
+          ],
+          "rate": 40,
+          "levelMin": 44,
+          "levelMax": 46
+        },
+        {
+          "species": "noibat",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 20,
+          "levelMin": 44,
+          "levelMax": 46
+        }
+      ]
+    },
+    {
+      "id": "lost-hotel",
+      "name": "Lost Hotel",
+      "unlockAfter": null,
+      "tags": [
+        "landmark"
+      ],
+      "encounters": [
+        {
+          "species": "magneton",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 37,
+          "levelMax": 38
+        },
+        {
+          "species": "electrode",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 37,
+          "levelMax": 38
+        },
+        {
+          "species": "rotom",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 75,
+          "levelMin": 38,
+          "levelMax": 38
+        },
+        {
+          "species": "trubbish",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 80,
+          "levelMin": 35,
+          "levelMax": 35
+        },
+        {
+          "species": "garbodor",
+          "methods": [
+            "ambush"
+          ],
+          "rate": 20,
+          "levelMin": 36,
+          "levelMax": 38
+        },
+        {
+          "species": "litwick",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 37,
+          "levelMax": 38
+        },
+        {
+          "species": "pawniard",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 36,
+          "levelMax": 37
+        },
+        {
+          "species": "klefki",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 36,
+          "levelMax": 38
+        }
+      ]
+    }
+  ],
+  "specials": [],
+  "milestones": [],
+  "mechanics": {
+    "heldItems": true,
+    "wildBattles": true,
+    "setModeOption": true,
+    "raids": false,
+    "overworldAggro": false
+  }
+}
