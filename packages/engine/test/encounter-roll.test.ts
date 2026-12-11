@@ -52,12 +52,13 @@ const available = (events: RunEvent[], a: Area = area) =>
   [...new Set(classifyEncounterPool(deriveState(events, ctx), a, ctx).filter((e) => e.available).map((e) => e.slot.species))];
 
 describe('random-encounter-roll', () => {
-  it('is on by default for the open-world games (PLA, Z-A, SV) only, with one reroll', () => {
+  it('is on by default for the overworld-spawn games (PLA, Z-A, SV, SwSh) only, with one reroll', () => {
     expect(buildRuleset('standard', 'pla').rules['random-encounter-roll']).toEqual({ enabled: true, params: { rerolls: 1 } });
     expect(buildRuleset('standard', 'plza').rules['random-encounter-roll']?.enabled).toBe(true);
     expect(buildRuleset('standard', 'sv').rules['random-encounter-roll']).toEqual({ enabled: true, params: { rerolls: 1 } });
     expect(buildRuleset('standard', 'bdsp').rules['random-encounter-roll']).toBeUndefined();
-    expect(buildRuleset('standard', 'swsh').rules['random-encounter-roll']).toBeUndefined();
+    expect(buildRuleset('standard', 'swsh').rules['random-encounter-roll']).toEqual({ enabled: true, params: { rerolls: 1 } });
+    expect(buildRuleset('standard', 'xy').rules['random-encounter-roll']).toBeUndefined();
   });
 
   it('SV: candidates respect version exclusives and need no spawn rates', () => {
@@ -195,5 +196,24 @@ describe('tera-pokemon-count (SV overworld Tera Pokémon)', () => {
     const s = deriveState([ev('run_started', { gameId: 'pla', version: 'legends-arceus', ruleset })], ctx);
     const alphaArea: Area = { ...area, id: 'alpha-test', encounters: [...area.encounters, { species: 'rapidash', methods: ['alpha'] }] };
     expect(encounterRollInfo(s, alphaArea, ctx).candidates).not.toContain('rapidash');
+  });
+});
+
+describe('random-encounter-roll in Sword/Shield', () => {
+  it('never rolls a raid-den-only species', () => {
+    const swArea: Area = {
+      id: 'rolling-fields',
+      name: 'Rolling Fields',
+      unlockAfter: null,
+      tags: ['wild-area'],
+      encounters: [
+        { species: 'bunnelby', methods: ['walk'], rate: 40 },
+        { species: 'wooloo', methods: ['grass'], rate: 30 },
+        { species: 'diglett', methods: ['max-raid'] },
+      ],
+    };
+    const swCtx: EngineContext = { dataset: { ...dataset, gameId: 'swsh', versions: ['sword', 'shield'], areas: [swArea] }, speciesToLine: {} };
+    const s = deriveState([ev('run_started', { gameId: 'swsh', version: 'sword', ruleset: buildRuleset('standard', 'swsh') })], swCtx);
+    expect(encounterRollInfo(s, swArea, swCtx).candidates).toEqual(['bunnelby', 'wooloo']);
   });
 });
