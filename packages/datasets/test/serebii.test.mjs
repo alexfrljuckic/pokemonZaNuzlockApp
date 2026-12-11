@@ -167,8 +167,8 @@ describe('parseSwshTables (Sword/Shield area pages)', () => {
   it('reads section (h3 or h4), version, rate and level per species', () => {
     const html = `<h2>Wild Pok&eacute;mon</h2>` + table([section('Overworld', 'h4'), bar('Pok&eacute;mon Sword', 'lgpika'), ...mons([['skwovet', '819', 50, '3 - 6'], ['meowth', '052-g', 10, '4 - 5']])]);
     expect(parseSwshTables(html)).toEqual([
-      { section: 'Overworld', weather: null, version: 'sword', dexSlug: 'skwovet', sprite: '819', rate: 50, level: [3, 6] },
-      { section: 'Overworld', weather: null, version: 'sword', dexSlug: 'meowth', sprite: '052-g', rate: 10, level: [4, 5] },
+      { section: 'Overworld', weather: null, version: 'sword', dexSlug: 'skwovet', sprite: '819', rate: 50, level: [3, 6], part: 0 },
+      { section: 'Overworld', weather: null, version: 'sword', dexSlug: 'meowth', sprite: '052-g', rate: 10, level: [4, 5], part: 0 },
     ]);
   });
 
@@ -186,6 +186,6 @@ describe('parseSwshTables (Sword/Shield area pages)', () => {
   it('reads every Wild Pokémon section on a page and stops at trainers', () => {
     const wild = (sp) => `<h2>Wild Pok&eacute;mon</h2>` + table([section('Overworld'), bar('Pok&eacute;mon Sword', 'lgpika'), ...mons([[sp, '001', 100, '20 - 22']])]);
     const html = wild('rolycoly') + `<h3>Trainers</h3>` + table([...mons([['trainermon', '002', 100, '30 - 30']])]) + wild('snom');
-    expect(parseSwshTables(html).map((r) => r.dexSlug)).toEqual(['rolycoly', 'snom']);
+    expect(parseSwshTables(html).map((r) => [r.dexSlug, r.part])).toEqual([['rolycoly', 0], ['snom', 1]]);
   });
 });

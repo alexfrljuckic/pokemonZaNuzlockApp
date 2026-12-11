@@ -145,6 +145,80 @@
           "name": "Pecha Berry",
           "shop": true
         }
+      ],
+      "trainers": [
+        {
+          "name": "Sordward",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "golisopod",
+              "level": 62,
+              "moves": [
+                "first-impression",
+                "liquidation",
+                "x-scissor",
+                "sucker-punch"
+              ]
+            },
+            {
+              "species": "doublade",
+              "level": 62,
+              "moves": [
+                "sacred-sword",
+                "iron-head",
+                "night-slash",
+                "shadow-claw"
+              ]
+            },
+            {
+              "species": "bisharp",
+              "level": 62,
+              "moves": [
+                "iron-head",
+                "night-slash",
+                "stone-edge",
+                "swords-dance"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Shielbert",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "bronzong",
+              "level": 62,
+              "moves": [
+                "light-screen",
+                "extrasensory",
+                "gyro-ball",
+                "hypnosis"
+              ]
+            },
+            {
+              "species": "falinks",
+              "level": 62,
+              "moves": [
+                "no-retreat",
+                "first-impression",
+                "close-combat",
+                "megahorn"
+              ]
+            },
+            {
+              "species": "klinklang",
+              "level": 62,
+              "moves": [
+                "gear-grind",
+                "shift-gear",
+                "protect",
+                "wild-charge"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -281,7 +355,7 @@
           ],
           "rate": 15,
           "levelMin": 5,
-          "levelMax": 43
+          "levelMax": 7
         },
         {
           "species": "chewtle",
@@ -299,7 +373,7 @@
           ],
           "rate": 5,
           "levelMin": 5,
-          "levelMax": 43
+          "levelMax": 7
         },
         {
           "species": "zigzagoon-galar",
@@ -308,7 +382,7 @@
           ],
           "rate": 2,
           "levelMin": 5,
-          "levelMax": 43
+          "levelMax": 7
         },
         {
           "species": "blipbug",
@@ -317,7 +391,7 @@
           ],
           "rate": 40,
           "levelMin": 4,
-          "levelMax": 40
+          "levelMax": 6
         },
         {
           "species": "rookidee",
@@ -340,7 +414,7 @@
             ]
           },
           "levelMin": 4,
-          "levelMax": 40
+          "levelMax": 6
         },
         {
           "species": "lotad",
@@ -354,7 +428,7 @@
             ]
           },
           "levelMin": 4,
-          "levelMax": 40
+          "levelMax": 6
         },
         {
           "species": "purrloin",
@@ -363,7 +437,7 @@
           ],
           "rate": 10,
           "levelMin": 4,
-          "levelMax": 40
+          "levelMax": 6
         },
         {
           "species": "hoothoot",
@@ -381,7 +455,7 @@
           ],
           "rate": 80,
           "levelMin": 4,
-          "levelMax": 40
+          "levelMax": 6
         },
         {
           "species": "chewtle",
@@ -390,7 +464,7 @@
           ],
           "rate": 15,
           "levelMin": 4,
-          "levelMax": 40
+          "levelMax": 6
         },
         {
           "species": "arrokuda",
@@ -1368,6 +1442,84 @@
         {
           "name": "Friend Ball (Ball Guy)"
         }
+      ],
+      "trainers": [
+        {
+          "name": "Samuel",
+          "class": "Gym Trainer",
+          "team": [
+            {
+              "species": "gossifleur",
+              "level": 16,
+              "moves": [
+                "leafage",
+                "rapid-spin"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark",
+          "class": "Gym Trainer",
+          "team": [
+            {
+              "species": "budew",
+              "level": 16,
+              "moves": [
+                "absorb",
+                "growth"
+              ]
+            },
+            {
+              "species": "oddish",
+              "level": 17,
+              "moves": [
+                "stun-spore",
+                "absorb",
+                "growth"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Leah",
+          "class": "Gym Trainer",
+          "team": [
+            {
+              "species": "bounsweet",
+              "level": 17,
+              "moves": [
+                "razor-leaf",
+                "rapid-spin"
+              ]
+            },
+            {
+              "species": "oddish",
+              "level": 17,
+              "moves": [
+                "acid",
+                "growth",
+                "poison-powder"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Piers",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "obstagoon",
+              "level": 62,
+              "moves": [
+                "cross-chop",
+                "snarl",
+                "throat-chop",
+                "shadow-claw"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -1659,6 +1811,38 @@
             {
               "species": "croagunk",
               "level": 19
+            }
+          ]
+        },
+        {
+          "name": "Gillian",
+          "class": "Reporter",
+          "team": [
+            {
+              "species": "helioptile",
+              "level": 18,
+              "moves": [
+                "charge",
+                "quick-attack",
+                "thunder-shock",
+                "mud-slap"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cam",
+          "class": "Cameraman",
+          "team": [
+            {
+              "species": "klink",
+              "level": 18,
+              "moves": [
+                "charge-beam",
+                "metal-sound",
+                "bind",
+                "charge"
+              ]
             }
           ]
         }
@@ -2197,6 +2381,38 @@
             {
               "species": "sudowoodo",
               "level": 31
+            }
+          ]
+        },
+        {
+          "name": "Iwan",
+          "class": "Doctor",
+          "team": [
+            {
+              "species": "pawniard",
+              "level": 31,
+              "moves": [
+                "metal-claw",
+                "torment",
+                "fury-cutter",
+                "metal-sound"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Evelyn",
+          "class": "Doctor",
+          "team": [
+            {
+              "species": "togetic",
+              "level": 31,
+              "moves": [
+                "fairy-wind",
+                "yawn",
+                "ancient-power",
+                "life-dew"
+              ]
             }
           ]
         }
@@ -2891,6 +3107,56 @@
               "level": 37
             }
           ]
+        },
+        {
+          "name": "Jordan",
+          "class": "Office Worker",
+          "team": [
+            {
+              "species": "excadrill",
+              "level": 36,
+              "moves": [
+                "metal-claw",
+                "rock-slide",
+                "dig"
+              ]
+            },
+            {
+              "species": "lucario",
+              "level": 37,
+              "moves": [
+                "metal-claw",
+                "power-up-punch",
+                "detect",
+                "counter"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Alison",
+          "class": "Office Worker",
+          "team": [
+            {
+              "species": "hippowdon",
+              "level": 36,
+              "moves": [
+                "yawn",
+                "sand-tomb",
+                "crunch"
+              ]
+            },
+            {
+              "species": "perrserker",
+              "level": 37,
+              "moves": [
+                "taunt",
+                "swagger",
+                "fake-out",
+                "fury-swipes"
+              ]
+            }
+          ]
         }
       ],
       "items": [
@@ -3199,6 +3465,37 @@
               "level": 33
             }
           ]
+        },
+        {
+          "name": "Robert",
+          "class": "Rail Staff",
+          "team": [
+            {
+              "species": "ninetales",
+              "level": 34,
+              "moves": [
+                "quick-attack",
+                "incinerate",
+                "nasty-plot"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Jacqueline",
+          "class": "Beauty",
+          "team": [
+            {
+              "species": "kirlia",
+              "level": 34,
+              "moves": [
+                "calm-mind",
+                "life-dew",
+                "psybeam",
+                "disarming-voice"
+              ]
+            }
+          ]
         }
       ],
       "items": [
@@ -3253,7 +3550,7 @@
             "walk"
           ],
           "rate": 35,
-          "levelMin": 40,
+          "levelMin": 41,
           "levelMax": 44
         },
         {
@@ -3271,7 +3568,7 @@
             "walk"
           ],
           "rate": 5,
-          "levelMin": 40,
+          "levelMin": 41,
           "levelMax": 44
         },
         {
@@ -3290,7 +3587,7 @@
           ],
           "rate": 40,
           "levelMin": 38,
-          "levelMax": 43
+          "levelMax": 42
         },
         {
           "species": "octillery",
@@ -3317,7 +3614,7 @@
           ],
           "rate": 5,
           "levelMin": 38,
-          "levelMax": 43
+          "levelMax": 42
         },
         {
           "species": "pelipper",
@@ -3423,6 +3720,214 @@
             {
               "species": "maractus",
               "level": 41
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Yell",
+          "team": [
+            {
+              "species": "linoone-galar",
+              "level": 39,
+              "moves": [
+                "hone-claws",
+                "night-slash",
+                "counter"
+              ]
+            },
+            {
+              "species": "pangoro",
+              "level": 40,
+              "moves": [
+                "crunch",
+                "bullet-punch",
+                "taunt"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Marina",
+          "class": "Fisher",
+          "team": [
+            {
+              "species": "qwilfish",
+              "level": 39,
+              "moves": [
+                "poison-jab",
+                "pin-missile"
+              ]
+            },
+            {
+              "species": "pyukumuku",
+              "level": 40,
+              "moves": [
+                "taunt",
+                "counter",
+                "harden"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Jacob",
+          "class": "Swimmer",
+          "team": [
+            {
+              "species": "cloyster",
+              "level": 39,
+              "moves": [
+                "icicle-spear",
+                "protect",
+                "supersonic",
+                "whirlpool"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Logan",
+          "class": "Swimmer",
+          "team": [
+            {
+              "species": "wishiwashi-solo",
+              "level": 40,
+              "moves": [
+                "uproar",
+                "dive",
+                "aqua-tail"
+              ]
+            },
+            {
+              "species": "wailord",
+              "level": 40,
+              "moves": [
+                "body-slam",
+                "heavy-slam",
+                "whirlpool"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Carter",
+          "class": "Black Belt",
+          "team": [
+            {
+              "species": "grapploct",
+              "level": 41,
+              "moves": [
+                "bind",
+                "reversal",
+                "taunt",
+                "brick-break"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Scarlett",
+          "class": "Swimmer",
+          "team": [
+            {
+              "species": "remoraid",
+              "level": 39,
+              "moves": [
+                "bubble-beam",
+                "aurora-beam",
+                "lock-on"
+              ]
+            },
+            {
+              "species": "octillery",
+              "level": 40,
+              "moves": [
+                "aurora-beam",
+                "psybeam",
+                "focus-energy",
+                "bubble-beam"
+              ]
+            },
+            {
+              "species": "mantine",
+              "level": 40,
+              "moves": [
+                "aqua-ring",
+                "air-slash",
+                "bounce"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Layla",
+          "class": "Swimmer",
+          "team": [
+            {
+              "species": "toxapex",
+              "level": 39,
+              "moves": [
+                "baneful-bunker",
+                "liquidation",
+                "venoshock"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Reece",
+          "class": "Black Belt",
+          "team": [
+            {
+              "species": "sawk",
+              "level": 41,
+              "moves": [
+                "counter",
+                "brick-break",
+                "bulk-up",
+                "low-sweep"
+              ]
+            },
+            {
+              "species": "throh",
+              "level": 41,
+              "moves": [
+                "vital-throw",
+                "storm-throw",
+                "bulk-up",
+                "revenge"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Owen",
+          "class": "Musician",
+          "team": [
+            {
+              "species": "toxtricity",
+              "level": 41,
+              "moves": [
+                "venoshock",
+                "toxic",
+                "shock-wave"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Andrea",
+          "class": "Dancer",
+          "team": [
+            {
+              "species": "maractus",
+              "level": 41,
+              "moves": [
+                "giga-drain",
+                "ingrain",
+                "sweet-scent"
+              ]
             }
           ]
         }
@@ -4025,6 +4530,58 @@
               "level": 47
             }
           ]
+        },
+        {
+          "name": "Gillian",
+          "class": "Reporter",
+          "team": [
+            {
+              "species": "heliolisk",
+              "level": 46,
+              "moves": [
+                "parabolic-charge",
+                "thunder",
+                "mud-slap",
+                "eerie-impulse"
+              ]
+            },
+            {
+              "species": "noivern",
+              "level": 47,
+              "moves": [
+                "hurricane",
+                "tailwind",
+                "dragon-pulse",
+                "super-fang"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cam",
+          "class": "Cameraman",
+          "team": [
+            {
+              "species": "klinklang",
+              "level": 46,
+              "moves": [
+                "shift-gear",
+                "gear-grind",
+                "zap-cannon",
+                "screech"
+              ]
+            },
+            {
+              "species": "togedemaru",
+              "level": 47,
+              "moves": [
+                "nuzzle",
+                "fell-stinger",
+                "pin-missile",
+                "zing-zap"
+              ]
+            }
+          ]
         }
       ],
       "items": [
@@ -4490,6 +5047,142 @@
         },
         {
           "name": "Dream Ball (Ball Guy)"
+        }
+      ],
+      "trainers": [
+        {
+          "name": "Richard",
+          "class": "Café Master",
+          "team": [
+            {
+              "species": "slurpuff",
+              "level": 47,
+              "moves": [
+                "dazzling-gleam",
+                "flamethrower",
+                "helping-hand",
+                "thunderbolt"
+              ]
+            },
+            {
+              "species": "alcremie",
+              "level": 47,
+              "moves": [
+                "dazzling-gleam",
+                "recover",
+                "psychic",
+                "magical-leaf"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Isaac",
+          "class": "League Staff",
+          "team": [
+            {
+              "species": "rotom",
+              "level": 34,
+              "moves": [
+                "leaf-storm",
+                "volt-switch",
+                "will-o-wisp",
+                "light-screen"
+              ]
+            },
+            {
+              "species": "rotom",
+              "level": 34,
+              "moves": [
+                "hydro-pump",
+                "volt-switch",
+                "will-o-wisp",
+                "hex"
+              ]
+            },
+            {
+              "species": "rotom",
+              "level": 34,
+              "moves": [
+                "overheat",
+                "volt-switch",
+                "will-o-wisp",
+                "hex"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Eric",
+          "class": "Macro Cosmos's",
+          "team": [
+            {
+              "species": "meowth-galar",
+              "level": 47,
+              "moves": [
+                "slash",
+                "assurance",
+                "play-rough"
+              ]
+            },
+            {
+              "species": "durant",
+              "level": 47,
+              "moves": [
+                "iron-head",
+                "crunch",
+                "x-scissor"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Eric",
+          "class": "Macro Cosmos's",
+          "team": [
+            {
+              "species": "mawile",
+              "level": 47,
+              "moves": [
+                "iron-head",
+                "crunch"
+              ]
+            },
+            {
+              "species": "excadrill",
+              "level": 47,
+              "moves": [
+                "metal-claw",
+                "crush-claw",
+                "rock-slide"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Eric",
+          "class": "Macro Cosmos's",
+          "team": [
+            {
+              "species": "ferroseed",
+              "level": 47,
+              "moves": [
+                "iron-head",
+                "flash-cannon",
+                "pin-missile"
+              ]
+            },
+            {
+              "species": "steelix",
+              "level": 47,
+              "moves": [
+                "slam",
+                "dragon-breath",
+                "rock-slide",
+                "crunch"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5410,7 +6103,7 @@
           ],
           "rate": 4,
           "levelMin": 28,
-          "levelMax": 47
+          "levelMax": 30
         },
         {
           "species": "koffing",
@@ -5418,7 +6111,7 @@
             "grass"
           ],
           "rate": 30,
-          "levelMin": 26,
+          "levelMin": 27,
           "levelMax": 29
         },
         {
@@ -5717,7 +6410,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 47
+          "levelMax": 30
         },
         {
           "species": "natu",
@@ -6163,7 +6856,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 47
+          "levelMax": 30
         },
         {
           "species": "natu",
@@ -6191,7 +6884,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 47
+          "levelMax": 30
         },
         {
           "species": "swinub",
@@ -6303,7 +6996,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 47
+          "levelMax": 30
         },
         {
           "species": "natu",
@@ -6415,7 +7108,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 47
+          "levelMax": 30
         },
         {
           "species": "tranquill",
@@ -6705,7 +7398,7 @@
           ],
           "rate": 5,
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "minccino",
@@ -6740,7 +7433,7 @@
             "grass"
           ],
           "rate": 20,
-          "levelMin": 26,
+          "levelMin": 27,
           "levelMax": 29
         },
         {
@@ -6803,7 +7496,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "gloom",
@@ -6816,7 +7509,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "noctowl",
@@ -7290,7 +7983,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "sneasel",
@@ -7303,7 +7996,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "linoone-galar",
@@ -7450,7 +8143,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "vanillite",
@@ -7463,7 +8156,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "linoone-galar",
@@ -7489,7 +8182,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "minccino",
@@ -7636,7 +8329,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "noctowl",
@@ -7809,7 +8502,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "minccino",
@@ -7949,7 +8642,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "clefairy",
@@ -7962,7 +8655,7 @@
             ]
           },
           "levelMin": 28,
-          "levelMax": 32
+          "levelMax": 30
         },
         {
           "species": "noctowl",
@@ -11194,7 +11887,7 @@
             "walk"
           ],
           "rate": 30,
-          "levelMin": 8,
+          "levelMin": 12,
           "levelMax": 15
         }
       ]
@@ -12429,6 +13122,45 @@
           "levelMin": 21,
           "levelMax": 24
         }
+      ],
+      "trainers": [
+        {
+          "name": "Caroline",
+          "class": "Madame",
+          "team": [
+            {
+              "species": "yamper",
+              "level": 22,
+              "moves": [
+                "roar",
+                "spark"
+              ]
+            },
+            {
+              "species": "swoobat",
+              "level": 24,
+              "moves": [
+                "air-cutter",
+                "confusion"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Raymond",
+          "class": "Police Officer",
+          "team": [
+            {
+              "species": "growlithe",
+              "level": 23,
+              "moves": [
+                "leer",
+                "bite",
+                "flame-wheel"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -12476,6 +13208,22 @@
             {
               "species": "chewtle",
               "level": 21
+            }
+          ]
+        },
+        {
+          "name": "Piers",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "obstagoon",
+              "level": 62,
+              "moves": [
+                "cross-chop",
+                "snarl",
+                "throat-chop",
+                "shadow-claw"
+              ]
             }
           ]
         }
@@ -12689,6 +13437,157 @@
             {
               "species": "nickit",
               "level": 9
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Yell",
+          "team": [
+            {
+              "species": "zigzagoon-galar",
+              "level": 9,
+              "moves": [
+                "tackle",
+                "lick"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Yell",
+          "team": [
+            {
+              "species": "nickit",
+              "level": 9,
+              "moves": [
+                "quick-attack",
+                "tail-whip"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Dwight",
+          "class": "Café Master",
+          "team": [
+            {
+              "species": "combee",
+              "level": 10,
+              "moves": [
+                "sweet-scent",
+                "gust",
+                "struggle-bug",
+                "bug-bite"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Dwight",
+          "class": "Café Master",
+          "team": [
+            {
+              "species": "swirlix",
+              "level": 24,
+              "moves": [
+                "cotton-spore",
+                "fairy-wind",
+                "round",
+                "play-nice"
+              ]
+            },
+            {
+              "species": "milcery",
+              "level": 24,
+              "moves": [
+                "attract",
+                "sweet-kiss",
+                "sweet-scent",
+                "draining-kiss"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Darren",
+          "class": "Gym Trainer",
+          "team": [
+            {
+              "species": "rolycoly",
+              "level": 24,
+              "moves": [
+                "tackle",
+                "rapid-spin",
+                "smack-down"
+              ]
+            },
+            {
+              "species": "growlithe",
+              "level": 24,
+              "moves": [
+                "bite",
+                "flame-wheel",
+                "ember"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chaka",
+          "class": "Gym Trainer",
+          "team": [
+            {
+              "species": "sizzlipede",
+              "level": 24,
+              "moves": [
+                "smokescreen",
+                "wrap",
+                "bite",
+                "fire-spin"
+              ]
+            },
+            {
+              "species": "salandit",
+              "level": 24,
+              "moves": [
+                "poison-fang",
+                "ember",
+                "will-o-wisp",
+                "scratch"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Elle",
+          "class": "Gym Trainer",
+          "team": [
+            {
+              "species": "salandit",
+              "level": 24,
+              "moves": [
+                "fake-out",
+                "sand-attack",
+                "will-o-wisp"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Piers",
+          "class": "Pokémon Trainer",
+          "team": [
+            {
+              "species": "obstagoon",
+              "level": 62,
+              "moves": [
+                "cross-chop",
+                "snarl",
+                "throat-chop",
+                "shadow-claw"
+              ]
             }
           ]
         }
@@ -12975,6 +13874,39 @@
               "shield"
             ]
           }
+        },
+        {
+          "name": "Clive",
+          "class": "Gym Trainer",
+          "team": [
+            {
+              "species": "pumpkaboo",
+              "level": 31,
+              "moves": [
+                "trick-or-treat",
+                "bullet-seed",
+                "shadow-sneak"
+              ]
+            },
+            {
+              "species": "phantump",
+              "level": 31,
+              "moves": [
+                "horn-leech",
+                "growth",
+                "hex"
+              ]
+            },
+            {
+              "species": "pumpkaboo",
+              "level": 31,
+              "moves": [
+                "confuse-ray",
+                "bullet-seed",
+                "scary-face"
+              ]
+            }
+          ]
         }
       ],
       "items": [
@@ -13398,6 +14330,72 @@
               "shield"
             ]
           }
+        },
+        {
+          "name": "Morimoto",
+          "class": "GAME FREAK's",
+          "team": [
+            {
+              "species": "cursola",
+              "level": 65,
+              "moves": [
+                "disable",
+                "strength-sap",
+                "shadow-ball",
+                "mirror-coat"
+              ]
+            },
+            {
+              "species": "grapploct",
+              "level": 65,
+              "moves": [
+                "octolock",
+                "detect",
+                "dig",
+                "body-slam"
+              ]
+            },
+            {
+              "species": "stonjourner",
+              "level": 65,
+              "moves": [
+                "stealth-rock",
+                "stone-edge",
+                "heavy-slam",
+                "rest"
+              ]
+            },
+            {
+              "species": "dragapult",
+              "level": 65,
+              "moves": [
+                "dragon-darts",
+                "thunder-wave",
+                "shadow-ball",
+                "protect"
+              ]
+            },
+            {
+              "species": "coalossal",
+              "level": 65,
+              "moves": [
+                "tar-shot",
+                "body-press",
+                "flare-blitz",
+                "stone-edge"
+              ]
+            },
+            {
+              "species": "snorlax",
+              "level": 65,
+              "moves": [
+                "high-horsepower",
+                "superpower",
+                "giga-impact",
+                "gunk-shot"
+              ]
+            }
+          ]
         }
       ],
       "items": [
@@ -13628,6 +14626,38 @@
               "level": 43
             }
           ]
+        },
+        {
+          "name": "Grunt",
+          "class": "Team Yell",
+          "team": [
+            {
+              "species": "liepard",
+              "level": 43,
+              "moves": [
+                "hone-claws",
+                "slash",
+                "taunt",
+                "assurance"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Joshua",
+          "class": "Gym Trainer",
+          "team": [
+            {
+              "species": "drapion",
+              "level": 43,
+              "moves": [
+                "poison-fang",
+                "venoshock",
+                "toxic-spikes",
+                "bug-bite"
+              ]
+            }
+          ]
         }
       ],
       "items": [
@@ -13776,6 +14806,32 @@
             {
               "species": "hakamo-o",
               "level": 45
+            }
+          ]
+        },
+        {
+          "name": "Bernard",
+          "class": "Café Master",
+          "team": [
+            {
+              "species": "slurpuff",
+              "level": 37,
+              "moves": [
+                "play-rough",
+                "round",
+                "helping-hand",
+                "energy-ball"
+              ]
+            },
+            {
+              "species": "alcremie",
+              "level": 37,
+              "moves": [
+                "dazzling-gleam",
+                "round",
+                "attract",
+                "magical-leaf"
+              ]
             }
           ]
         }
@@ -15329,7 +16385,7 @@
             ]
           },
           "levelMin": 10,
-          "levelMax": 21
+          "levelMax": 15
         },
         {
           "species": "jangmo-o",
@@ -15389,7 +16445,7 @@
             ]
           },
           "levelMin": 10,
-          "levelMax": 21
+          "levelMax": 15
         },
         {
           "species": "scraggy",
@@ -16157,7 +17213,7 @@
               "overcast"
             ]
           },
-          "levelMin": 10,
+          "levelMin": 19,
           "levelMax": 24
         },
         {
@@ -16216,7 +17272,7 @@
               "sandstorm"
             ]
           },
-          "levelMin": 10,
+          "levelMin": 19,
           "levelMax": 24
         },
         {
@@ -22297,24 +23353,6 @@
           "ability": "fluffy"
         },
         {
-          "species": "grookey",
-          "level": 5,
-          "moves": [
-            "scratch",
-            "growl"
-          ],
-          "ability": "overgrow"
-        },
-        {
-          "species": "scorbunny",
-          "level": 5,
-          "moves": [
-            "tackle",
-            "growl"
-          ],
-          "ability": "blaze"
-        },
-        {
           "species": "sobble",
           "level": 5,
           "moves": [
@@ -22322,6 +23360,506 @@
             "growl"
           ],
           "ability": "torrent"
+        }
+      ],
+      "rosterByStarter": {
+        "grookey": [
+          {
+            "species": "wooloo",
+            "level": 3,
+            "moves": [
+              "tackle"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "sobble",
+            "level": 5,
+            "moves": [
+              "pound",
+              "growl"
+            ],
+            "ability": "torrent"
+          }
+        ],
+        "scorbunny": [
+          {
+            "species": "wooloo",
+            "level": 3,
+            "moves": [
+              "tackle"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "grookey",
+            "level": 5,
+            "moves": [
+              "scratch",
+              "growl"
+            ],
+            "ability": "overgrow"
+          }
+        ],
+        "sobble": [
+          {
+            "species": "wooloo",
+            "level": 3,
+            "moves": [
+              "tackle"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "scorbunny",
+            "level": 5,
+            "moves": [
+              "tackle",
+              "growl"
+            ],
+            "ability": "blaze"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rival-hop-route-2",
+      "name": "Hop (Route 2)",
+      "type": "rival",
+      "order": 6,
+      "aceLevel": 8,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "wooloo",
+          "level": 6,
+          "moves": [
+            "tackle",
+            "growl"
+          ],
+          "ability": "fluffy"
+        },
+        {
+          "species": "rookidee",
+          "level": 5,
+          "moves": [
+            "leer",
+            "peck"
+          ],
+          "ability": "keen-eye"
+        },
+        {
+          "species": "sobble",
+          "level": 8,
+          "moves": [
+            "pound",
+            "growl",
+            "water-gun"
+          ],
+          "ability": "torrent"
+        }
+      ],
+      "rosterByStarter": {
+        "grookey": [
+          {
+            "species": "wooloo",
+            "level": 6,
+            "moves": [
+              "tackle",
+              "growl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "rookidee",
+            "level": 5,
+            "moves": [
+              "leer",
+              "peck"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "sobble",
+            "level": 8,
+            "moves": [
+              "pound",
+              "growl",
+              "water-gun"
+            ],
+            "ability": "torrent"
+          }
+        ],
+        "scorbunny": [
+          {
+            "species": "wooloo",
+            "level": 6,
+            "moves": [
+              "tackle",
+              "growl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "rookidee",
+            "level": 5,
+            "moves": [
+              "leer",
+              "peck"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "grookey",
+            "level": 8,
+            "moves": [
+              "scratch",
+              "growl",
+              "branch-poke"
+            ],
+            "ability": "overgrow"
+          }
+        ],
+        "sobble": [
+          {
+            "species": "wooloo",
+            "level": 6,
+            "moves": [
+              "tackle",
+              "growl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "rookidee",
+            "level": 5,
+            "moves": [
+              "leer",
+              "peck"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "scorbunny",
+            "level": 8,
+            "moves": [
+              "tackle",
+              "growl",
+              "ember"
+            ],
+            "ability": "blaze"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rival-hop-motostoke-1",
+      "name": "Hop (Motostoke)",
+      "type": "rival",
+      "order": 7,
+      "aceLevel": 12,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "wooloo",
+          "level": 10,
+          "moves": [
+            "tackle",
+            "growl",
+            "defense-curl"
+          ],
+          "ability": "fluffy"
+        },
+        {
+          "species": "rookidee",
+          "level": 11,
+          "moves": [
+            "peck",
+            "leer"
+          ],
+          "ability": "keen-eye"
+        },
+        {
+          "species": "sobble",
+          "level": 12,
+          "moves": [
+            "pound",
+            "growl",
+            "water-gun",
+            "bind"
+          ],
+          "ability": "torrent"
+        }
+      ],
+      "rosterByStarter": {
+        "grookey": [
+          {
+            "species": "wooloo",
+            "level": 10,
+            "moves": [
+              "tackle",
+              "growl",
+              "defense-curl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "rookidee",
+            "level": 11,
+            "moves": [
+              "peck",
+              "leer"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "sobble",
+            "level": 12,
+            "moves": [
+              "pound",
+              "growl",
+              "water-gun",
+              "bind"
+            ],
+            "ability": "torrent"
+          }
+        ],
+        "scorbunny": [
+          {
+            "species": "wooloo",
+            "level": 10,
+            "moves": [
+              "tackle",
+              "growl",
+              "defense-curl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "rookidee",
+            "level": 11,
+            "moves": [
+              "peck",
+              "leer"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "grookey",
+            "level": 12,
+            "moves": [
+              "scratch",
+              "growl",
+              "branch-poke",
+              "taunt"
+            ],
+            "ability": "overgrow"
+          }
+        ],
+        "sobble": [
+          {
+            "species": "wooloo",
+            "level": 10,
+            "moves": [
+              "tackle",
+              "growl",
+              "defense-curl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "rookidee",
+            "level": 11,
+            "moves": [
+              "peck",
+              "leer"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "scorbunny",
+            "level": 12,
+            "moves": [
+              "tackle",
+              "growl",
+              "ember",
+              "quick-attack"
+            ],
+            "ability": "blaze"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rival-hop-motostoke-2",
+      "name": "Hop (Motostoke, second battle)",
+      "type": "rival",
+      "order": 8,
+      "aceLevel": 14,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "wooloo",
+          "level": 11,
+          "moves": [
+            "tackle",
+            "growl"
+          ],
+          "ability": "fluffy"
+        },
+        {
+          "species": "rookidee",
+          "level": 12,
+          "moves": [
+            "peck",
+            "leer"
+          ],
+          "ability": "keen-eye"
+        },
+        {
+          "species": "sobble",
+          "level": 14,
+          "moves": [
+            "pound",
+            "growl",
+            "water-gun",
+            "bind"
+          ],
+          "ability": "torrent"
+        }
+      ],
+      "rosterByStarter": {
+        "grookey": [
+          {
+            "species": "wooloo",
+            "level": 11,
+            "moves": [
+              "tackle",
+              "growl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "rookidee",
+            "level": 12,
+            "moves": [
+              "peck",
+              "leer"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "sobble",
+            "level": 14,
+            "moves": [
+              "pound",
+              "growl",
+              "water-gun",
+              "bind"
+            ],
+            "ability": "torrent"
+          }
+        ],
+        "scorbunny": [
+          {
+            "species": "wooloo",
+            "level": 11,
+            "moves": [
+              "tackle",
+              "growl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "rookidee",
+            "level": 12,
+            "moves": [
+              "peck",
+              "leer"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "grookey",
+            "level": 14,
+            "moves": [
+              "scratch",
+              "growl",
+              "branch-poke",
+              "taunt"
+            ],
+            "ability": "overgrow"
+          }
+        ],
+        "sobble": [
+          {
+            "species": "wooloo",
+            "level": 11,
+            "moves": [
+              "tackle",
+              "growl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "rookidee",
+            "level": 12,
+            "moves": [
+              "peck",
+              "leer"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "scorbunny",
+            "level": 14,
+            "moves": [
+              "tackle",
+              "growl",
+              "ember",
+              "quick-attack"
+            ],
+            "ability": "blaze"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rival-bede-galar-mine",
+      "name": "Bede (Galar Mine)",
+      "type": "rival",
+      "order": 9,
+      "aceLevel": 16,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "solosis",
+          "level": 13,
+          "moves": [
+            "endeavor",
+            "confusion"
+          ],
+          "ability": "overcoat"
+        },
+        {
+          "species": "gothita",
+          "level": 15,
+          "moves": [
+            "psybeam",
+            "tickle",
+            "pound"
+          ],
+          "ability": "frisk"
+        },
+        {
+          "species": "hatenna",
+          "level": 16,
+          "moves": [
+            "confusion",
+            "round",
+            "disarming-voice"
+          ],
+          "ability": "healer"
         }
       ]
     },
@@ -22353,6 +23891,354 @@
           "ability": "regenerator"
         }
       ]
+    },
+    {
+      "id": "rival-hop-route-5",
+      "name": "Hop (Route 5)",
+      "type": "rival",
+      "order": 15,
+      "aceLevel": 21,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "wooloo",
+          "level": 18,
+          "moves": [
+            "tackle",
+            "growl",
+            "defense-curl",
+            "double-kick"
+          ],
+          "ability": "fluffy"
+        },
+        {
+          "species": "corvisquire",
+          "level": 19,
+          "moves": [
+            "leer",
+            "peck",
+            "fury-attack",
+            "pluck"
+          ],
+          "ability": "keen-eye"
+        },
+        {
+          "species": "drizzile",
+          "level": 21,
+          "moves": [
+            "round",
+            "growl",
+            "water-pulse",
+            "bind"
+          ],
+          "ability": "torrent"
+        }
+      ],
+      "rosterByStarter": {
+        "grookey": [
+          {
+            "species": "wooloo",
+            "level": 18,
+            "moves": [
+              "tackle",
+              "growl",
+              "defense-curl",
+              "double-kick"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "corvisquire",
+            "level": 19,
+            "moves": [
+              "leer",
+              "peck",
+              "fury-attack",
+              "pluck"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "drizzile",
+            "level": 21,
+            "moves": [
+              "round",
+              "growl",
+              "water-pulse",
+              "bind"
+            ],
+            "ability": "torrent"
+          }
+        ],
+        "scorbunny": [
+          {
+            "species": "wooloo",
+            "level": 18,
+            "moves": [
+              "tackle",
+              "growl",
+              "defense-curl",
+              "double-kick"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "corvisquire",
+            "level": 19,
+            "moves": [
+              "leer",
+              "peck",
+              "fury-attack",
+              "pluck"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "thwackey",
+            "level": 21,
+            "moves": [
+              "round",
+              "razor-leaf",
+              "double-hit",
+              "screech"
+            ],
+            "ability": "overgrow"
+          }
+        ],
+        "sobble": [
+          {
+            "species": "wooloo",
+            "level": 18,
+            "moves": [
+              "tackle",
+              "growl",
+              "defense-curl",
+              "double-kick"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "corvisquire",
+            "level": 19,
+            "moves": [
+              "leer",
+              "peck",
+              "fury-attack",
+              "pluck"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "raboot",
+            "level": 21,
+            "moves": [
+              "round",
+              "growl",
+              "double-kick",
+              "flame-charge"
+            ],
+            "ability": "blaze"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rival-bede-galar-mine-2",
+      "name": "Bede (Galar Mine No. 2)",
+      "type": "rival",
+      "order": 16,
+      "aceLevel": 23,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "solosis",
+          "level": 21,
+          "moves": [
+            "psyshock",
+            "psybeam",
+            "endeavor"
+          ],
+          "ability": "overcoat"
+        },
+        {
+          "species": "gothita",
+          "level": 22,
+          "moves": [
+            "psyshock",
+            "rock-tomb",
+            "psybeam"
+          ],
+          "ability": "frisk"
+        },
+        {
+          "species": "ponyta-galar",
+          "level": 22,
+          "moves": [
+            "confusion",
+            "fairy-wind"
+          ],
+          "ability": "run-away"
+        },
+        {
+          "species": "hatenna",
+          "level": 23,
+          "moves": [
+            "psybeam",
+            "disarming-voice"
+          ],
+          "ability": "healer"
+        }
+      ]
+    },
+    {
+      "id": "rival-hop-galar-mine-2",
+      "name": "Hop (Galar Mine No. 2)",
+      "type": "rival",
+      "order": 17,
+      "aceLevel": 24,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "wooloo",
+          "level": 22,
+          "moves": [
+            "tackle",
+            "growl",
+            "defense-curl",
+            "double-kick"
+          ],
+          "ability": "fluffy"
+        },
+        {
+          "species": "corvisquire",
+          "level": 21,
+          "moves": [
+            "pluck",
+            "fury-attack",
+            "leer",
+            "peck"
+          ],
+          "ability": "keen-eye"
+        },
+        {
+          "species": "drizzile",
+          "level": 24,
+          "moves": [
+            "sucker-punch",
+            "tearful-look",
+            "bind",
+            "water-pulse"
+          ],
+          "ability": "torrent"
+        }
+      ],
+      "rosterByStarter": {
+        "grookey": [
+          {
+            "species": "wooloo",
+            "level": 22,
+            "moves": [
+              "tackle",
+              "growl",
+              "defense-curl",
+              "double-kick"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "corvisquire",
+            "level": 21,
+            "moves": [
+              "pluck",
+              "fury-attack",
+              "leer",
+              "peck"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "drizzile",
+            "level": 24,
+            "moves": [
+              "sucker-punch",
+              "tearful-look",
+              "bind",
+              "water-pulse"
+            ],
+            "ability": "torrent"
+          }
+        ],
+        "scorbunny": [
+          {
+            "species": "wooloo",
+            "level": 22,
+            "moves": [
+              "tackle",
+              "growl",
+              "defense-curl",
+              "double-kick"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "corvisquire",
+            "level": 21,
+            "moves": [
+              "pluck",
+              "fury-attack",
+              "leer",
+              "peck"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "thwackey",
+            "level": 24,
+            "moves": [
+              "double-hit",
+              "razor-leaf",
+              "screech",
+              "taunt"
+            ],
+            "ability": "overgrow"
+          }
+        ],
+        "sobble": [
+          {
+            "species": "wooloo",
+            "level": 22,
+            "moves": [
+              "tackle",
+              "growl",
+              "defense-curl",
+              "double-kick"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "corvisquire",
+            "level": 21,
+            "moves": [
+              "pluck",
+              "fury-attack",
+              "leer",
+              "peck"
+            ],
+            "ability": "keen-eye"
+          },
+          {
+            "species": "raboot",
+            "level": 24,
+            "moves": [
+              "flame-charge",
+              "double-kick",
+              "quick-attack",
+              "ember"
+            ],
+            "ability": "blaze"
+          }
+        ]
+      }
     },
     {
       "id": "gym-2-nessa",
@@ -22397,6 +24283,47 @@
       ]
     },
     {
+      "id": "rival-marnie-motostoke",
+      "name": "Marnie (Motostoke)",
+      "type": "rival",
+      "order": 25,
+      "aceLevel": 26,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "croagunk",
+          "level": 24,
+          "moves": [
+            "poison-sting",
+            "venoshock",
+            "revenge",
+            "sucker-punch"
+          ],
+          "ability": "anticipation"
+        },
+        {
+          "species": "scraggy",
+          "level": 24,
+          "moves": [
+            "beat-up",
+            "headbutt",
+            "low-kick"
+          ],
+          "ability": "shed-skin"
+        },
+        {
+          "species": "morpeko-full-belly",
+          "level": 26,
+          "moves": [
+            "bite",
+            "quick-attack",
+            "thunder-shock"
+          ],
+          "ability": "hunger-switch"
+        }
+      ]
+    },
+    {
       "id": "gym-3-kabu",
       "name": "Kabu (Motostoke Gym)",
       "type": "gym",
@@ -22435,6 +24362,242 @@
             "smokescreen"
           ],
           "ability": "flash-fire"
+        }
+      ]
+    },
+    {
+      "id": "rival-hop-stow-on-side",
+      "name": "Hop (Stow-on-Side)",
+      "type": "rival",
+      "order": 33,
+      "aceLevel": 33,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "cramorant",
+          "level": 28,
+          "moves": [
+            "dive",
+            "fury-attack",
+            "pluck"
+          ],
+          "ability": "gulp-missile"
+        },
+        {
+          "species": "toxel",
+          "level": 29,
+          "moves": [
+            "tearful-look",
+            "nuzzle",
+            "flail",
+            "acid"
+          ],
+          "ability": "rattled"
+        },
+        {
+          "species": "silicobra",
+          "level": 30,
+          "moves": [
+            "glare",
+            "dig",
+            "brutal-swing"
+          ],
+          "ability": "sand-spit"
+        },
+        {
+          "species": "drizzile",
+          "level": 33,
+          "moves": [
+            "water-pulse",
+            "sucker-punch",
+            "round",
+            "tearful-look"
+          ],
+          "ability": "torrent"
+        }
+      ],
+      "rosterByStarter": {
+        "grookey": [
+          {
+            "species": "cramorant",
+            "level": 28,
+            "moves": [
+              "dive",
+              "fury-attack",
+              "pluck"
+            ],
+            "ability": "gulp-missile"
+          },
+          {
+            "species": "toxel",
+            "level": 29,
+            "moves": [
+              "tearful-look",
+              "nuzzle",
+              "flail",
+              "acid"
+            ],
+            "ability": "rattled"
+          },
+          {
+            "species": "silicobra",
+            "level": 30,
+            "moves": [
+              "glare",
+              "dig",
+              "brutal-swing"
+            ],
+            "ability": "sand-spit"
+          },
+          {
+            "species": "drizzile",
+            "level": 33,
+            "moves": [
+              "water-pulse",
+              "sucker-punch",
+              "round",
+              "tearful-look"
+            ],
+            "ability": "torrent"
+          }
+        ],
+        "scorbunny": [
+          {
+            "species": "cramorant",
+            "level": 29,
+            "moves": [
+              "dive",
+              "fury-attack",
+              "pluck"
+            ],
+            "ability": "gulp-missile"
+          },
+          {
+            "species": "toxel",
+            "level": 29,
+            "moves": [
+              "tearful-look",
+              "nuzzle",
+              "flail",
+              "acid"
+            ],
+            "ability": "rattled"
+          },
+          {
+            "species": "silicobra",
+            "level": 30,
+            "moves": [
+              "glare",
+              "dig",
+              "brutal-swing"
+            ],
+            "ability": "sand-spit"
+          },
+          {
+            "species": "thwackey",
+            "level": 33,
+            "moves": [
+              "knock-off",
+              "razor-leaf",
+              "screech",
+              "round"
+            ],
+            "ability": "overgrow"
+          }
+        ],
+        "sobble": [
+          {
+            "species": "cramorant",
+            "level": 29,
+            "moves": [
+              "dive",
+              "fury-attack",
+              "pluck"
+            ],
+            "ability": "gulp-missile"
+          },
+          {
+            "species": "toxel",
+            "level": 29,
+            "moves": [
+              "tearful-look",
+              "nuzzle",
+              "flail",
+              "acid"
+            ],
+            "ability": "rattled"
+          },
+          {
+            "species": "silicobra",
+            "level": 30,
+            "moves": [
+              "glare",
+              "dig",
+              "brutal-swing"
+            ],
+            "ability": "sand-spit"
+          },
+          {
+            "species": "raboot",
+            "level": 33,
+            "moves": [
+              "flame-charge",
+              "agility",
+              "round",
+              "double-kick"
+            ],
+            "ability": "blaze"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rival-bede-stow-on-side",
+      "name": "Bede (Stow-on-Side)",
+      "type": "rival",
+      "order": 35,
+      "aceLevel": 35,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "duosion",
+          "level": 32,
+          "moves": [
+            "light-screen",
+            "reflect",
+            "psyshock",
+            "psybeam"
+          ],
+          "ability": "overcoat"
+        },
+        {
+          "species": "gothorita",
+          "level": 32,
+          "moves": [
+            "fake-tears",
+            "psybeam",
+            "rock-tomb"
+          ],
+          "ability": "frisk"
+        },
+        {
+          "species": "ponyta-galar",
+          "level": 33,
+          "moves": [
+            "fairy-wind",
+            "psybeam",
+            "agility"
+          ],
+          "ability": "run-away"
+        },
+        {
+          "species": "hattrem",
+          "level": 35,
+          "moves": [
+            "dazzling-gleam",
+            "psybeam"
+          ],
+          "ability": "healer"
         }
       ]
     },
@@ -22543,6 +24706,236 @@
       ]
     },
     {
+      "id": "rival-hop-route-7",
+      "name": "Hop (Route 7)",
+      "type": "rival",
+      "order": 55,
+      "aceLevel": 37,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "trevenant",
+          "level": 34,
+          "moves": [
+            "horn-leech",
+            "shadow-claw",
+            "confuse-ray"
+          ],
+          "ability": "natural-cure"
+        },
+        {
+          "species": "heatmor",
+          "level": 34,
+          "moves": [
+            "fire-lash",
+            "bug-bite",
+            "slash",
+            "lick"
+          ],
+          "ability": "gluttony"
+        },
+        {
+          "species": "snorlax",
+          "level": 35,
+          "moves": [
+            "body-slam",
+            "stockpile",
+            "heavy-slam"
+          ],
+          "ability": "immunity"
+        },
+        {
+          "species": "boltund",
+          "level": 35,
+          "moves": [
+            "spark",
+            "crunch",
+            "roar",
+            "nuzzle"
+          ],
+          "ability": "strong-jaw"
+        },
+        {
+          "species": "inteleon",
+          "level": 37,
+          "moves": [
+            "snipe-shot",
+            "sucker-punch",
+            "tearful-look",
+            "whirlpool"
+          ],
+          "ability": "torrent"
+        }
+      ],
+      "rosterByStarter": {
+        "grookey": [
+          {
+            "species": "trevenant",
+            "level": 34,
+            "moves": [
+              "horn-leech",
+              "shadow-claw",
+              "confuse-ray"
+            ],
+            "ability": "natural-cure"
+          },
+          {
+            "species": "heatmor",
+            "level": 34,
+            "moves": [
+              "fire-lash",
+              "bug-bite",
+              "slash",
+              "lick"
+            ],
+            "ability": "gluttony"
+          },
+          {
+            "species": "snorlax",
+            "level": 35,
+            "moves": [
+              "body-slam",
+              "stockpile",
+              "heavy-slam"
+            ],
+            "ability": "immunity"
+          },
+          {
+            "species": "boltund",
+            "level": 35,
+            "moves": [
+              "spark",
+              "crunch",
+              "roar",
+              "nuzzle"
+            ],
+            "ability": "strong-jaw"
+          },
+          {
+            "species": "inteleon",
+            "level": 37,
+            "moves": [
+              "snipe-shot",
+              "sucker-punch",
+              "tearful-look",
+              "whirlpool"
+            ],
+            "ability": "torrent"
+          }
+        ],
+        "scorbunny": [
+          {
+            "species": "trevenant",
+            "level": 34,
+            "moves": [
+              "horn-leech",
+              "shadow-claw",
+              "confuse-ray"
+            ],
+            "ability": "natural-cure"
+          },
+          {
+            "species": "heatmor",
+            "level": 34,
+            "moves": [
+              "fire-lash",
+              "bug-bite",
+              "slash",
+              "lick"
+            ],
+            "ability": "gluttony"
+          },
+          {
+            "species": "snorlax",
+            "level": 35,
+            "moves": [
+              "body-slam",
+              "stockpile",
+              "heavy-slam"
+            ],
+            "ability": "immunity"
+          },
+          {
+            "species": "boltund",
+            "level": 35,
+            "moves": [
+              "spark",
+              "crunch",
+              "roar",
+              "nuzzle"
+            ],
+            "ability": "strong-jaw"
+          },
+          {
+            "species": "rillaboom",
+            "level": 37,
+            "moves": [
+              "drum-beating",
+              "knock-off",
+              "slam",
+              "brutal-swing"
+            ],
+            "ability": "overgrow"
+          }
+        ],
+        "sobble": [
+          {
+            "species": "trevenant",
+            "level": 34,
+            "moves": [
+              "horn-leech",
+              "shadow-claw",
+              "confuse-ray"
+            ],
+            "ability": "natural-cure"
+          },
+          {
+            "species": "heatmor",
+            "level": 34,
+            "moves": [
+              "fire-lash",
+              "bug-bite",
+              "slash",
+              "lick"
+            ],
+            "ability": "gluttony"
+          },
+          {
+            "species": "snorlax",
+            "level": 35,
+            "moves": [
+              "body-slam",
+              "stockpile",
+              "heavy-slam"
+            ],
+            "ability": "immunity"
+          },
+          {
+            "species": "boltund",
+            "level": 35,
+            "moves": [
+              "spark",
+              "crunch",
+              "roar",
+              "nuzzle"
+            ],
+            "ability": "strong-jaw"
+          },
+          {
+            "species": "cinderace",
+            "level": 37,
+            "moves": [
+              "pyro-ball",
+              "headbutt",
+              "acrobatics",
+              "agility"
+            ],
+            "ability": "blaze"
+          }
+        ]
+      }
+    },
+    {
       "id": "gym-6-gordie-melony",
       "trainerSprite": "gordie",
       "name": "Gordie / Melony (Circhester Gym)",
@@ -22592,6 +24985,290 @@
             "rock-tomb"
           ],
           "ability": "steam-engine"
+        }
+      ]
+    },
+    {
+      "id": "rival-hop-circhester",
+      "name": "Hop (Circhester)",
+      "type": "rival",
+      "order": 62,
+      "aceLevel": 41,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "dubwool",
+          "level": 40,
+          "moves": [
+            "double-kick",
+            "take-down",
+            "growl",
+            "defense-curl"
+          ],
+          "ability": "fluffy"
+        },
+        {
+          "species": "corviknight",
+          "level": 40,
+          "moves": [
+            "drill-peck",
+            "scary-face",
+            "pluck",
+            "fury-attack"
+          ],
+          "ability": "pressure"
+        },
+        {
+          "species": "pincurchin",
+          "level": 39,
+          "moves": [
+            "spark",
+            "bubble-beam",
+            "curse"
+          ],
+          "ability": "lightning-rod"
+        },
+        {
+          "species": "snorlax",
+          "level": 39,
+          "moves": [
+            "heavy-slam",
+            "body-slam",
+            "crunch"
+          ],
+          "ability": "immunity"
+        },
+        {
+          "species": "inteleon",
+          "level": 41,
+          "moves": [
+            "snipe-shot",
+            "tearful-look",
+            "sucker-punch",
+            "liquidation"
+          ],
+          "ability": "torrent"
+        }
+      ],
+      "rosterByStarter": {
+        "grookey": [
+          {
+            "species": "dubwool",
+            "level": 40,
+            "moves": [
+              "double-kick",
+              "take-down",
+              "growl",
+              "defense-curl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "corviknight",
+            "level": 40,
+            "moves": [
+              "drill-peck",
+              "scary-face",
+              "pluck",
+              "fury-attack"
+            ],
+            "ability": "pressure"
+          },
+          {
+            "species": "pincurchin",
+            "level": 39,
+            "moves": [
+              "spark",
+              "bubble-beam",
+              "curse"
+            ],
+            "ability": "lightning-rod"
+          },
+          {
+            "species": "snorlax",
+            "level": 39,
+            "moves": [
+              "heavy-slam",
+              "body-slam",
+              "crunch"
+            ],
+            "ability": "immunity"
+          },
+          {
+            "species": "inteleon",
+            "level": 41,
+            "moves": [
+              "snipe-shot",
+              "tearful-look",
+              "sucker-punch",
+              "liquidation"
+            ],
+            "ability": "torrent"
+          }
+        ],
+        "scorbunny": [
+          {
+            "species": "dubwool",
+            "level": 40,
+            "moves": [
+              "double-kick",
+              "take-down",
+              "growl",
+              "defense-curl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "corviknight",
+            "level": 40,
+            "moves": [
+              "drill-peck",
+              "scary-face",
+              "pluck",
+              "fury-attack"
+            ],
+            "ability": "pressure"
+          },
+          {
+            "species": "pincurchin",
+            "level": 39,
+            "moves": [
+              "spark",
+              "bubble-beam",
+              "curse"
+            ],
+            "ability": "lightning-rod"
+          },
+          {
+            "species": "snorlax",
+            "level": 39,
+            "moves": [
+              "heavy-slam",
+              "body-slam",
+              "crunch"
+            ],
+            "ability": "immunity"
+          },
+          {
+            "species": "rillaboom",
+            "level": 41,
+            "moves": [
+              "drum-beating",
+              "double-hit",
+              "brick-break",
+              "knock-off"
+            ],
+            "ability": "overgrow"
+          }
+        ],
+        "sobble": [
+          {
+            "species": "dubwool",
+            "level": 40,
+            "moves": [
+              "double-kick",
+              "take-down",
+              "growl",
+              "defense-curl"
+            ],
+            "ability": "fluffy"
+          },
+          {
+            "species": "corviknight",
+            "level": 40,
+            "moves": [
+              "drill-peck",
+              "scary-face",
+              "pluck",
+              "fury-attack"
+            ],
+            "ability": "pressure"
+          },
+          {
+            "species": "pincurchin",
+            "level": 39,
+            "moves": [
+              "spark",
+              "bubble-beam",
+              "curse"
+            ],
+            "ability": "lightning-rod"
+          },
+          {
+            "species": "snorlax",
+            "level": 39,
+            "moves": [
+              "heavy-slam",
+              "body-slam",
+              "crunch"
+            ],
+            "ability": "immunity"
+          },
+          {
+            "species": "cinderace",
+            "level": 41,
+            "moves": [
+              "pyro-ball",
+              "counter",
+              "mega-kick",
+              "double-kick"
+            ],
+            "ability": "blaze"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rival-marnie-route-9",
+      "name": "Marnie (Route 9)",
+      "type": "rival",
+      "order": 65,
+      "aceLevel": 44,
+      "countsForLevelCap": false,
+      "roster": [
+        {
+          "species": "liepard",
+          "level": 42,
+          "moves": [
+            "fake-out",
+            "torment",
+            "nasty-plot",
+            "sucker-punch"
+          ],
+          "ability": "limber"
+        },
+        {
+          "species": "toxicroak",
+          "level": 43,
+          "moves": [
+            "venoshock",
+            "sucker-punch",
+            "swagger",
+            "poison-jab"
+          ],
+          "ability": "anticipation"
+        },
+        {
+          "species": "scrafty",
+          "level": 43,
+          "moves": [
+            "brick-break",
+            "scary-face",
+            "crunch",
+            "swagger"
+          ],
+          "ability": "shed-skin"
+        },
+        {
+          "species": "morpeko-full-belly",
+          "level": 44,
+          "moves": [
+            "quick-attack",
+            "torment",
+            "spark",
+            "bite"
+          ],
+          "ability": "hunger-switch"
         }
       ]
     },

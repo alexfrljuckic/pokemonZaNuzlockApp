@@ -137,7 +137,7 @@ export function parseRaidTier(html) {
  * "In the Water", "Fishing", …), Wild Area weather sub-sections (h3 or black
  * bars: "Normal Weather", "Overcast", …) and per-version tables ("Pokémon
  * Sword" / "Pokémon Shield" bars) with sprite, rate and level rows.
- * → rows { section, weather, version, dexSlug, sprite, rate, level:[min,max] }.
+ * → rows { section, weather, version, dexSlug, sprite, rate, level:[min,max], part }.
  * Only the "Wild Pokémon" part of the page is read (raid dens/trainers follow).
  */
 const SWSH_WEATHERS = new Set(['All Weather', 'Normal Weather', 'Overcast', 'Raining', 'Thunderstorm', 'Snowing', 'Snowstorm', 'Intense Sun', 'Sandstorm', 'Fog']);
@@ -145,13 +145,15 @@ export function parseSwshTables(html) {
   // A page can hold several "Wild Pokémon" sections (Route 8's second one is
   // Steamdrift Way); read each up to the next raid-den / trainer / item block.
   const out = [];
+  let part = 0; // which "Wild Pokémon" section of the page (Route 2: main area / lake / lakeside)
   for (const m of html.matchAll(/Wild Pok(?:&eacute;|é)mon<\/h[2-4]>/g)) {
     let end = html.length;
     for (const stop of ['Max Raid Battle Dens', '<h3>Trainers</h3>', 'Items - Sword']) {
       const i = html.indexOf(stop, m.index);
       if (i > m.index && i < end) end = i;
     }
-    out.push(...parseSwshSection(html.slice(m.index, end)));
+    out.push(...parseSwshSection(html.slice(m.index, end)).map((r) => ({ ...r, part })));
+    part++;
   }
   return out;
 }

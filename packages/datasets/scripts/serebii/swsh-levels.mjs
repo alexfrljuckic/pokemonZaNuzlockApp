@@ -60,6 +60,13 @@ for (const area of d.areas) {
   const html = flag('fetch') ? await fetchPage('swsh', 'galar', slug, `https://www.serebii.net/pokearth/galar/${slug}.shtml`) : readCached('swsh', 'galar', slug);
   const rows = html ? parseSwshTables(html) : [];
   if (!rows.length) noPage.push(area.id);
+  // The page part this area's curated slots describe: the one whose rows match
+  // the most slots by species + exact rate (Route 2's data is its main area).
+  const score = new Map();
+  for (const slot of area.encounters) {
+    for (const r of rows) if (slot.rate != null && r.rate === slot.rate && sameSpecies(r, slot.species)) score.set(r.part, (score.get(r.part) ?? 0) + 1);
+  }
+  const mainPart = [...score].sort((x, y) => y[1] - x[1])[0]?.[0];
   for (const slot of area.encounters) {
     // raid-den slots: their levels come from the den tables, not wild ones
     if (slot.methods.includes('max-raid')) continue;
@@ -68,6 +75,11 @@ for (const area of d.areas) {
     const weathers = slot.conditions?.weather;
     const wildRows = rows.filter((r) => SECTION_METHOD[r.section] && versions.includes(r.version) && sameSpecies(r, slot.species));
     let hits = wildRows.filter((r) => slot.methods.includes(SECTION_METHOD[r.section]) && (!weathers || weathers.includes(WEATHER[r.weather])));
+    // A page can describe several parts of an area (Route 2: Main Area, Lake,
+    // Lakeside) at very different levels. The curated slot carries its spawn
+    // rate, so prefer the rows with that exact rate — that's the right part.
+    if (slot.rate != null && hits.some((r) => r.rate === slot.rate)) hits = hits.filter((r) => r.rate === slot.rate);
+    if (mainPart != null && hits.some((r) => r.part === mainPart)) hits = hits.filter((r) => r.part === mainPart);
     // Fallback: same species in the same area under another wild section (the
     // Wild Area's level ranges are area-wide bands; method labels in the curated
     // data don't always line up with Serebii's sections)

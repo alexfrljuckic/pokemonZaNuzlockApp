@@ -44,14 +44,19 @@ describe('SwSh dataset', () => {
     expect(dataset.milestones.length).toBeGreaterThan(0);
   });
 
-  it('has exactly two Hop rival milestones: an early first battle and a final battle', () => {
-    const rivalMilestones = dataset.milestones.filter((m) => m.type === 'rival');
-    expect(rivalMilestones).toHaveLength(2);
-    const ids = rivalMilestones.map((m) => m.id).sort();
-    expect(ids).toEqual(['rival-hop-1', 'rival-hop-final']);
+  it('has Hop rival battles from the first (Postwick) to the final, plus Bede and Marnie', () => {
+    const rivals = dataset.milestones.filter((m) => m.type === 'rival');
+    const ids = rivals.map((m) => m.id);
+    expect(ids).toContain('rival-hop-1');
+    expect(ids).toContain('rival-hop-final');
+    expect(ids.some((id) => id.startsWith('rival-bede-'))).toBe(true);
+    expect(ids.some((id) => id.startsWith('rival-marnie-'))).toBe(true);
     const first = dataset.milestones.find((m) => m.id === 'rival-hop-1')!;
     const last = dataset.milestones.find((m) => m.id === 'rival-hop-final')!;
-    expect(first.order).toBeLessThan(last.order);
+    for (const m of rivals) {
+      expect(m.order, m.id).toBeGreaterThanOrEqual(first.order);
+      expect(m.order, m.id).toBeLessThanOrEqual(last.order);
+    }
   });
 
   it('has 8 gym milestones and a champion milestone', () => {
@@ -137,7 +142,8 @@ describe('SwSh dataset', () => {
     for (const m of dlcMilestones) expect(m.conditions?.dlc, `${m.id} missing conditions.dlc`).toBe(true);
     const baseIds = milestonesFor(dataset, 'sword', base).map((m) => m.id);
     expect(baseIds.some((id) => id.startsWith('dlc-'))).toBe(false);
-    expect(baseIds).toHaveLength(12); // the original base-game ladder, untouched
+    // the base-game boss ladder (rival battles don't gate the cap and sit alongside it)
+    expect(baseIds.filter((id) => !dataset.milestones.find((m) => m.id === id)!.id.startsWith('rival-') || ['rival-hop-1', 'rival-hop-final'].includes(id))).toHaveLength(12);
 
     // Klara is Sword's dojo rival, Avery Shield's — never both in one run
     const swordIds = milestonesFor(dataset, 'sword', withDlc).map((m) => m.id);
