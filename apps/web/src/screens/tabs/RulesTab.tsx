@@ -22,6 +22,7 @@ export function RulesTab({
   );
   const [editingHouseRules, setEditingHouseRules] = useState(false);
   const [houseRulesText, setHouseRulesText] = useState('');
+  const hasStrongSpawns = ctx.dataset.areas.some((a) => a.encounters.some((e) => e.methods.includes('strong')));
 
   async function toggle(ruleId: string) {
     if (!runId || !onChange) return;
@@ -163,6 +164,21 @@ export function RulesTab({
                 </label>
               ) : (
                 <p className="muted">Rerolls per area: {Number(cfg?.params.rerolls ?? 1)}</p>
+              )
+            )}
+
+            {def.id === 'random-encounter-roll' && enabled && hasStrongSpawns && (
+              editable ? (
+                <label className="rule-param-check">
+                  <input
+                    type="checkbox"
+                    checked={cfg?.params.rollStrong !== false}
+                    onChange={(e) => setParam('random-encounter-roll', 'rollStrong', e.target.checked)}
+                  />
+                  Rolls can land on strong (high-level) wandering Pokémon
+                </label>
+              ) : (
+                <p className="muted">Strong Pokémon rollable: {cfg?.params.rollStrong !== false ? 'yes' : 'no'}</p>
               )
             )}
 

@@ -502,11 +502,16 @@ export function encounterRollInfo(
   // Candidates come from the pool WITHOUT the roll applied.
   const withoutRoll = { ...state, encounterRolls: {} };
   // Raid-den slots (SwSh 'max-raid') aren't wild encounters you walk into, so a
-  // roll never lands on them; they stay listed and catchable as before.
+  // roll never lands on them. Strong wandering Pokémon (SwSh 'strong') are
+  // rollable unless the `rollStrong` param is false (absent = rollable). Both
+  // stay listed and catchable either way.
+  const rollStrong = rule!.params.rollStrong !== false;
+  const rollable = (methods: string[]) =>
+    !methods.every((m) => m === 'max-raid' || (!rollStrong && m === 'strong'));
   const candidates = [
     ...new Set(
       classifyEncounterPool(withoutRoll, area, ctx)
-        .filter((e) => e.available && !e.slot.methods.every((m) => m === 'max-raid'))
+        .filter((e) => e.available && rollable(e.slot.methods))
         .map((e) => e.slot.species),
     ),
   ];

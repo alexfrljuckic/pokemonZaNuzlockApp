@@ -216,4 +216,24 @@ describe('random-encounter-roll in Sword/Shield', () => {
     const s = deriveState([ev('run_started', { gameId: 'swsh', version: 'sword', ruleset: buildRuleset('standard', 'swsh') })], swCtx);
     expect(encounterRollInfo(s, swArea, swCtx).candidates).toEqual(['bunnelby', 'wooloo']);
   });
+
+  it('rolls strong Pokémon by default, and skips them when rollStrong is off', () => {
+    const swArea: Area = {
+      id: 'giants-cap',
+      name: "Giant's Cap",
+      unlockAfter: null,
+      tags: ['wild-area'],
+      encounters: [
+        { species: 'roggenrola', methods: ['walk'], rate: 40 },
+        { species: 'steelix', methods: ['strong'], levelMin: 36, levelMax: 36 },
+      ],
+    };
+    const swCtx: EngineContext = { dataset: { ...dataset, gameId: 'swsh', versions: ['sword', 'shield'], areas: [swArea] }, speciesToLine: {} };
+    const on = deriveState([ev('run_started', { gameId: 'swsh', version: 'sword', ruleset: buildRuleset('standard', 'swsh') })], swCtx);
+    expect(encounterRollInfo(on, swArea, swCtx).candidates).toEqual(['roggenrola', 'steelix']);
+    const rs = buildRuleset('standard', 'swsh');
+    rs.rules['random-encounter-roll'] = { ...rs.rules['random-encounter-roll']!, params: { rerolls: 1, rollStrong: false } };
+    const off = deriveState([ev('run_started', { gameId: 'swsh', version: 'sword', ruleset: rs })], swCtx);
+    expect(encounterRollInfo(off, swArea, swCtx).candidates).toEqual(['roggenrola']);
+  });
 });
