@@ -100,13 +100,31 @@ for (const area of d.areas) {
     if (!species) continue;
     const method = SECTION_METHOD[r.section];
     const key = `${species}|${method}`;
-    const a = acc.get(key) ?? { species, method, versions: new Set(), weatherRate: new Map(), min: Infinity, max: -Infinity };
+    const a = acc.get(key) ?? { species, method, versions: new Set(), weatherRate: new Map(), min: Infinity, max: -Infinity, byVersion: new Map() };
     a.versions.add(r.version);
+    const vr = a.byVersion.get(r.version) ?? [Infinity, -Infinity];
+    a.byVersion.set(r.version, [Math.min(vr[0], r.level[0]), Math.max(vr[1], r.level[1])]);
     const w = WEATHER[r.weather] ?? 'all';
     a.weatherRate.set(w, Math.max(a.weatherRate.get(w) ?? 0, r.rate ?? 0));
     a.min = Math.min(a.min, r.level[0]);
     a.max = Math.max(a.max, r.level[1]);
     acc.set(key, a);
+  }
+  // Serebii sometimes records Sword and Shield at different level snapshots
+  // (Isle of Armor levels scale with badges, e.g. Potbottom Desert: Sword 19-24,
+  // Shield 10-15 for the same species). A shared species then gets the union,
+  // so a version-exclusive slot recorded at the same per-version range as a
+  // shared one gets that same union, keeping the zone consistent.
+  const sharedRange = new Map();
+  for (const a of acc.values()) {
+    if (a.versions.size < 2) continue;
+    for (const [v, [lo, hi]] of a.byVersion) sharedRange.set(`${a.method}|${v}|${lo}-${hi}`, [a.min, a.max]);
+  }
+  for (const a of acc.values()) {
+    if (a.versions.size !== 1) continue;
+    const [v] = a.versions;
+    const hit = sharedRange.get(`${a.method}|${v}|${a.min}-${a.max}`);
+    if (hit) [a.min, a.max] = hit;
   }
   const derived = [];
   for (const a of acc.values()) {

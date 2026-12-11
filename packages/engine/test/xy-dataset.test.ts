@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { GameDataset } from '../src/index.js';
+import { specialAppliesToVersion, type GameDataset } from '../src/index.js';
 
 // Pokémon X / Y dataset invariants (owner decisions + data shape).
 const xy = JSON.parse(readFileSync(new URL('../../datasets/games/xy.json', import.meta.url), 'utf8')) as GameDataset;
@@ -60,5 +60,15 @@ describe('X/Y dataset', () => {
     expect(sp['static-xerneas'].conditions?.version).toEqual(['x']);
     expect(sp['static-yveltal'].conditions?.version).toEqual(['y']);
     expect(xy.specials.filter((s) => s.id.startsWith('starter-')).map((s) => s.species)).toEqual(['chespin', 'fennekin', 'froakie']);
+  });
+
+  it('offers only the legendary bird that matches the chosen starter', () => {
+    const birds = xy.specials.filter((s) => ['articuno', 'zapdos', 'moltres'].includes(s.species));
+    const shown = (starter: string | null) =>
+      birds.filter((b) => specialAppliesToVersion(b, 'x', undefined, starter)).map((b) => b.species);
+    expect(shown('chespin')).toEqual(['articuno']);
+    expect(shown('fennekin')).toEqual(['zapdos']);
+    expect(shown('froakie')).toEqual(['moltres']);
+    expect(shown(null)).toEqual(['articuno', 'zapdos', 'moltres']); // no starter chosen yet
   });
 });

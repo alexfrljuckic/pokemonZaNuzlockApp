@@ -1,4 +1,4 @@
-import { specialAppliesToVersion, type EngineContext, type RunState } from '@nuzlocke/engine';
+import { chosenStarter, specialAppliesToVersion, type EngineContext, type RunState } from '@nuzlocke/engine';
 import { SpecialCard } from '../SpecialsSection';
 
 /** Gift/fossil/static specials tied to one area (not starters — those are
@@ -17,7 +17,7 @@ export function SpecialsHere({
   onChange: () => Promise<void>;
 }) {
   const here = (ctx.dataset.specials ?? []).filter(
-    (s) => s.area === areaId && !s.id.startsWith('starter-') && specialAppliesToVersion(s, state.version, state.ruleset),
+    (s) => s.area === areaId && !s.id.startsWith('starter-') && specialAppliesToVersion(s, state.version, state.ruleset, chosenStarter(state)),
   );
   if (here.length === 0) return null;
   return (
