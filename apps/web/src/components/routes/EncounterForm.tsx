@@ -18,12 +18,13 @@ export function dupesScope(state: RunState): string | undefined {
 /** The four display buckets, rendered in this order; empty buckets are omitted.
  * A single species can appear in more than one bucket at its own per-bucket
  * rate (Psyduck: 2% walking + 30% surfing) — that's the whole point. */
-type GroupKey = 'walking' | 'surfing' | 'fishing' | 'tera' | 'other';
-const GROUP_ORDER: GroupKey[] = ['walking', 'surfing', 'fishing', 'tera', 'other'];
+type GroupKey = 'walking' | 'random' | 'surfing' | 'fishing' | 'tera' | 'other';
+const GROUP_ORDER: GroupKey[] = ['walking', 'random', 'surfing', 'fishing', 'tera', 'other'];
 const GROUP_LABEL: Record<GroupKey, string> = {
   walking: 'Walking',
   surfing: 'Surfing',
   fishing: 'Fishing',
+  random: 'Random in grass',
   tera: 'Tera Pokémon',
   other: 'Other',
 };
@@ -34,7 +35,9 @@ const GROUP_LABEL: Record<GroupKey, string> = {
 function groupForMethod(method: string): GroupKey {
   if (method === 'walk') return 'walking';
   if (method === 'surf') return 'surfing';
-  if (method === 'old-rod' || method === 'good-rod' || method === 'super-rod') return 'fishing';
+  if (method === 'old-rod' || method === 'good-rod' || method === 'super-rod' || method === 'fish') return 'fishing';
+  // Sword/Shield: 'walk' = visible overworld spawns, 'grass' = random ("!") encounters
+  if (method === 'grass') return 'random';
   // SV overworld Tera Pokémon: one fixed Pokémon per spot with a set Tera Type
   if (method === 'tera') return 'tera';
   return 'other';
@@ -95,8 +98,12 @@ export function levelLabel(min?: number, max?: number): string | null {
 }
 
 const WEATHER_LABEL: Record<string, string> = {
+  // Legends: Arceus
   sunny: 'Sunny', cloudy: 'Cloudy', rain: 'Rain', rainstorm: 'Rainstorm',
   snow: 'Snow', snowstorm: 'Snowstorm', fog: 'Fog', drought: 'Drought',
+  // Sword / Shield (Wild Area)
+  clear: 'Clear', overcast: 'Overcast', raining: 'Rain', thunderstorm: 'Thunderstorm',
+  snowing: 'Snow', 'intense-sun': 'Harsh sun', sandstorm: 'Sandstorm', 'heavy-fog': 'Fog',
 };
 /** Weather-restriction label for a species card, or null when any-weather.
  * e.g. ["cloudy","snow"] → { text: "Cloudy/Snow", title: "Only in Cloudy/Snow" }. */

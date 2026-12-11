@@ -194,7 +194,8 @@ function parseSwshSection(segment) {
       continue;
     }
     if (sprites && row.includes('class="level"')) {
-      const levels = [...row.matchAll(/class="level">([^<]*)</g)].map((m) => m[1].split(/\s*-\s*/).map(Number));
+      // "3 - 6", or a single level (strong Pokémon are written "60 - " / "60")
+      const levels = [...row.matchAll(/class="level">([^<]*)</g)].map((m) => m[1].split(/\s*-\s*/).filter((x) => x.trim() !== '').map(Number));
       sprites.forEach((s, i) => {
         const lv = levels[i];
         if (!lv || lv.some(Number.isNaN)) return;

@@ -77,13 +77,14 @@ describe('SwSh dataset', () => {
     }
   });
 
-  it('carries weather conditions on a Wild Area encounter slot: Dusty Bowl Electrike is thunderstorm-gated', () => {
+  it('carries weather conditions on a Wild Area encounter slot: Dusty Bowl Electrike is rain/thunderstorm-gated', () => {
     const dustyBowl = dataset.areas.find((a) => a.id === 'dusty-bowl')!;
     const electrikeThunderstorm = dustyBowl.encounters.find(
       (e) => e.species === 'electrike' && e.conditions?.weather?.includes('thunderstorm'),
     );
     expect(electrikeThunderstorm).toBeDefined();
-    expect(electrikeThunderstorm?.conditions?.weather).toEqual(['thunderstorm']);
+    // Serebii and Gamer Guides both list it at 50% in rain and thunderstorms
+    expect(electrikeThunderstorm?.conditions?.weather).toEqual(['raining', 'thunderstorm']);
 
     // weather is authored data for the app/UI layer; filterEncounterPool does not
     // filter on weather today, so the slot still appears in the raw pool.

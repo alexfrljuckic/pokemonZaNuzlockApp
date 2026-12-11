@@ -172,6 +172,11 @@ describe('parseSwshTables (Sword/Shield area pages)', () => {
     ]);
   });
 
+  it('reads a single level (strong Pokémon: "60 - ") as min = max', () => {
+    const html = `<h3>Wild Pok&eacute;mon</h3>` + table([section('Special Overworld Encounters'), bar('Pok&eacute;mon Sword', 'lgpika'), ...mons([['haxorus', '612', 1, '60 - ']])]);
+    expect(parseSwshTables(html)[0].level).toEqual([60, 60]);
+  });
+
   it('tracks Wild Area weather bars and resets weather on a new section', () => {
     const html = `<h3>Wild Pok&eacute;mon</h3>` +
       table([section('Random in Grass'), bar('Snowing', 'black'), bar('Pok&eacute;mon Shield', 'lgeevee'), ...mons([['snorunt', '361', 20, '11 - 15']])]) +
