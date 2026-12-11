@@ -178,9 +178,12 @@ export interface SpecialEncounter {
   // version, Eevee on the other — not a real in-game choice, just fixed by
   // which version you started). Absent = available regardless of version.
   // dlc: true = only shown when the run's 'dlc-content' rule is on.
+  // starter: only offered when the player's chosen starter is one of these
+  // (X/Y's roaming bird). Shown regardless while no starter is chosen.
   conditions?: {
     version?: string[];
     dlc?: boolean;
+    starter?: string[];
   };
 }
 

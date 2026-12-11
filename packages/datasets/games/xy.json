@@ -8780,19 +8780,34 @@
       "id": "static-articuno",
       "type": "static",
       "species": "articuno",
-      "area": "sea-spirits-den"
+      "area": "sea-spirits-den",
+      "conditions": {
+        "starter": [
+          "chespin"
+        ]
+      }
     },
     {
       "id": "static-zapdos",
       "type": "static",
       "species": "zapdos",
-      "area": "sea-spirits-den"
+      "area": "sea-spirits-den",
+      "conditions": {
+        "starter": [
+          "fennekin"
+        ]
+      }
     },
     {
       "id": "static-moltres",
       "type": "static",
       "species": "moltres",
-      "area": "sea-spirits-den"
+      "area": "sea-spirits-den",
+      "conditions": {
+        "starter": [
+          "froakie"
+        ]
+      }
     },
     {
       "id": "static-zygarde",

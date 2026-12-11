@@ -641,8 +641,11 @@ export function specialAppliesToVersion(
   special: SpecialEncounter,
   version: string,
   ruleset?: Ruleset,
+  starter?: string | null,
 ): boolean {
   if (special.conditions?.dlc && ruleset !== undefined && !dlcEnabled(ruleset)) return false;
+  // starter-dependent specials: hidden only once a non-matching starter is known
+  if (special.conditions?.starter && starter && !special.conditions.starter.includes(starter)) return false;
   return !special.conditions?.version || special.conditions.version.includes(version);
 }
 

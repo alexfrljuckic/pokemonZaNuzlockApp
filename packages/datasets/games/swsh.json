@@ -5424,7 +5424,7 @@
           ],
           "rate": 40,
           "levelMin": 7,
-          "levelMax": 9,
+          "levelMax": 10,
           "conditions": {
             "version": [
               "sword"
@@ -5671,7 +5671,7 @@
           ],
           "rate": 20,
           "levelMin": 7,
-          "levelMax": 9,
+          "levelMax": 10,
           "conditions": {
             "version": [
               "sword"
@@ -6168,7 +6168,7 @@
           ],
           "rate": 25,
           "levelMin": 26,
-          "levelMax": 28,
+          "levelMax": 30,
           "conditions": {
             "version": [
               "sword"
@@ -6199,7 +6199,7 @@
             "walk"
           ],
           "rate": 25,
-          "levelMin": 28,
+          "levelMin": 26,
           "levelMax": 30,
           "conditions": {
             "version": [
@@ -6341,7 +6341,7 @@
           ],
           "rate": 5,
           "levelMin": 26,
-          "levelMax": 28,
+          "levelMax": 30,
           "conditions": {
             "version": [
               "sword"
@@ -6357,7 +6357,7 @@
             "walk"
           ],
           "rate": 5,
-          "levelMin": 28,
+          "levelMin": 26,
           "levelMax": 30,
           "conditions": {
             "version": [
@@ -10999,7 +10999,7 @@
             "walk"
           ],
           "rate": 50,
-          "levelMin": 29,
+          "levelMin": 28,
           "levelMax": 32,
           "conditions": {
             "version": [
@@ -27351,7 +27351,7 @@
             "walk"
           ],
           "rate": 10,
-          "levelMin": 16,
+          "levelMin": 10,
           "levelMax": 21,
           "conditions": {
             "version": [
@@ -27368,7 +27368,7 @@
             "walk"
           ],
           "rate": 10,
-          "levelMin": 16,
+          "levelMin": 10,
           "levelMax": 21,
           "conditions": {
             "version": [
@@ -28664,7 +28664,7 @@
             "walk"
           ],
           "rate": 20,
-          "levelMin": 13,
+          "levelMin": 10,
           "levelMax": 18,
           "conditions": {
             "version": [
@@ -28751,7 +28751,7 @@
             "walk"
           ],
           "rate": 5,
-          "levelMin": 13,
+          "levelMin": 10,
           "levelMax": 18,
           "conditions": {
             "version": [
@@ -28766,7 +28766,7 @@
           ],
           "rate": 5,
           "levelMin": 10,
-          "levelMax": 15,
+          "levelMax": 18,
           "conditions": {
             "version": [
               "shield"
@@ -29671,7 +29671,7 @@
             "walk"
           ],
           "rate": 10,
-          "levelMin": 19,
+          "levelMin": 10,
           "levelMax": 24,
           "conditions": {
             "version": [
@@ -29688,7 +29688,7 @@
             "walk"
           ],
           "rate": 10,
-          "levelMin": 19,
+          "levelMin": 10,
           "levelMax": 24,
           "conditions": {
             "version": [
@@ -29714,7 +29714,7 @@
             "walk"
           ],
           "rate": 5,
-          "levelMin": 19,
+          "levelMin": 10,
           "levelMax": 24,
           "conditions": {
             "version": [
@@ -29729,7 +29729,7 @@
           ],
           "rate": 5,
           "levelMin": 10,
-          "levelMax": 15,
+          "levelMax": 24,
           "conditions": {
             "version": [
               "shield"
