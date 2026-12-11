@@ -31,9 +31,10 @@ export const RULES: Record<string, RuleDef> = {
     description:
       "Open-world games show you many Pokémon at once, so there's no natural \"first encounter\". Instead the app rolls which species is your one legal catch in each area, from what you're still allowed to catch there (dupes excluded). You get a set number of rerolls per area.",
     category: 'encounter',
-    // open-world games with visible overworld spawns (SV included: no random
-    // grass encounters, so a roll stands in for the "first encounter")
-    appliesTo: ['pla', 'plza', 'sv'],
+    // games with visible overworld spawns, where there's no single natural
+    // "first encounter": PLA, Z-A, SV (no random encounters at all) and SwSh
+    // (overworld spawns alongside random grass encounters)
+    appliesTo: ['pla', 'plza', 'sv', 'swsh'],
     enforcement: 'enforced',
     defaultEnabled: true,
     defaultParams: { rerolls: 1 },
@@ -500,8 +501,19 @@ export function encounterRollInfo(
   if (!enabled) return { enabled: false, target: null, rerollsLeft: 0, candidates: [] };
   // Candidates come from the pool WITHOUT the roll applied.
   const withoutRoll = { ...state, encounterRolls: {} };
+  // Raid-den slots (SwSh 'max-raid') aren't wild encounters you walk into, so a
+  // roll never lands on them. Strong wandering Pokémon (SwSh 'strong') are
+  // rollable unless the `rollStrong` param is false (absent = rollable). Both
+  // stay listed and catchable either way.
+  const rollStrong = rule!.params.rollStrong !== false;
+  const rollable = (methods: string[]) =>
+    !methods.every((m) => m === 'max-raid' || (!rollStrong && m === 'strong'));
   const candidates = [
-    ...new Set(classifyEncounterPool(withoutRoll, area, ctx).filter((e) => e.available).map((e) => e.slot.species)),
+    ...new Set(
+      classifyEncounterPool(withoutRoll, area, ctx)
+        .filter((e) => e.available && rollable(e.slot.methods))
+        .map((e) => e.slot.species),
+    ),
   ];
   const roll = state.encounterRolls[area.id];
   const live = roll && candidates.includes(roll.species) ? roll : null;

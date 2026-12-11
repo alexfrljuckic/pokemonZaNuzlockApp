@@ -51,3 +51,37 @@ describe('Sword/Shield rival battles', () => {
     expect(order('rival-marnie-route-9')).toBeLessThan(order('gym-7-piers'));
   });
 });
+
+describe('Sword/Shield Wild Area (rebuilt from Serebii, cross-checked with Gamer Guides)', () => {
+  const area = (id: string) => swsh.areas.find((a) => a.id === id)!;
+  const slot = (id: string, species: string) => area(id).encounters.filter((e) => e.species === species);
+
+  it('splits encounter types instead of one merged walk list', () => {
+    const methods = new Set(area('dappled-grove').encounters.flatMap((e) => e.methods));
+    for (const m of ['walk', 'grass', 'berry-tree']) expect(methods.has(m), m).toBe(true);
+  });
+
+  it("Dappled Grove matches both sources: Skwovet/Cherubi only from berry trees, Oddish 60% overworld in clear weather", () => {
+    expect(slot('dappled-grove', 'skwovet').map((e) => e.methods[0])).toEqual(['berry-tree']);
+    expect(slot('dappled-grove', 'cherubi').map((e) => e.methods[0])).toEqual(['berry-tree']);
+    const oddish = slot('dappled-grove', 'oddish').find((e) => e.methods[0] === 'walk')!;
+    expect(oddish.rate).toBe(60);
+    expect(oddish.conditions?.weather).toContain('clear');
+  });
+
+  it("no longer lists trainers' or raid-den Pokémon as wild spawns", () => {
+    expect(slot('motostoke-outskirts', 'growlithe')).toEqual([]); // Police Officer Raymond's
+    expect(slot('challenge-beach', 'drifloon')).toEqual([]); // raid den only
+  });
+
+  it('keeps forms and the curated raid dens', () => {
+    expect(slot('ballimere-lake', 'basculin-blue-striped').length).toBeGreaterThan(0);
+    expect(area('rolling-fields').encounters.some((e) => e.methods.includes('max-raid'))).toBe(true);
+  });
+
+  it('marks strong wandering Pokémon separately, with a single level', () => {
+    const strong = swsh.areas.flatMap((a) => a.encounters.filter((e) => e.methods.includes('strong')));
+    expect(strong.length).toBeGreaterThan(0);
+    for (const e of strong) expect(e.levelMax).toBeGreaterThanOrEqual(e.levelMin!);
+  });
+});
