@@ -65,6 +65,15 @@ describe('level-up learnsets', () => {
     expect(levelUpMovesFor('aerodactyl', 'plza')).toEqual([]);
     expect(expectedMovesAt('aerodactyl', 20, 'plza')).toBeNull();
   });
+
+  it('covers Pokémon only reached by evolving, including regional finals (PLA)', () => {
+    for (const s of [
+      'weavile', 'overqwil', 'wyrdeer', 'basculegion', 'umbreon', 'glaceon',
+      'dewott', 'quilava', 'dartrix', 'typhlosion-hisui', 'samurott-hisui', 'decidueye-hisui',
+    ]) {
+      expect(levelUpMovesFor(s, 'pla').length, s).toBeGreaterThan(0);
+    }
+  });
 });
 
 describe('resolveTrainerMoves (trainer card moveset resolution)', () => {
