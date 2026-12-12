@@ -4,8 +4,8 @@
 // the live-overlay recipe. The overview (hisui.ts) stays the zone selector;
 // RoutesTab swaps in one of these when a zone is active.
 //
-// wayward-cave has no node: it is a hidden cave the in-game map doesn't
-// label — it stays list-only under Coronet Highlands.
+// wayward-cave is the unlabelled cave icon just north-west of Heavenward
+// Lookout on the Coronet Highlands backdrop.
 import type { GameMap } from './types';
 
 export const HISUI_ZONE_MAPS: Record<string, GameMap> = {
@@ -105,6 +105,7 @@ export const HISUI_ZONE_MAPS: Record<string, GameMap> = {
       { id: 'fabled-spring', x: 300, y: 430, w: 112, h: 42, kind: 'route' },
       { id: 'wayward-wood', x: 484, y: 447, w: 116, h: 40, kind: 'forest' },
       { id: 'heavenward-lookout', x: 660, y: 424, w: 136, h: 42, kind: 'route' },
+      { id: 'wayward-cave', x: 630, y: 399, w: 38, h: 24, kind: 'cave' },
     ],
     edges: [],
   },
