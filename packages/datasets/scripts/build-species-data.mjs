@@ -97,14 +97,9 @@ const movesByVersionGroup = {}; // slug -> { versionGroup -> Set<move> }
 const levelUpByVersionGroup = {}; // slug -> { versionGroup -> Map<move, level> }
 const chainUrlBySpecies = {};
 const missing = [];
-await mapPool(slugs, async (slug) => {
-  let mon;
-  try {
-    mon = await fetchJson(`https://pokeapi.co/api/v2/pokemon/${slug}`);
-  } catch {
-    missing.push(slug);
-    return;
-  }
+// stats, types, the all-games movepool and the per-version-group breakdowns
+// (movepool + level-up learn levels) for one /pokemon response
+function ingest(slug, mon) {
   stats[slug] = Object.fromEntries(mon.stats.map((s) => [s.stat.name, s.base_stat]));
   types[slug] = mon.types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
   moves[slug] = [...new Set(mon.moves.map((m) => m.move.name))].sort();
@@ -121,6 +116,16 @@ await mapPool(slugs, async (slug) => {
       }
     }
   }
+}
+await mapPool(slugs, async (slug) => {
+  let mon;
+  try {
+    mon = await fetchJson(`https://pokeapi.co/api/v2/pokemon/${slug}`);
+  } catch {
+    missing.push(slug);
+    return;
+  }
+  ingest(slug, mon);
   try {
     const sp = await fetchJson(mon.species.url);
     chainUrlBySpecies[slug] = { chain: sp.evolution_chain?.url, base: sp.name };
@@ -129,6 +134,126 @@ await mapPool(slugs, async (slug) => {
   }
 });
 if (missing.length) console.warn(`no /pokemon for: ${missing.join(', ')}`);
+
+// 3. Evolution info: for each species, what it evolves into and how.
+function walk(node, out) {
+  for (const evo of node.evolves_to) {
+    const d = evo.evolution_details?.[0] ?? {};
+    out[node.species.name] = out[node.species.name] ?? [];
+    out[node.species.name].push({
+      to: evo.species.name,
+      trigger: d.trigger?.name ?? null,
+      minLevel: d.min_level ?? null,
+      item: d.item?.name ?? d.held_item?.name ?? null,
+      // extra condition detail for the evolve-panel requirement labels;
+      // omitted when absent to keep the JSON lean
+      ...(d.min_happiness != null ? { minHappiness: d.min_happiness } : {}),
+      ...(d.time_of_day ? { timeOfDay: d.time_of_day } : {}),
+      ...(d.known_move?.name ? { knownMove: d.known_move.name } : {}),
+      ...(d.location?.name ? { location: d.location.name } : {}),
+    });
+    walk(evo, out);
+  }
+}
+const evolutions = {};
+const chainUrls = [...new Set(Object.values(chainUrlBySpecies).map((c) => c.chain).filter(Boolean))];
+const evoByBase = {};
+await mapPool(chainUrls, async (url) => {
+  const chain = await fetchJson(url);
+  walk(chain.chain, evoByBase);
+});
+
+// Evolution-line members reachable from a referenced species but not themselves
+// referenced anywhere (Rowlet is a PLA starter, but Dartrix / Hisuian Decidueye
+// are only reached by evolving it). Fetch their stats/types/moves so an evolved
+// mon shows its typing, stats and move pool like any other. evoByBase already
+// holds every chain member (each `from` plus all its `to` targets), so this
+// covers whole lines transitively. Their per-version-group moves are kept too,
+// so steps 2b/2c below give them per-game movepools and level-up learnsets.
+const evoMembers = new Set();
+for (const [from, steps] of Object.entries(evoByBase)) {
+  evoMembers.add(from);
+  for (const s of steps) evoMembers.add(s.to);
+}
+const extraSlugs = [...evoMembers].filter((s) => !(s in stats)).sort();
+await mapPool(extraSlugs, async (slug) => {
+  let mon;
+  try {
+    mon = await fetchJson(`https://pokeapi.co/api/v2/pokemon/${slug}`);
+  } catch {
+    // species name with no default-slug /pokemon (forms: wormadam, basculegion,
+    // darmanitan, …) — resolve the default variety via /pokemon-species.
+    try {
+      const sp = await fetchJson(`https://pokeapi.co/api/v2/pokemon-species/${slug}`);
+      const def = sp.varieties?.find((v) => v.is_default)?.pokemon?.url;
+      if (!def) return void missing.push(slug);
+      mon = await fetchJson(def);
+    } catch {
+      return void missing.push(slug);
+    }
+  }
+  ingest(slug, mon);
+});
+if (extraSlugs.length) console.log(`+${extraSlugs.length} evolution-line species (types/stats/moves)`);
+
+// map back to every referenced slug (forms inherit their base species' evo),
+// plus the evolution-line members just fetched (keyed by their own name)
+for (const slug of [...slugs, ...extraSlugs]) {
+  const base = chainUrlBySpecies[slug]?.base ?? slug;
+  if (base && evoByBase[base]) evolutions[slug] = evoByBase[base];
+}
+console.log(`${Object.keys(evolutions).length} species with evolutions`);
+
+// Each game's species set grows to cover the whole evolution line of every
+// species it references: evolved forms you only get by evolving (PLA's
+// Weavile, Overqwil, Wyrdeer, Basculegion, the Eeveelutions, starter
+// mid-stages…) need that game's level-up learnset too. A member only gets
+// per-game data if PokeAPI has it in that game's version groups, so a line
+// member the game doesn't have (e.g. Sylveon in PLA) adds nothing.
+const lineOf = new Map(); // species name -> Set of names in its evolution line
+for (const [from, steps] of Object.entries(evoByBase)) {
+  for (const to of steps.map((s) => s.to)) {
+    const merged = new Set([...(lineOf.get(from) ?? [from]), ...(lineOf.get(to) ?? [to])]);
+    for (const n of merged) lineOf.set(n, merged);
+  }
+}
+for (const [gameId, gameSet] of Object.entries(speciesByGame)) {
+  const before = gameSet.size;
+  for (const slug of [...gameSet]) {
+    const base = chainUrlBySpecies[slug]?.base ?? slug;
+    for (const member of lineOf.get(base) ?? []) if (member in stats) gameSet.add(member);
+  }
+  if (gameSet.size > before) console.log(`${gameId}: +${gameSet.size - before} evolution-line species`);
+}
+// Regional evolutions the chains don't name: PokeAPI's chain lists the base
+// species (typhlosion), but in PLA Quilava becomes Typhlosion-Hisui. For each
+// regional suffix a game already uses, try that variety of every line member
+// it has; one that exists in PokeAPI is fetched and joins the game's set.
+const REGIONAL = ['-hisui', '-galar', '-alola', '-paldea'];
+const regionalWanted = new Map(); // slug -> Set<gameId>
+for (const [gameId, gameSet] of Object.entries(speciesByGame)) {
+  const suffixes = REGIONAL.filter((suf) => [...gameSet].some((s) => s.endsWith(suf)));
+  for (const slug of [...gameSet]) {
+    if (REGIONAL.some((suf) => slug.endsWith(suf))) continue;
+    for (const suf of suffixes) {
+      const v = `${slug}${suf}`;
+      if (!gameSet.has(v)) (regionalWanted.get(v) ?? regionalWanted.set(v, new Set()).get(v)).add(gameId);
+    }
+  }
+}
+const regionalFound = [];
+await mapPool([...regionalWanted.keys()].sort(), async (slug) => {
+  if (!(slug in stats)) {
+    try {
+      ingest(slug, await fetchJson(`https://pokeapi.co/api/v2/pokemon/${slug}`));
+    } catch {
+      return; // no such regional variety
+    }
+  }
+  regionalFound.push(slug);
+  for (const gameId of regionalWanted.get(slug)) speciesByGame[gameId].add(slug);
+});
+if (regionalFound.length) console.log(`+${regionalFound.length} regional evolution varieties: ${regionalFound.sort().join(', ')}`);
 
 // 2b. Per-game movepools: for each game, each of its referenced species gets
 // the union of moves across that game's version groups (base + DLC). Species
@@ -180,76 +305,6 @@ for (const [gameId, vgs] of Object.entries(versionGroupsByGame)) {
   console.log(`${gameId}: level-up learnsets for ${Object.keys(perGame).length}/${speciesByGame[gameId].size} species`);
 }
 
-// 3. Evolution info: for each species, what it evolves into and how.
-function walk(node, out) {
-  for (const evo of node.evolves_to) {
-    const d = evo.evolution_details?.[0] ?? {};
-    out[node.species.name] = out[node.species.name] ?? [];
-    out[node.species.name].push({
-      to: evo.species.name,
-      trigger: d.trigger?.name ?? null,
-      minLevel: d.min_level ?? null,
-      item: d.item?.name ?? d.held_item?.name ?? null,
-      // extra condition detail for the evolve-panel requirement labels;
-      // omitted when absent to keep the JSON lean
-      ...(d.min_happiness != null ? { minHappiness: d.min_happiness } : {}),
-      ...(d.time_of_day ? { timeOfDay: d.time_of_day } : {}),
-      ...(d.known_move?.name ? { knownMove: d.known_move.name } : {}),
-      ...(d.location?.name ? { location: d.location.name } : {}),
-    });
-    walk(evo, out);
-  }
-}
-const evolutions = {};
-const chainUrls = [...new Set(Object.values(chainUrlBySpecies).map((c) => c.chain).filter(Boolean))];
-const evoByBase = {};
-await mapPool(chainUrls, async (url) => {
-  const chain = await fetchJson(url);
-  walk(chain.chain, evoByBase);
-});
-
-// Evolution-line members reachable from a referenced species but not themselves
-// referenced anywhere (Rowlet is a PLA starter, but Dartrix / Hisuian Decidueye
-// are only reached by evolving it). Fetch their stats/types/moves so an evolved
-// mon shows its typing, stats and move pool like any other. evoByBase already
-// holds every chain member (each `from` plus all its `to` targets), so this
-// covers whole lines transitively. Per-game movepools aren't built for them
-// (steps 2b/2c already ran) — the app falls back to the all-games union pool.
-const evoMembers = new Set();
-for (const [from, steps] of Object.entries(evoByBase)) {
-  evoMembers.add(from);
-  for (const s of steps) evoMembers.add(s.to);
-}
-const extraSlugs = [...evoMembers].filter((s) => !(s in stats)).sort();
-await mapPool(extraSlugs, async (slug) => {
-  let mon;
-  try {
-    mon = await fetchJson(`https://pokeapi.co/api/v2/pokemon/${slug}`);
-  } catch {
-    // species name with no default-slug /pokemon (forms: wormadam, basculegion,
-    // darmanitan, …) — resolve the default variety via /pokemon-species.
-    try {
-      const sp = await fetchJson(`https://pokeapi.co/api/v2/pokemon-species/${slug}`);
-      const def = sp.varieties?.find((v) => v.is_default)?.pokemon?.url;
-      if (!def) return void missing.push(slug);
-      mon = await fetchJson(def);
-    } catch {
-      return void missing.push(slug);
-    }
-  }
-  stats[slug] = Object.fromEntries(mon.stats.map((s) => [s.stat.name, s.base_stat]));
-  types[slug] = mon.types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
-  moves[slug] = [...new Set(mon.moves.map((m) => m.move.name))].sort();
-});
-if (extraSlugs.length) console.log(`+${extraSlugs.length} evolution-line species (types/stats/moves)`);
-
-// map back to every referenced slug (forms inherit their base species' evo),
-// plus the evolution-line members just fetched (keyed by their own name)
-for (const slug of [...slugs, ...extraSlugs]) {
-  const base = chainUrlBySpecies[slug]?.base ?? slug;
-  if (base && evoByBase[base]) evolutions[slug] = evoByBase[base];
-}
-console.log(`${Object.keys(evolutions).length} species with evolutions`);
 
 // 4. Move types: fetch /move for each distinct move → its type. Includes both
 // species movepools and trainer-roster moves (some roster moves are in no
