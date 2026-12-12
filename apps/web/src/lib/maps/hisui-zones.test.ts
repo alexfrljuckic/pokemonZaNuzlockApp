@@ -23,8 +23,8 @@ describe('HISUI_ZONE_MAPS', () => {
       for (const node of map.nodes) {
         expect(zoneAreaIds.has(node.id), `${zoneId} node "${node.id}" is not an area of that zone`).toBe(true);
       }
-      // near-total coverage: at most one list-only area per zone (wayward-cave
-      // is a hidden cave the in-game map doesn't label)
+      // near-total coverage: at most one list-only area per zone (only
+      // Alabaster's icepeak-cavern is still list-only)
       expect(zoneAreaIds.size - map.nodes.length, `${zoneId} unmapped area count`).toBeLessThanOrEqual(1);
     }
   });
