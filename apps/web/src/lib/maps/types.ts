@@ -23,8 +23,8 @@ export interface GameMap {
   nodes: MapNode[];
   edges: Array<[string, string]>; // decorative wayfinding lines only, not gameplay adjacency
   /** Land the initial view zoomed in on the "up next" frontier instead of the
-   * whole map. Only worth it for maps whose shape makes the full view unhelpful
-   * (Galar's landscape triptych). Other maps open fully zoomed-out. */
+   * whole map. No map uses it now: a too-tall map (Galar) opens a normal-size
+   * window centred on the frontier instead (see RouteMap MAX_FRAME_RATIO). */
   autoZoomToFrontier?: boolean;
   /** Highlight EVERY unresolved node, not just the sliding "up next" window.
    * For maps with a busy backdrop where small nodes are hard to spot (BDSP's

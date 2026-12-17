@@ -19,6 +19,11 @@ const MAX_ZOOM = 8;
 // still pinch/zoom to MAX_ZOOM by hand).
 const MIN_AUTO_ZOOM = 1.9;
 const MAX_AUTO_ZOOM = 3.5;
+// The map window is never taller than this × its width. Every map but Galar
+// already fits (they're at most 1.2); Galar's base region is 2.55× taller than
+// wide, so it shows a window of the map, opened over the "up next" area, and
+// the player drags to see the rest.
+const MAX_FRAME_RATIO = 1.2;
 
 type MapView = { x: number; y: number; scale: number };
 
@@ -76,6 +81,10 @@ export function RouteMap({
     [areas, state, milestones, nodeIds],
   );
   const { w, h } = map.viewBox;
+  // the at-rest window (scale 1): the whole map, unless it's too tall
+  const fw = w;
+  const fh = Math.min(h, w * MAX_FRAME_RATIO);
+  const framed = fh < h;
 
   // Zoom + pan via the SVG viewBox, so the whole map always fits the screen
   // at rest (crucial on phones) and regions become finger-sized when zoomed.
@@ -90,8 +99,8 @@ export function RouteMap({
 
   const clampView = (v: MapView): MapView => {
     const scale = Math.min(Math.max(v.scale, 1), MAX_ZOOM);
-    const vw = w / scale;
-    const vh = h / scale;
+    const vw = fw / scale;
+    const vh = fh / scale;
     return {
       scale,
       x: Math.min(Math.max(v.x, 0), w - vw),
@@ -107,13 +116,31 @@ export function RouteMap({
     const maxX = Math.max(...ns.map((n) => n.x + n.w));
     const maxY = Math.max(...ns.map((n) => n.y + n.h));
     const pad = 0.35; // breathing room around the frontier so it isn't edge-to-edge
-    const bw = (maxX - minX) * (1 + pad * 2) || w;
-    const bh = (maxY - minY) * (1 + pad * 2) || h;
+    const bw = (maxX - minX) * (1 + pad * 2) || fw;
+    const bh = (maxY - minY) * (1 + pad * 2) || fh;
     // Always land zoomed in (MIN_AUTO_ZOOM) even when the frontier is spread out
     // early on — centre on it so the "up next" region fills the view; the player
     // pans/resets to see the rest.
-    const scale = Math.max(MIN_AUTO_ZOOM, Math.min(MAX_AUTO_ZOOM, Math.min(w / bw, h / bh)));
-    return clampView({ scale, x: (minX + maxX) / 2 - w / scale / 2, y: (minY + maxY) / 2 - h / scale / 2 });
+    const scale = Math.max(MIN_AUTO_ZOOM, Math.min(MAX_AUTO_ZOOM, Math.min(fw / bw, fh / bh)));
+    return clampView({ scale, x: (minX + maxX) / 2 - fw / scale / 2, y: (minY + maxY) / 2 - fh / scale / 2 });
+  };
+
+  /** The view a map opens on (and ⛶ returns to). Opt-in maps zoom onto the
+   * frontier; a framed (too-tall) map centres its window on the frontier at
+   * normal size; every other map shows in full. */
+  const homeView = (): MapView => {
+    const fnodes = map.nodes.filter((n) => frontier.has(n.id));
+    if (map.autoZoomToFrontier && fnodes.length) return fitToNodes(fnodes);
+    // the frontier is in progression order, so its first area is where you're
+    // heading; centre the window on that one, not the whole (possibly
+    // map-spanning) frontier
+    const next = [...frontier].map((id) => mapNode(id)).find(Boolean);
+    if (framed && next) {
+      return clampView({ scale: 1, x: next.x + next.w / 2 - fw / 2, y: next.y + next.h / 2 - fh / 2 });
+    }
+    // framed with nothing up next (fresh run or all done): the map's start,
+    // which is the bottom for Galar (Postwick)
+    return { x: 0, y: framed ? h - fh : 0, scale: 1 };
   };
 
   // Land the view on the "up next" frontier area(s) — zoomed in on where you
@@ -121,11 +148,7 @@ export function RouteMap({
   // Keyed on `map` only, so it sets the initial view without fighting the
   // user's later manual pan/zoom as areas resolve.
   useEffect(() => {
-    const fnodes = map.nodes.filter((n) => frontier.has(n.id));
-    // Only maps that opt in (Galar's awkward triptych) land pre-zoomed on the
-    // frontier; every other map opens fully zoomed-out at rest.
-    const initial =
-      map.autoZoomToFrontier && fnodes.length ? fitToNodes(fnodes) : { x: 0, y: 0, scale: 1 };
+    const initial = homeView();
     viewRef.current = initial;
     setView(initial);
     pointers.current.clear();
@@ -143,10 +166,10 @@ export function RouteMap({
   const zoomBy = (factor: number, clientX?: number, clientY?: number) => {
     const cur = viewRef.current;
     const scale = Math.min(Math.max(cur.scale * factor, 1), MAX_ZOOM);
-    const vw = w / cur.scale;
-    const vh = h / cur.scale;
-    const nw = w / scale;
-    const nh = h / scale;
+    const vw = fw / cur.scale;
+    const vh = fh / cur.scale;
+    const nw = fw / scale;
+    const nh = fh / scale;
     const rect = svgRef.current?.getBoundingClientRect();
     // fraction of the viewport the anchor point sits at (default: center)
     const fx = rect && clientX != null ? (clientX - rect.left) / rect.width : 0.5;
@@ -192,12 +215,12 @@ export function RouteMap({
           /* ignore */
         }
       }
-      if (dragging.current && viewRef.current.scale > 1) {
+      if (dragging.current && (viewRef.current.scale > 1 || framed)) {
         const rect = svgRef.current?.getBoundingClientRect();
         if (rect) {
           const cur = viewRef.current;
-          const vw = w / cur.scale;
-          const vh = h / cur.scale;
+          const vw = fw / cur.scale;
+          const vh = fh / cur.scale;
           applyView({
             ...cur,
             x: cur.x - ((e.clientX - prev.x) * vw) / rect.width,
@@ -255,9 +278,13 @@ export function RouteMap({
   const hoveredNode = hovered ? mapNode(hovered) : null;
   const hoveredState = hoveredArea ? areaProgress(hoveredArea, state).node : null;
 
-  const vw = w / view.scale;
-  const vh = h / view.scale;
+  const vw = fw / view.scale;
+  const vh = fh / view.scale;
   const zoomed = view.scale > 1.001;
+  // a framed map drags at normal size too
+  const pannable = zoomed || framed;
+  const home = homeView();
+  const atHome = Math.abs(view.scale - home.scale) < 0.001 && Math.abs(view.x - home.x) < 1 && Math.abs(view.y - home.y) < 1;
   const tipVisible =
     hoveredNode &&
     hoveredNode.x + hoveredNode.w / 2 >= view.x &&
@@ -278,10 +305,11 @@ export function RouteMap({
       <svg
         ref={svgRef}
         viewBox={`${view.x} ${view.y} ${vw} ${vh}`}
-        className={`route-map-svg${bgOk ? '' : ' route-map-no-bg'}${zoomed ? ' route-map-zoomed' : ''}`}
-        // When zoomed, one finger pans the map, so claim all touches; at rest
-        // let vertical swipes keep scrolling the page (pinch still reaches us).
-        style={{ aspectRatio: `${w} / ${h}`, touchAction: zoomed ? 'none' : 'pan-y' }}
+        className={`route-map-svg${bgOk ? '' : ' route-map-no-bg'}${pannable ? ' route-map-zoomed' : ''}`}
+        // When the map can pan (zoomed, or a framed map like Galar), one finger
+        // pans it, so claim all touches; otherwise let vertical swipes keep
+        // scrolling the page (pinch still reaches us).
+        style={{ aspectRatio: `${fw} / ${fh}`, touchAction: pannable ? 'none' : 'pan-y' }}
         role="img"
         aria-label={map.ariaLabel}
         onPointerDown={onPointerDown}
@@ -430,9 +458,10 @@ export function RouteMap({
         </button>
         <button
           type="button"
-          aria-label="Reset zoom"
-          disabled={!zoomed}
-          onClick={() => applyView({ x: 0, y: 0, scale: 1 })}
+          aria-label="Reset view"
+          title={framed ? 'Back to the up-next area' : 'Show the whole map'}
+          disabled={atHome}
+          onClick={() => applyView(home)}
         >
           ⛶
         </button>
