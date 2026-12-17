@@ -39941,7 +39941,8 @@
             "ability": "blaze"
           }
         ]
-      }
+      },
+      "trainerSprite": "hop"
     },
     {
       "id": "rival-hop-motostoke-1",
@@ -40079,7 +40080,8 @@
             "ability": "blaze"
           }
         ]
-      }
+      },
+      "trainerSprite": "hop"
     },
     {
       "id": "rival-hop-motostoke-2",
@@ -40213,7 +40215,8 @@
             "ability": "blaze"
           }
         ]
-      }
+      },
+      "trainerSprite": "hop"
     },
     {
       "id": "rival-bede-galar-mine",
@@ -40252,7 +40255,8 @@
           ],
           "ability": "healer"
         }
-      ]
+      ],
+      "trainerSprite": "bede"
     },
     {
       "id": "gym-1-milo",
@@ -40431,7 +40435,8 @@
             "ability": "blaze"
           }
         ]
-      }
+      },
+      "trainerSprite": "hop"
     },
     {
       "id": "rival-bede-galar-mine-2",
@@ -40479,7 +40484,8 @@
           ],
           "ability": "healer"
         }
-      ]
+      ],
+      "trainerSprite": "bede"
     },
     {
       "id": "rival-hop-galar-mine-2",
@@ -40629,7 +40635,8 @@
             "ability": "blaze"
           }
         ]
-      }
+      },
+      "trainerSprite": "hop"
     },
     {
       "id": "gym-2-nessa",
@@ -40712,7 +40719,8 @@
           ],
           "ability": "hunger-switch"
         }
-      ]
+      ],
+      "trainerSprite": "marnie"
     },
     {
       "id": "gym-3-kabu",
@@ -40940,7 +40948,8 @@
             "ability": "blaze"
           }
         ]
-      }
+      },
+      "trainerSprite": "hop"
     },
     {
       "id": "rival-bede-stow-on-side",
@@ -40990,7 +40999,8 @@
           ],
           "ability": "healer"
         }
-      ]
+      ],
+      "trainerSprite": "bede"
     },
     {
       "id": "gym-4-bea-allister",
@@ -41324,7 +41334,8 @@
             "ability": "blaze"
           }
         ]
-      }
+      },
+      "trainerSprite": "hop"
     },
     {
       "id": "gym-6-gordie-melony",
@@ -41607,7 +41618,8 @@
             "ability": "blaze"
           }
         ]
-      }
+      },
+      "trainerSprite": "hop"
     },
     {
       "id": "rival-marnie-route-9",
@@ -41661,7 +41673,8 @@
           ],
           "ability": "hunger-switch"
         }
-      ]
+      ],
+      "trainerSprite": "marnie"
     },
     {
       "id": "gym-7-piers",

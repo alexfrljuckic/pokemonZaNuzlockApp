@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { GAMES } from '../games';
 import {
   spriteFallbackUrl,
   spriteUrl,
@@ -64,13 +65,17 @@ describe('trainerKeyFromClass', () => {
     expect(trainerKeyFromClass('Team Rocket Grunt')).toBe('rocketgrunt');
     expect(trainerKeyFromClass('Team Yell Grunt')).toBe('yellgrunt');
     expect(trainerKeyFromClass('Team Yell Grunts')).toBe('yellgrunt');
+    // checked against the Showdown CDN when added
+    expect(trainerKeyFromClass('Engineer')).toBe('worker');
+    expect(trainerKeyFromClass('Furisode Girl')).toBe('kimonogirl');
+    expect(trainerKeyFromClass('Team Flare')).toBe('flaregrunt');
   });
 
   it('leaves classes with no reasonable match to squash (→ generic fallback)', () => {
     // These have no Showdown sprite; TrainerSprite renders the generic
     // silhouette for them rather than pointing at a guessed 404 URL.
     expect(trainerKeyFromClass('Commander')).toBe('commander');
-    expect(trainerKeyFromClass('Engineer')).toBe('engineer');
+    expect(trainerKeyFromClass('Tamer')).toBe('tamer');
     expect(trainerKeyFromClass('Gamer')).toBe('gamer');
   });
 });
@@ -109,5 +114,30 @@ describe('trainerKeyFromMilestone', () => {
     expect(trainerKeyFromMilestone('gym-3-surge')).toBe('ltsurge');
     expect(trainerKeyFromMilestone('e4-lorelei')).toBe('lorelei-gen1');
     expect(trainerKeyFromMilestone('e4-agatha')).toBe('agatha-gen1');
+  });
+});
+
+describe('boss sprite keys across every game', () => {
+  // A boss without a trainerSprite falls back to the last word of its id, which
+  // for rival fights is a place ("rival-hop-route-5" → "5"): those must name
+  // their trainer explicitly, or be a Pokémon fight.
+  it('never resolves to a number or a place name', () => {
+    for (const g of GAMES) {
+      for (const m of g.dataset.milestones) {
+        if (m.species) continue;
+        const key = m.trainerSprite ?? trainerKeyFromMilestone(m.id);
+        expect(key, `${g.dataset.gameId}/${m.id}`).not.toMatch(/^\d+$/);
+        // a rival's key must be their own name (or set explicitly), never a place
+        if (m.id.startsWith('rival-') && !m.trainerSprite) {
+          expect(m.name.toLowerCase(), `${g.dataset.gameId}/${m.id} resolves to "${key}"`).toContain(key);
+        }
+      }
+    }
+  });
+
+  it('maps PokeAPI default-form slugs to the plain Showdown sprite', () => {
+    expect(spriteUrl('lycanroc-midday')).toMatch(/\/gen5\/lycanroc\.png$/);
+    expect(spriteUrl('mr-mime-galar')).toMatch(/\/gen5\/mrmime-galar\.png$/);
+    expect(spriteUrl('urshifu-rapid-strike')).toMatch(/\/gen5\/urshifu-rapidstrike\.png$/);
   });
 });

@@ -12392,7 +12392,8 @@
             "heldItem": "booster-energy"
           }
         ]
-      }
+      },
+      "trainerSprite": "blue"
     }
   ],
   "mechanics": {
