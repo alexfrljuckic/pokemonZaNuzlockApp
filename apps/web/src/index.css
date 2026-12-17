@@ -416,6 +416,7 @@ label {
 
 select,
 input[type='text'],
+input[type='search'],
 input[type='number'],
 textarea {
   width: 100%;
@@ -1541,12 +1542,54 @@ input[aria-invalid='true'] {
   grid-template-columns: 1fr;
   gap: 0.6rem;
 }
-/* Boss Fights: cap the list to ~3.5 rows and scroll; MilestonesTab scrolls
-   the "up next" boss to the top on open. */
-.milestone-card-grid.boss-scroll {
-  max-height: 540px;
-  overflow-y: auto;
-  padding-right: 0.3rem;
+/* Boss Fights / Trainers: To fight · Defeated · All filter (+ search), then an
+   "Up next" section and the rest. No nested scroll box: beaten opponents are
+   filtered out instead, so the next one is always at the top. */
+.opponent-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.5rem 0 0.75rem;
+}
+.opponent-filter-views {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.opponent-filter-views button {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.opponent-filter-views button.active {
+  background: var(--accent);
+  color: var(--bg);
+}
+.opponent-filter-count {
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+.opponent-filter-search {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+}
+.opponent-section-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 0.9rem 0 0.4rem;
+}
+@media (max-width: 560px) {
+  /* phones: the three filter buttons share the full width */
+  .opponent-filter-views { display: flex; width: 100%; }
+  .opponent-filter-views button { flex: 1; padding: 0.45rem 0.3rem; }
 }
 
 /* the condensed strip: head | roster | status+action, wrapping on phones */

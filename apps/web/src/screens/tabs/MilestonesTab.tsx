@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
 import {
   chosenStarter,
   difficultyForPreset,
@@ -12,6 +12,7 @@ import {
 import { appendEvent } from '../../lib/db';
 import { openBossOrderFor } from '../../games';
 import { MilestoneCard } from '../../components/MilestoneCard';
+import { OpponentFilter, type OpponentView } from '../../components/OpponentFilter';
 
 export function MilestonesTab({
   runId,
@@ -28,13 +29,7 @@ export function MilestonesTab({
   // read-only (spectator): no clear/next-pick buttons, no Declare Victory.
   const editable = runId != null && onChange != null;
   const boss = nextBoss(state, ctx);
-  // On open, scroll the "up next" boss to the top of the height-capped list.
-  const gridRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const grid = gridRef.current;
-    const next = grid?.querySelector<HTMLElement>('.milestone-card.next');
-    if (grid && next) grid.scrollTop += next.getBoundingClientRect().top - grid.getBoundingClientRect().top;
-  }, []);
+  const [view, setView] = useState<OpponentView>('todo');
   const violations = validateTeam(state, ctx);
   const starter = chosenStarter(state);
   // Radical Red: pick the boss roster for the run's difficulty tier (Normal /
@@ -44,8 +39,22 @@ export function MilestonesTab({
   // a next target; the picker shows only for open-order games (SV).
   const openBoss = openBossOrderFor(ctx.dataset.gameId);
   const milestones = milestonesFor(ctx.dataset, state.version, state.ruleset).sort((a, b) => a.order - b.order);
-  const clearedCount = milestones.filter((m) => state.milestonesCleared.includes(m.id)).length;
+  const isCleared = (id: string) => state.milestonesCleared.includes(id);
+  const clearedCount = milestones.filter((m) => isCleared(m.id)).length;
   const allCleared = milestones.length > 0 && clearedCount === milestones.length;
+  const todo = milestones.filter((m) => !isCleared(m.id));
+  // "Up next": the boss that sets the level cap, plus (linear games) any
+  // unbeaten fight that comes before it, such as a rival on the way. Open-order
+  // games show just the picked/next boss. Falls back to the first unbeaten
+  // fight once every cap boss is down.
+  const upNext = !boss
+    ? todo.slice(0, 1)
+    : openBoss
+      ? [boss]
+      : todo.filter((m) => m.order <= boss.order);
+  const upNextIds = new Set(upNext.map((m) => m.id));
+  const shown =
+    view === 'todo' ? todo.filter((m) => !upNextIds.has(m.id)) : view === 'done' ? milestones.filter((m) => isCleared(m.id)) : milestones;
 
   async function clear(id: string) {
     if (!runId || !onChange) return;
@@ -70,6 +79,23 @@ export function MilestonesTab({
     await onChange();
   }
 
+  const card = (m: (typeof milestones)[number], open: boolean) => (
+    <MilestoneCard
+      key={m.id}
+      milestone={m}
+      roster={milestoneRoster(m, starter, difficulty) ?? []}
+      gameId={ctx.dataset.gameId}
+      cleared={isCleared(m.id)}
+      isNext={boss?.id === m.id}
+      isPinnedNext={state.nextBossId === m.id}
+      initiallyExpanded={open}
+      onClear={editable ? () => clear(m.id) : undefined}
+      onSetNext={
+        editable && openBoss && m.aceLevel !== null && m.countsForLevelCap !== false ? () => setNext(m.id) : undefined
+      }
+    />
+  );
+
   return (
     <section>
       <h2>
@@ -87,25 +113,24 @@ export function MilestonesTab({
         </div>
       )}
 
-      <div className="milestone-card-grid boss-scroll" ref={gridRef}>
-        {milestones.map((m) => (
-          <MilestoneCard
-            key={m.id}
-            milestone={m}
-            roster={milestoneRoster(m, starter, difficulty) ?? []}
-            gameId={ctx.dataset.gameId}
-            cleared={state.milestonesCleared.includes(m.id)}
-            isNext={boss?.id === m.id}
-            isPinnedNext={state.nextBossId === m.id}
-            onClear={editable ? () => clear(m.id) : undefined}
-            onSetNext={
-              editable && openBoss && m.aceLevel !== null && m.countsForLevelCap !== false
-                ? () => setNext(m.id)
-                : undefined
-            }
-          />
-        ))}
-      </div>
+      <OpponentFilter view={view} onView={setView} todo={todo.length} done={clearedCount} />
+
+      {view === 'todo' && upNext.length > 0 && (
+        <>
+          <h3 className="opponent-section-title">Up next</h3>
+          <div className="milestone-card-grid">{upNext.map((m) => card(m, true))}</div>
+        </>
+      )}
+      {view === 'todo' && todo.length === 0 && milestones.length > 0 && (
+        <p className="muted">Every boss is defeated.</p>
+      )}
+      {shown.length > 0 && (
+        <>
+          {view === 'todo' && upNext.length > 0 && <h3 className="opponent-section-title">Later</h3>}
+          <div className="milestone-card-grid">{shown.map((m) => card(m, false))}</div>
+        </>
+      )}
+      {view === 'done' && shown.length === 0 && <p className="muted">No bosses defeated yet.</p>}
 
       {editable && allCleared && state.status === 'active' && (
         <button onClick={declareVictory}>Declare Victory</button>
