@@ -10,8 +10,6 @@ export const GALAR_MAP: GameMap = {
   viewBox: { w: 382, h: 976 },
   backdropSrc: '/maps/galar.png',
   ariaLabel: 'Galar route map',
-  // Tall and dense around the Wild Area — land on the frontier, not the full view.
-  autoZoomToFrontier: true,
   nodes: [
     // — south: Postwick / Wedgehurst / Route 1-2 into the South Wild Area —
     { id: 'postwick', x: 207, y: 893, w: 55, h: 45, kind: 'town' },
