@@ -67,6 +67,25 @@ describe('alternate maps (Grand Underground, SV DLC regions)', () => {
     }
   });
 
+  it('splits Sword/Shield into Galar plus one map per DLC island, every area on exactly its map', () => {
+    expect(ALT_MAPS.swsh.map((m) => m.id)).toEqual(['isle-of-armor', 'crown-tundra']);
+    expect(MAP_NAME.swsh).toBe('Galar');
+    const base = new Set(GAME_MAPS.swsh.nodes.map((n) => n.id));
+    for (const alt of ALT_MAPS.swsh) {
+      const nodeIds = new Set(alt.map.nodes.map((n) => n.id));
+      const tagged = DATASETS.swsh.areas.filter((a) => a.tags.includes(alt.tag));
+      expect(tagged.length).toBeGreaterThan(0);
+      expect(tagged.filter((a) => !nodeIds.has(a.id)).map((a) => a.id)).toEqual([]);
+      expect([...nodeIds].filter((id) => base.has(id))).toEqual([]); // not also on Galar
+      for (const n of alt.map.nodes) {
+        expect(n.x >= 0 && n.y >= 0 && n.x + n.w <= alt.map.viewBox.w && n.y + n.h <= alt.map.viewBox.h, `${alt.id}/${n.id} in bounds`).toBe(true);
+      }
+    }
+    for (const n of GAME_MAPS.swsh.nodes) {
+      expect(n.x >= 0 && n.x + n.w <= GAME_MAPS.swsh.viewBox.w, `galar/${n.id} in bounds`).toBe(true);
+    }
+  });
+
   it('keeps BDSP on the same mechanism (Grand Underground)', () => {
     expect(ALT_MAPS.bdsp.map((m) => m.id)).toEqual(['grand-underground']);
     expect(MAP_NAME.bdsp).toBe('Sinnoh');
