@@ -318,7 +318,7 @@ export type RunEvent =
   | { seq: number; at: string; type: 'quest_reset'; payload: { questId: string } }
   | { seq: number; at: string; type: 'level_up'; payload: { pokemonId: string; level: number } }
   | { seq: number; at: string; type: 'moved'; payload: { pokemonId: string; to: 'party' | 'box' } }
-  | { seq: number; at: string; type: 'pokemon_updated'; payload: { pokemonId: string; nickname?: string; level?: number; heldItem?: string | null; moves?: string[]; nature?: string | null; ability?: string | null } }
+  | { seq: number; at: string; type: 'pokemon_updated'; payload: { pokemonId: string; nickname?: string; level?: number; heldItem?: string | null; moves?: string[]; nature?: string | null; ability?: string | null; /** per-trait: a value sets it, null clears it, absent keys stay */ traits?: Record<string, string | boolean | null> } }
   | { seq: number; at: string; type: 'pokemon_evolved'; payload: { pokemonId: string; toSpecies: string; level?: number } }
   | { seq: number; at: string; type: 'pokemon_evolution_reverted'; payload: { pokemonId: string } }
   | { seq: number; at: string; type: 'pokemon_devolved'; payload: { pokemonId: string; toSpecies: string } }
@@ -354,6 +354,10 @@ export interface PokemonInstance {
   nature?: string;
   ability?: string;
   shiny?: boolean;
+  /** Game-specific per-Pokémon traits, keyed by trait id: Scarlet/Violet's
+   * `teraType`, Sword/Shield's `gigantamax`, the Legends games' `alpha`. Which
+   * traits a game offers is app config; the engine just stores them. */
+  traits?: Record<string, string | boolean>;
   /** Stack of pre-evolution species (oldest first), maintained by the
    * pokemon_evolved / pokemon_evolution_reverted fold — powers un-evolve.
    * Species only: un-evolving corrects a wrong pick, it never rolls the

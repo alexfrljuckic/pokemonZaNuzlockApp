@@ -47,6 +47,17 @@ describe('pokemon_updated event', () => {
     expect(p.moves).toEqual(['tackle', 'growl']);
   });
 
+  it('merges game-specific traits per key; null clears one, the last clears the map', () => {
+    const events = [
+      ...base,
+      ev('pokemon_updated', { pokemonId: 'p1', traits: { teraType: 'fire', alpha: true } }),
+      ev('pokemon_updated', { pokemonId: 'p1', traits: { teraType: 'water' } }),
+    ];
+    expect(deriveState(events, ctx).pokemon['p1'].traits).toEqual({ teraType: 'water', alpha: true });
+    const cleared = [...events, ev('pokemon_updated', { pokemonId: 'p1', traits: { teraType: null, alpha: null } })];
+    expect(deriveState(cleared, ctx).pokemon['p1'].traits).toBeUndefined();
+  });
+
   it('null clears an optional field; unknown pokemonId is a no-op', () => {
     const events = [
       ...base,

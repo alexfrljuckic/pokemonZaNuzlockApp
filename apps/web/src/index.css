@@ -3012,6 +3012,15 @@ button.back-icon:hover:not(:disabled) {
 }
 .poke-edit-grid label input,
 .poke-edit-grid label .combobox { margin-top: 0; }
+/* yes/no per-game options (Alpha, Gigantamax Factor) sit inline */
+.poke-edit-grid label.poke-edit-flag {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: end;
+  min-height: 2.2rem;
+}
+.poke-edit-grid label.poke-edit-flag input { width: auto; }
 
 .poke-edit-moves {
   display: grid;
@@ -3274,6 +3283,16 @@ button.back-icon:hover:not(:disabled) {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
+}
+/* per-game option on the glance row (Tera type, G-Max, Alpha) */
+.mon-trait-chip {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 .mon-status-chip {
   font-size: 0.68rem;

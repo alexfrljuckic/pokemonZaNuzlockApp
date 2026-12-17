@@ -210,3 +210,39 @@ describe('MonCard ability editor', () => {
     expect(container.querySelector('.mon-card-meta')?.textContent).toContain('overgrow');
   });
 });
+
+describe('MonCard per-game fields', () => {
+  const noop = async () => {};
+  const labelsOf = async (p: typeof mon, gameId: string) => {
+    const r = await render(<MonCard p={p} gameId={gameId} runId="r1" onChange={noop} />);
+    await r.click(r.container.querySelector('.mon-card-head')!);
+    return [...r.container.querySelectorAll('.poke-edit-grid label')].map((l) => l.textContent ?? '');
+  };
+
+  it('hides Ability in both Legends games and Held item where the game has none', async () => {
+    const pla = await labelsOf(mon, 'pla');
+    expect(pla.some((t) => t.startsWith('Ability'))).toBe(false);
+    expect(pla.some((t) => t.startsWith('Held item'))).toBe(false); // PLA: no held items
+    const plza = await labelsOf(mon, 'plza');
+    expect(plza.some((t) => t.startsWith('Ability'))).toBe(false);
+    expect(plza.some((t) => t.startsWith('Held item'))).toBe(true); // Z-A has held items (Mega Stones)
+    const lgpe = await labelsOf(mon, 'lgpe');
+    expect(lgpe.some((t) => t.startsWith('Held item'))).toBe(false);
+  });
+
+  it('offers each game its own option: Alpha, Tera Type, Gigantamax (capable species only)', async () => {
+    expect((await labelsOf(mon, 'pla')).some((t) => t.includes('Alpha'))).toBe(true);
+    expect((await labelsOf(mon, 'sv')).some((t) => t.startsWith('Tera Type'))).toBe(true);
+    expect((await labelsOf({ ...mon, species: 'charizard' }, 'swsh')).some((t) => t.includes('Gigantamax'))).toBe(true);
+    expect((await labelsOf({ ...mon, species: 'wooloo' }, 'swsh')).some((t) => t.includes('Gigantamax'))).toBe(false);
+    expect((await labelsOf(mon, 'bdsp')).some((t) => /Alpha|Tera|Gigantamax/.test(t))).toBe(false);
+  });
+
+  it('drops "No item" from the condensed row in games without held items and shows set options as chips', async () => {
+    const r = await render(<MonCard p={{ ...mon, heldItem: undefined, traits: { alpha: true } }} gameId="pla" />);
+    expect(r.container.querySelector('.mon-card-meta')?.textContent).not.toContain('No item');
+    expect(r.container.querySelector('.mon-trait-chip')?.textContent).toBe('Alpha');
+    const sv = await render(<MonCard p={{ ...mon, traits: { teraType: 'fire' } }} gameId="sv" />);
+    expect(sv.container.querySelector('.mon-trait-chip')?.textContent).toBe('Tera Fire');
+  });
+});
