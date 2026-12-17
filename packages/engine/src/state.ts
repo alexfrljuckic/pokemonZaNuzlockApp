@@ -188,6 +188,14 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
           if (ev.payload.moves !== undefined) p.moves = ev.payload.moves;
           if (ev.payload.nature !== undefined) p.nature = ev.payload.nature ?? undefined;
           if (ev.payload.ability !== undefined) p.ability = ev.payload.ability ?? undefined;
+          if (ev.payload.traits) {
+            const traits = { ...p.traits };
+            for (const [k, v] of Object.entries(ev.payload.traits)) {
+              if (v === null) delete traits[k];
+              else traits[k] = v;
+            }
+            p.traits = Object.keys(traits).length ? traits : undefined;
+          }
         }
         break;
       }

@@ -30,6 +30,24 @@ export interface AltMapConfig {
   map: GameMap;
 }
 
+/** A game-specific per-Pokémon option shown on the Pokémon card's editor and
+ * glance row (Scarlet/Violet's Tera Type, Sword/Shield's Gigantamax Factor,
+ * the Legends games' Alpha). Stored as `PokemonInstance.traits[id]`. */
+export interface MonTraitDef {
+  id: string;
+  /** Editor label, e.g. "Tera Type". */
+  label: string;
+  /** 'select' picks one of `options`; 'flag' is a yes/no checkbox. */
+  kind: 'select' | 'flag';
+  options?: string[];
+  /** Chip text on the card's glance row when set, e.g. "Tera Fire". */
+  chip: (value: string | boolean) => string;
+  /** Hover text explaining the option. */
+  hint?: string;
+  /** Only offered for these species (e.g. Gigantamax-capable ones). */
+  appliesTo?: (species: string) => boolean;
+}
+
 export interface GameAppConfig {
   dataset: GameDataset;
   /** Accent color for the game-picker card (drives --card-color). */
@@ -50,8 +68,11 @@ export interface GameAppConfig {
    * order IS the boss order, so the picker is just noise. */
   openBossOrder?: boolean;
   /** Whether this game has Pokémon Abilities. Absent = true; set false for
-   * games without them (Let's Go Pikachu/Eevee) so the ability editor hides. */
+   * games without them (Let's Go Pikachu/Eevee and both Legends games) so the
+   * ability editor hides. Held items follow the dataset's `mechanics.heldItems`. */
   hasAbilities?: boolean;
+  /** Game-specific per-Pokémon options (see MonTraitDef). */
+  monTraits?: MonTraitDef[];
   /** One entry per slug in dataset.versions. */
   versions: Record<string, VersionAppConfig>;
 }

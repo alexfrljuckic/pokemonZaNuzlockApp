@@ -3,6 +3,7 @@ import dataset from '@nuzlocke/datasets/games/sv.json';
 import { KITAKAMI_MAP } from '../lib/maps/kitakami';
 import { PALDEA_MAP } from '../lib/maps/paldea';
 import { TERARIUM_MAP } from '../lib/maps/terarium';
+import { TERA_TYPE } from './traits';
 import type { GameAppConfig } from './types';
 
 export const svConfig: GameAppConfig = {
@@ -18,6 +19,7 @@ export const svConfig: GameAppConfig = {
   ],
   // gyms / titans / Team Star bases are cleared in any order the player likes
   openBossOrder: true,
+  monTraits: [TERA_TYPE],
   versions: {
     scarlet: { mascot: 'koraidon', theme: { id: 'sv-scarlet', name: 'Scarlet' } },
     violet: { mascot: 'miraidon', theme: { id: 'sv-violet', name: 'Violet' } },

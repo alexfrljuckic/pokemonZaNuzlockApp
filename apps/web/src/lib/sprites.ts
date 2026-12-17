@@ -71,6 +71,39 @@ const SPECIES_SPRITE_ALIAS: Record<string, string> = {
   'tauros-paldea-combat-breed': 'tauros-paldeacombat',
   'tauros-paldea-blaze-breed': 'tauros-paldeablaze',
   'tauros-paldea-aqua-breed': 'tauros-paldeaaqua',
+  // default-form slugs PokeAPI requires; Showdown files the plain species
+  // (every key below verified 200 on the Showdown gen5 sprite CDN)
+  'aegislash-shield': 'aegislash',
+  'basculegion-male': 'basculegion',
+  'darmanitan-standard': 'darmanitan',
+  'deoxys-normal': 'deoxys',
+  'enamorus-incarnate': 'enamorus',
+  'gourgeist-average': 'gourgeist',
+  'keldeo-ordinary': 'keldeo',
+  'landorus-incarnate': 'landorus',
+  'lycanroc-midday': 'lycanroc',
+  'meloetta-aria': 'meloetta',
+  'meowstic-male': 'meowstic',
+  'minior-red-meteor': 'minior-meteor',
+  'mr-mime-galar': 'mrmime-galar',
+  'necrozma-dawn': 'necrozma-dawnwings',
+  'necrozma-dusk': 'necrozma-duskmane',
+  'ogerpon-cornerstone-mask': 'ogerpon-cornerstone',
+  'ogerpon-hearthflame-mask': 'ogerpon-hearthflame',
+  'ogerpon-wellspring-mask': 'ogerpon-wellspring',
+  'oricorio-baile': 'oricorio',
+  'palafin-zero': 'palafin',
+  'pumpkaboo-average': 'pumpkaboo',
+  'pyroar-male': 'pyroar',
+  'shaymin-land': 'shaymin',
+  'squawkabilly-white-plumage': 'squawkabilly-white',
+  'tatsugiri-curly': 'tatsugiri',
+  'thundurus-incarnate': 'thundurus',
+  'tornadus-incarnate': 'tornadus',
+  'urshifu-single-strike': 'urshifu',
+  'urshifu-rapid-strike': 'urshifu-rapidstrike',
+  'wormadam-plant': 'wormadam',
+  'zygarde-50': 'zygarde',
 };
 
 // Showdown keeps shiny sprites in a sibling dir (gen5-shiny), not a subfolder.
@@ -125,8 +158,8 @@ export function trainerKeyFromMilestone(id: string): string {
 // Trainer classes whose squashed name doesn't match a real Showdown sprite
 // filename, remapped to the closest sprite that exists. Every value here was
 // verified to return 200 on the Showdown trainers CDN. Classes with no
-// reasonable Showdown match (Commander, Galactic Boss, Engineer, Tamer, Gamer,
-// Model, Colleagues, Music Crew, Medical Team, PI, Rail Staff, ...) are
+// reasonable Showdown match (Commander, Galactic Boss, Tamer, Gamer, PI,
+// Game Freak, League Club, Macro Cosmos, Rail Staff, ...) are
 // deliberately omitted so they fall through to the generic TrainerSprite fallback.
 const TRAINER_CLASS_ALIAS: Record<string, string> = {
   coachtrainer: 'acetrainer', // SwSh generic trainer class → generic ace sprite
@@ -144,6 +177,23 @@ const TRAINER_CLASS_ALIAS: Record<string, string> = {
   teamyellgrunt: 'yellgrunt',
   teamyellgrunts: 'yellgrunt',
   teamyellgruntgymtrainer: 'yellgrunt',
+  // classes whose squashed name has no Showdown file (verified 200 targets)
+  aceduo: 'acetrainer',
+  furisodegirl: 'kimonogirl',
+  hexmaniac: 'hexmaniac-gen6',
+  honeymooners: 'youngcouple-gen6',
+  madam: 'lady',
+  model: 'beauty',
+  musiccrew: 'musician',
+  mysterioussisters: 'twins-gen6',
+  pokefanfamily: 'pokefan',
+  punkcouple: 'punkguy',
+  rangers: 'pokemonranger',
+  swimmerm: 'swimmer-gen6',
+  teamflare: 'flaregrunt',
+  teamyell: 'yellgrunt',
+  colleagues: 'worker',
+  engineer: 'worker',
 };
 
 /** Best-effort Showdown trainer key from a trainer class ("Ace Trainer" →
@@ -184,6 +234,16 @@ const TRAINER_NAME_SPRITE: Record<string, string> = {
   beni: 'beni',
   kamado: 'kamado',
   volo: 'volo',
+  // X/Y gym leaders met as area trainers ("Leader" / "Successor" classes)
+  grant: 'grant',
+  korrina: 'korrina',
+  valerie: 'valerie',
+  // Indigo Disk BB League Elite Four
+  crispin: 'crispin',
+  lacey: 'lacey',
+  amarys: 'amarys',
+  drayton: 'drayton',
+  kieran: 'kieran',
 };
 
 /** Character-name key: drop any "(w/ Barry)" parenthetical, then squash like a

@@ -14,7 +14,7 @@ import {
   preEvolutionOf,
   typesFor,
 } from '../lib/speciesData';
-import { hasAbilitiesFor } from '../games';
+import { hasAbilitiesFor, hasHeldItemsFor, monTraitsFor } from '../games';
 import { evoItemHint, tradeHint } from '../lib/evolutionHints';
 import { clampLevel } from './CatchFields';
 import { SpriteImg } from './SpriteImg';
@@ -60,6 +60,8 @@ function EditForm({
   const [heldItem, setHeldItem] = useState(p.heldItem ?? '');
   const [nature, setNature] = useState(p.nature ?? '');
   const [ability, setAbility] = useState(p.ability ?? '');
+  const traitDefs = monTraitsFor(gameId, p.species);
+  const [traits, setTraits] = useState<Record<string, string | boolean>>(p.traits ?? {});
   const [moves, setMoves] = useState<string[]>([0, 1, 2, 3].map((i) => p.moves?.[i] ?? ''));
   const [saving, setSaving] = useState(false);
   const levelInvalid =
@@ -83,6 +85,12 @@ function EditForm({
       if (heldItem.trim() !== (p.heldItem ?? '')) payload.heldItem = heldItem.trim() || null;
       if (nature !== (p.nature ?? '')) payload.nature = nature || null;
       if (ability.trim() !== (p.ability ?? '')) payload.ability = ability.trim() || null;
+      const traitChanges: Record<string, string | boolean | null> = {};
+      for (const t of traitDefs) {
+        const next = traits[t.id] || null; // '' / false clear it
+        if (next !== (p.traits?.[t.id] ?? null)) traitChanges[t.id] = next;
+      }
+      if (Object.keys(traitChanges).length) payload.traits = traitChanges;
       const cleanMoves = moves.map((m) => m.trim()).filter(Boolean);
       if (JSON.stringify(cleanMoves) !== JSON.stringify(p.moves ?? [])) payload.moves = cleanMoves;
       if (Object.keys(payload).length > 1) {
@@ -127,10 +135,12 @@ function EditForm({
             </span>
           )}
         </label>
-        <label>
-          Held item
-          <Combobox value={heldItem} onChange={setHeldItem} options={HELD_ITEMS} placeholder="none" icon={itemSpriteUrl} />
-        </label>
+        {hasHeldItemsFor(gameId) && (
+          <label>
+            Held item
+            <Combobox value={heldItem} onChange={setHeldItem} options={HELD_ITEMS} placeholder="none" icon={itemSpriteUrl} />
+          </label>
+        )}
         <label>
           Nature
           <select value={nature} onChange={(e) => setNature(e.target.value)}>
@@ -152,6 +162,33 @@ function EditForm({
               placeholder="none"
             />
           </label>
+        )}
+        {traitDefs.map((t) =>
+          t.kind === 'flag' ? (
+            <label key={t.id} className="poke-edit-flag" title={t.hint}>
+              <input
+                type="checkbox"
+                checked={traits[t.id] === true}
+                onChange={(e) => setTraits((cur) => ({ ...cur, [t.id]: e.target.checked }))}
+              />
+              {t.label}
+            </label>
+          ) : (
+            <label key={t.id} title={t.hint}>
+              {t.label}
+              <select
+                value={String(traits[t.id] ?? '')}
+                onChange={(e) => setTraits((cur) => ({ ...cur, [t.id]: e.target.value }))}
+              >
+                <option value="">—</option>
+                {t.options?.map((o) => (
+                  <option key={o} value={o}>
+                    {o.charAt(0).toUpperCase() + o.slice(1)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ),
         )}
       </div>
       <label>Moves</label>
@@ -393,10 +430,24 @@ export function MonCard({
             </span>
           )}
           <span className="mon-card-meta muted">
-            {p.heldItem ? <ItemSprite item={p.heldItem} /> : 'No item'}
-            {p.nature ? ` · ${p.nature}` : ''}
-            {p.ability ? ` · ${p.ability.replace(/-/g, ' ')}` : ''}
+            {/* only the fields this game has: no "No item" in Legends: Arceus /
+                Let's Go, no ability in either Legends game or Let's Go */}
+            {[
+              hasHeldItemsFor(gameId) && (p.heldItem ? <ItemSprite key="item" item={p.heldItem} /> : 'No item'),
+              p.nature,
+              hasAbilitiesFor(gameId) && p.ability?.replace(/-/g, ' '),
+            ]
+              .filter(Boolean)
+              .flatMap((part, i) => (i === 0 ? [part] : [' · ', part]))}
           </span>
+          {monTraitsFor(gameId, p.species).map(
+            (t) =>
+              p.traits?.[t.id] != null && (
+                <span key={t.id} className="mon-trait-chip" title={t.hint}>
+                  {t.chip(p.traits[t.id])}
+                </span>
+              ),
+          )}
           {/* moves + next-evolution always drop to their own second line so
               the row reads consistently, however short the meta line is */}
           {((p.moves && p.moves.length > 0) || nextEvo) && (

@@ -8855,7 +8855,8 @@
             "level": 5
           }
         ]
-      }
+      },
+      "trainerSprite": "shauna"
     },
     {
       "id": "gym-1-viola",
@@ -8980,7 +8981,8 @@
             "level": 28
           }
         ]
-      }
+      },
+      "trainerSprite": "serena"
     },
     {
       "id": "gym-3-korrina",
@@ -9164,7 +9166,8 @@
             "level": 37
           }
         ]
-      }
+      },
+      "trainerSprite": "serena"
     },
     {
       "id": "gym-6-valerie",
@@ -9380,7 +9383,8 @@
             "level": 51
           }
         ]
-      }
+      },
+      "trainerSprite": "shauna"
     },
     {
       "id": "rival-victory-road",
@@ -9478,7 +9482,8 @@
             "level": 61
           }
         ]
-      }
+      },
+      "trainerSprite": "serena"
     },
     {
       "id": "e4-malva",

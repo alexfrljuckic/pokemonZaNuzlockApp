@@ -1,7 +1,7 @@
 import type { GameDataset } from '@nuzlocke/engine';
 import type { GameMap } from '../lib/maps/types';
 import type { ThemeId } from '../lib/theme';
-import type { AltMapConfig, GameAppConfig } from './types';
+import type { AltMapConfig, GameAppConfig, MonTraitDef } from './types';
 import { bdspConfig } from './bdsp';
 import { plzaConfig } from './plza';
 import { lgpeConfig } from './lgpe';
@@ -74,10 +74,21 @@ export const cardColorFor = (gameId: string): string =>
 export const openBossOrderFor = (gameId: string): boolean =>
   GAMES.find((g) => g.dataset.gameId === gameId)?.openBossOrder ?? false;
 
-/** Whether the game has Abilities (default true; false for Let's Go). Gates the
- * MonCard ability editor. */
+/** Whether the game has Abilities (default true; false for Let's Go and both
+ * Legends games). Gates the MonCard ability editor and glance text. */
 export const hasAbilitiesFor = (gameId: string): boolean =>
   GAMES.find((g) => g.dataset.gameId === gameId)?.hasAbilities ?? true;
+
+/** Whether Pokémon can hold items in this game (the dataset's
+ * `mechanics.heldItems`; default true). False for Let's Go and Legends: Arceus. */
+export const hasHeldItemsFor = (gameId: string): boolean =>
+  GAMES.find((g) => g.dataset.gameId === gameId)?.dataset.mechanics?.heldItems ?? true;
+
+/** The game-specific per-Pokémon options that apply to this species. */
+export const monTraitsFor = (gameId: string, species: string): MonTraitDef[] =>
+  (GAMES.find((g) => g.dataset.gameId === gameId)?.monTraits ?? []).filter(
+    (t) => !t.appliesTo || t.appliesTo(species),
+  );
 
 /** Friendly game name for run lists ("Legends: Arceus", not "pla"). Falls
  * back to the raw id for runs from unknown/removed games — those rows still
