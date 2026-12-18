@@ -17,6 +17,7 @@ import {
 import { hasAbilitiesFor, hasHeldItemsFor, monTraitsFor } from '../games';
 import { evoItemHint, tradeHint } from '../lib/evolutionHints';
 import { clampLevel } from './CatchFields';
+import { MAX_LEVEL, levelUpOnce } from '../lib/levelUp';
 import { SpriteImg } from './SpriteImg';
 import { Combobox } from './Combobox';
 import { ItemSprite } from './ItemSprite';
@@ -379,6 +380,26 @@ export function MonCard({
   // condensed-row status word: box/graveyard get a chip; party is the default
   // (unmarked) state, so no chip there to keep the row uncluttered.
   const statusLabel = p.status === 'dead' ? 'Fainted' : p.status === 'box' ? 'Boxed' : null;
+  // +1 Lv: one tap = one level, with any move learned at that level filling an
+  // empty slot (a single pokemon_updated event). The note says what happened.
+  const [leveling, setLeveling] = useState(false);
+  const [levelNote, setLevelNote] = useState<string | null>(null);
+  const canLevel = editable && p.level < MAX_LEVEL;
+  async function levelUp() {
+    const r = levelUpOnce(p, gameId);
+    if (!r || !runId || !onChange || leveling) return;
+    setLeveling(true);
+    try {
+      await appendEvent(runId, { type: 'pokemon_updated', payload: r.payload });
+      const parts = [`Lv ${r.level}`];
+      if (r.learned.length) parts.push(`learned ${r.learned.map((m) => m.replace(/-/g, ' ')).join(', ')}`);
+      if (r.skipped.length) parts.push(`can learn ${r.skipped.map((m) => m.replace(/-/g, ' ')).join(', ')} (moves full)`);
+      setLevelNote(parts.join(' · '));
+      await onChange();
+    } finally {
+      setLeveling(false);
+    }
+  }
 
   return (
     <div className={`mon-card${expanded ? ' expanded' : ''}${p.status === 'dead' ? ' dead' : ''}`}>
@@ -440,6 +461,11 @@ export function MonCard({
               .filter(Boolean)
               .flatMap((part, i) => (i === 0 ? [part] : [' · ', part]))}
           </span>
+          {levelNote && (
+            <span className="mon-level-note" role="status">
+              {levelNote}
+            </span>
+          )}
           {monTraitsFor(gameId, p.species).map(
             (t) =>
               p.traits?.[t.id] != null && (
@@ -462,8 +488,20 @@ export function MonCard({
           )}
         </div>
 
-        {actions.length > 0 && (
+        {(actions.length > 0 || canLevel) && (
           <div className="mon-card-actions" onClick={(e) => e.stopPropagation()}>
+            {canLevel && (
+              <button
+                type="button"
+                className="secondary mon-level-up"
+                onClick={levelUp}
+                disabled={leveling}
+                aria-label={`Level up ${p.nickname} to Lv ${p.level + 1}`}
+                title="Level up by 1 (fills an empty move slot with any move learned at the new level)"
+              >
+                +1 Lv
+              </button>
+            )}
             {actions.map((a) =>
               a.confirm ? (
                 <ConfirmAction
