@@ -125,7 +125,9 @@ describe('SwSh dataset', () => {
 
   it('gates areas behind gym milestones via unlockAfter', () => {
     const route3 = dataset.areas.find((a) => a.id === 'route-3')!;
-    expect(route3.unlockAfter).toBe('gym-1-milo');
+    // Route 3 comes after the Motostoke rival battles and before Galar Mine /
+    // Milo (story order; the South Wild Area precedes it)
+    expect(route3.unlockAfter).toBe('rival-hop-motostoke-2');
     const milestoneIds = new Set(dataset.milestones.map((m) => m.id));
     for (const area of dataset.areas) {
       if (area.unlockAfter) expect(milestoneIds.has(area.unlockAfter)).toBe(true);
