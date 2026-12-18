@@ -331,36 +331,37 @@ export function RoutesTab({
             </button>
           </div>
           <PoolUpdateNotice area={selected} state={state} runId={runId} onChange={onChange} />
-          {selectedOutcome ? (
-            <div className="route-resolved-body">
-              <p>
-                This route is resolved — outcome:{' '}
-                <span className={`outcome-${selectedOutcome}`}>{selectedOutcome}</span>.
-              </p>
-              <CaughtHere areaId={selected.id} state={state} />
-              <p className="muted">
-                Resetting clears the outcome and removes any Pokémon caught here from your team, box and graveyard.
-              </p>
-              <ConfirmAction
-                label="Reset route"
-                triggerClass="secondary route-reset-btn"
-                prompt={`Reset ${selected.name}? Removes any Pokémon caught here.`}
-                ariaLabel={`Reset ${selected.name}`}
-                onConfirm={() => resetRoute(selected)}
+          <MoreEncounters zone={selected} state={state} ctx={ctx} runId={runId} onChange={onChange} onResolve={resolveUnlock} onReset={resetUnlock} mainOutcome={selectedOutcome ?? undefined}>
+            {selectedOutcome ? (
+              <div className="route-resolved-body">
+                <p>
+                  This route is resolved — outcome:{' '}
+                  <span className={`outcome-${selectedOutcome}`}>{selectedOutcome}</span>.
+                </p>
+                <CaughtHere areaId={selected.id} state={state} />
+                <p className="muted">
+                  Resetting clears the outcome and removes any Pokémon caught here from your team, box and graveyard.
+                </p>
+                <ConfirmAction
+                  label="Reset route"
+                  triggerClass="secondary route-reset-btn"
+                  prompt={`Reset ${selected.name}? Removes any Pokémon caught here.`}
+                  ariaLabel={`Reset ${selected.name}`}
+                  onConfirm={() => resetRoute(selected)}
+                />
+              </div>
+            ) : (
+              <AreaEncounter
+                area={selected}
+                state={state}
+                ctx={ctx}
+                runId={runId}
+                onChange={onChange}
+                onResolve={(sp, out, nick, lvl, sh) => resolve(selected, sp, out, nick, lvl, sh)}
+                onSkip={() => resolve(selected, '', 'skipped')}
               />
-            </div>
-          ) : (
-            <AreaEncounter
-              area={selected}
-              state={state}
-              ctx={ctx}
-              runId={runId}
-              onChange={onChange}
-              onResolve={(sp, out, nick, lvl, sh) => resolve(selected, sp, out, nick, lvl, sh)}
-              onSkip={() => resolve(selected, '', 'skipped')}
-            />
-          )}
-          <MoreEncounters zone={selected} state={state} ctx={ctx} runId={runId} onChange={onChange} onResolve={resolveUnlock} onReset={resetUnlock} />
+            )}
+          </MoreEncounters>
           <RaidSection area={selected} state={state} ctx={ctx} runId={runId} onChange={onChange} />
           <ShinyClauseCatch
             area={selected}
