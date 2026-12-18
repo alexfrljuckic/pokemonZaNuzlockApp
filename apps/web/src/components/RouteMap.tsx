@@ -45,6 +45,7 @@ export function RouteMap({
   onSelect,
   zones,
   onSelectZone,
+  openUnlocks,
 }: {
   map: GameMap;
   areas: Area[];
@@ -56,6 +57,8 @@ export function RouteMap({
   /** zone-id → summary, for maps whose nodes are zone groups (PLA) */
   zones?: Map<string, ZoneSummary>;
   onSelectZone?: (zoneId: string) => void;
+  /** area-id → open, unused Wild Area unlock encounters ('wild-area-unlocks') */
+  openUnlocks?: Record<string, number>;
 }) {
   const [hovered, setHovered] = useState<string | null>(null);
   // On touch there is no hover, so the first tap opens the preview tip and a
@@ -278,7 +281,7 @@ export function RouteMap({
   const hoveredArea = hovered ? areaById.get(hovered) : null;
   const hoveredZone = hovered && !hoveredArea ? zones?.get(hovered) : null;
   const hoveredNode = hovered ? mapNode(hovered) : null;
-  const hoveredState = hoveredArea ? areaProgress(hoveredArea, state, denRaids).node : null;
+  const hoveredState = hoveredArea ? areaProgress(hoveredArea, state, denRaids, openUnlocks?.[hoveredArea.id]).node : null;
 
   const vw = fw / view.scale;
   const vh = fh / view.scale;
@@ -397,7 +400,7 @@ export function RouteMap({
               </g>
             );
           }
-          const progress = areaProgress(area, state, denRaids);
+          const progress = areaProgress(area, state, denRaids, openUnlocks?.[area.id]);
           const st = progress.node;
           // any unlocked area is clickable — available opens the encounter
           // picker, a resolved one opens its outcome + reset.
@@ -505,7 +508,7 @@ export function RouteMap({
         {state.ruleset.rules['raid-encounters']?.enabled && (
           <>
             <li>
-              <span className="rlg-swatch rlg-partial" aria-hidden="true" /> Partly done (encounter or raid left)
+              <span className="rlg-swatch rlg-partial" aria-hidden="true" /> Partly done (raid or extra encounter left)
             </li>
             <li>
               <span className="rlg-swatch rlg-raid" aria-hidden="true">

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { areasForVersion, specialAppliesToVersion, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
+import { areasForVersion, specialAppliesToVersion, unlockAreas, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
 import { appendEvent } from '../../lib/db';
 import { startingMoves } from '../../lib/levelUp';
 import { ALT_MAPS, GAME_MAPS, MAP_NAME, ZONE_MAPS, mapHelpers } from '../../lib/maps';
@@ -9,6 +9,8 @@ import { StarterPicker, claimedSpecial, starterHeading } from '../../components/
 import { AreaEncounter } from '../../components/routes/AreaEncounter';
 import { AreaList } from '../../components/routes/AreaList';
 import { CaughtHere } from '../../components/routes/CaughtHere';
+import { EncountersCard } from '../../components/routes/EncountersCard';
+import { MoreEncounters } from '../../components/routes/MoreEncounters';
 import { type Outcome } from '../../components/routes/EncounterForm';
 import { ItemsHere } from '../../components/routes/ItemsHere';
 import { RaidSection } from '../../components/routes/RaidSection';
@@ -103,6 +105,17 @@ export function RoutesTab({
     await onChange();
   }
 
+  // Wild Area unlock encounters live inside the zone's panel, which stays open
+  async function resolveUnlock(area: Area, species: string, outcome: Outcome, nickname?: string, level?: number, shiny?: boolean) {
+    await appendResolved(area, species, outcome, { nickname, level, ...(shiny ? { shiny: true } : {}) });
+    await onChange();
+  }
+
+  async function resetUnlock(area: Area) {
+    await appendEvent(runId, { type: 'encounter_reset', payload: { areaId: area.id } });
+    await onChange();
+  }
+
   // Shiny Clause bonus catch: adds a shiny from this area WITHOUT using up its
   // first encounter, so it works even when the area is resolved or the species
   // is a dupe. Stays on this area's panel (doesn't close it).
@@ -122,6 +135,15 @@ export function RoutesTab({
   // version (e.g. Giant's Mirror on a Sword run — its lone slot is Shield-only)
   const areas = areasForVersion(ctx.dataset, state.version, state.ruleset);
   const map = GAME_MAPS[ctx.dataset.gameId];
+  // 'wild-area-unlocks': per-zone count of OPEN, unused extra encounters
+  const openUnlocks = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const a of areas) {
+      const n = unlockAreas(a, state, ctx).filter((u) => u.open && !u.outcome).length;
+      if (n > 0) counts[a.id] = n;
+    }
+    return counts;
+  }, [areas, state, ctx]);
 
   // Starter is normally claimed in the game-picker flow before a run even
   // starts; this is only a fallback for runs where it was skipped (or
@@ -159,6 +181,7 @@ export function RoutesTab({
           </div>
         )}
         <PoolUpdatesBanner state={state} ctx={ctx} runId={runId} onOpenArea={setOpenAreaId} />
+        <EncountersCard areas={areas} state={state} ctx={ctx} onOpenArea={setOpenAreaId} />
         <AreaList
           areas={areas}
           state={state}
@@ -168,6 +191,8 @@ export function RoutesTab({
           setOpenAreaId={setOpenAreaId}
           onResolve={resolve}
           onReset={resetRoute}
+          onResolveUnlock={resolveUnlock}
+          onResetUnlock={resetUnlock}
           onShinyCatch={shinyClauseCatch}
           onChange={onChange}
         />
@@ -236,6 +261,7 @@ export function RoutesTab({
       )}
 
       <PoolUpdatesBanner state={state} ctx={ctx} runId={runId} onOpenArea={openUpdatedArea} />
+      <EncountersCard areas={areas} state={state} ctx={ctx} onOpenArea={openUpdatedArea} />
 
       {/* plain block wrappers everywhere except desktop portrait mode, where
           .route-stage-body becomes a map | side-content grid */}
@@ -274,6 +300,7 @@ export function RoutesTab({
             onSelect={(id) => setOpenAreaId(id)}
             zones={zoneMode && !zoneMap ? zones : undefined}
             onSelectZone={zoneMode && !zoneMap ? selectZone : undefined}
+            openUnlocks={openUnlocks}
           />
 
           {zoneMode && (
@@ -333,6 +360,7 @@ export function RoutesTab({
               onSkip={() => resolve(selected, '', 'skipped')}
             />
           )}
+          <MoreEncounters zone={selected} state={state} ctx={ctx} runId={runId} onChange={onChange} onResolve={resolveUnlock} onReset={resetUnlock} />
           <RaidSection area={selected} state={state} ctx={ctx} runId={runId} onChange={onChange} />
           <ShinyClauseCatch
             area={selected}
@@ -364,6 +392,8 @@ export function RoutesTab({
             setOpenAreaId={setOpenAreaId}
             onResolve={resolve}
             onReset={resetRoute}
+            onResolveUnlock={resolveUnlock}
+            onResetUnlock={resetUnlock}
             onShinyCatch={shinyClauseCatch}
             onChange={onChange}
           />

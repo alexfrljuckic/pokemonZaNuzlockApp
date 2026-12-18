@@ -43,4 +43,11 @@ describe('areaProgress', () => {
   it('raid done + encounter rolled reads as partial (something is still left)', () => {
     expect(areaProgress(area, state({ rules: { 'raid-encounters': true, 'random-encounter-roll': true }, roll: true, raid: 'caught' })).node).toBe('partial');
   });
+
+  it('an open, unused Wild Area unlock keeps a done zone "partial"; none = unchanged', () => {
+    expect(areaProgress(area, state({ enc: 'caught' }), false, 1).node).toBe('partial');
+    expect(areaProgress(area, state({ enc: 'caught' }), false, 1).encounter).toBe('caught');
+    expect(areaProgress(area, state({ enc: 'caught' }), false, 0).node).toBe('caught');
+    expect(areaProgress(area, state({}), false, 1).node).toBe('available');
+  });
 });

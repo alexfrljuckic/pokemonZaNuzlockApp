@@ -4539,3 +4539,24 @@ button.link-danger:hover:not(:disabled) {
 /* Sword/Shield Max Raid den picker: a zone can list 150+ species */
 .raid-search { margin: 0.4rem 0 0.6rem; max-width: 22rem; }
 
+
+/* Wild Area unlocks: extra encounters inside a zone panel */
+.more-encounters { margin: 0.75rem 0; min-width: 0; }
+.more-encounters-title { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.more-encounter { border: 1px solid var(--border, rgba(128, 128, 128, 0.35)); border-radius: 8px; padding: 0.5rem 0.65rem; margin-bottom: 0.5rem; min-width: 0; overflow-wrap: anywhere; }
+.more-encounter-open { border-color: var(--accent, #4a8); }
+.more-encounter-head { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; align-items: baseline; justify-content: space-between; margin-bottom: 0.35rem; }
+.more-encounter-locked summary { cursor: pointer; }
+.more-encounter-preview { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; list-style: none; margin: 0.4rem 0 0; padding: 0; font-size: 0.85rem; }
+
+/* Wild Area unlocks: progress card on the Routes tab */
+.encounters-card { border: 1px solid var(--border, rgba(128, 128, 128, 0.35)); border-radius: 10px; padding: 0.55rem 0.75rem; margin: 0 0 0.75rem; min-width: 0; }
+.encounters-card > summary { cursor: pointer; font-weight: 600; }
+.encounters-card section { margin-top: 0.5rem; }
+.encounters-card h4 { margin: 0 0 0.25rem; font-size: 0.85rem; }
+.encounters-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.encounters-chips button { padding: 0.15rem 0.55rem; font-size: 0.8rem; }
+.encounters-timeline { list-style: none; margin: 0; padding: 0; font-size: 0.82rem; }
+.encounters-timeline li { padding: 0.15rem 0; overflow-wrap: anywhere; }
+.encounters-timeline li.reached { opacity: 0.6; }
+.encounters-dlc { font-size: 0.82rem; overflow-wrap: anywhere; }

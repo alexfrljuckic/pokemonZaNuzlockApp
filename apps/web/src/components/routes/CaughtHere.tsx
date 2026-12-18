@@ -1,9 +1,14 @@
-import type { RunState } from '@nuzlocke/engine';
+import { UNLOCK_SEP, zoneIdOfUnlock, type RunState } from '@nuzlocke/engine';
 import { SpriteImg } from '../SpriteImg';
 
-/** The Pokémon (if any) currently owned that were caught in this area. */
+/** The Pokémon (if any) currently owned that were caught in this area —
+ * including those caught in the zone's Wild Area unlock encounters
+ * (virtual ids `<zone>~b<badges>`). */
 export function caughtHere(areaId: string, state: RunState) {
-  return Object.values(state.pokemon).filter((p) => p.origin?.areaId === areaId);
+  return Object.values(state.pokemon).filter((p) => {
+    const from = p.origin?.areaId;
+    return from === areaId || (from != null && from.includes(UNLOCK_SEP) && zoneIdOfUnlock(from) === areaId);
+  });
 }
 
 export function CaughtHere({ areaId, state }: { areaId: string; state: RunState }) {
