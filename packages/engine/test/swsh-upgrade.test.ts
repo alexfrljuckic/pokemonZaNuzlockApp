@@ -102,3 +102,14 @@ describe('Sword/Shield early-game "up next" order', () => {
   });
 });
 
+describe('Sword/Shield Wild Area trainers', () => {
+  it('has Breeder Chloe in Rolling Fields: the Lv 13 starters plus her Lv 30 and Lv 60 rematches', () => {
+    const d = JSON.parse(readFileSync(new URL('../../datasets/games/swsh.json', import.meta.url), 'utf8'));
+    const rf = d.areas.find((a: { id: string }) => a.id === 'rolling-fields');
+    const chloe = rf.trainers.filter((t: { name: string }) => t.name.startsWith('Chloe'));
+    expect(chloe.map((t: { team: { level: number }[] }) => t.team[0].level)).toEqual([13, 30, 60]);
+    expect(chloe[0].team.map((m: { species: string }) => m.species)).toEqual(['grookey', 'scorbunny', 'sobble']);
+    expect(chloe.every((t: { class: string }) => t.class === 'Pokémon Breeder')).toBe(true);
+  });
+});
+

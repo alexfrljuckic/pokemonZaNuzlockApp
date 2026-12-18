@@ -6243,6 +6243,110 @@
         {
           "name": "TM84 (Tail Slap)"
         }
+      ],
+      "trainers": [
+        {
+          "name": "Chloe",
+          "class": "Pokémon Breeder",
+          "team": [
+            {
+              "species": "grookey",
+              "level": 13,
+              "moves": [
+                "scratch",
+                "branch-poke",
+                "growl"
+              ]
+            },
+            {
+              "species": "scorbunny",
+              "level": 13,
+              "moves": [
+                "quick-attack",
+                "ember",
+                "growl"
+              ]
+            },
+            {
+              "species": "sobble",
+              "level": 13,
+              "moves": [
+                "pound",
+                "water-gun",
+                "growl"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chloe (rematch)",
+          "class": "Pokémon Breeder",
+          "team": [
+            {
+              "species": "raboot",
+              "level": 30,
+              "moves": [
+                "flame-charge",
+                "agility",
+                "double-kick"
+              ]
+            },
+            {
+              "species": "drizzile",
+              "level": 30,
+              "moves": [
+                "water-pulse",
+                "tearful-look",
+                "sucker-punch"
+              ]
+            },
+            {
+              "species": "thwackey",
+              "level": 30,
+              "moves": [
+                "razor-leaf",
+                "screech",
+                "double-hit"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chloe (second rematch)",
+          "class": "Pokémon Breeder",
+          "team": [
+            {
+              "species": "inteleon",
+              "level": 60,
+              "moves": [
+                "snipe-shot",
+                "sucker-punch",
+                "u-turn",
+                "tearful-look"
+              ]
+            },
+            {
+              "species": "rillaboom",
+              "level": 60,
+              "moves": [
+                "drum-beating",
+                "double-hit",
+                "knock-off",
+                "screech"
+              ]
+            },
+            {
+              "species": "cinderace",
+              "level": 60,
+              "moves": [
+                "pyro-ball",
+                "double-kick",
+                "bounce",
+                "agility"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
