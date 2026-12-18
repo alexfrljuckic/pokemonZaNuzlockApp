@@ -21,6 +21,11 @@ export interface GameDataset {
    * (Sword/Shield: [20, 25, … 55, 100] — a Pokémon above it "won't drop its
    * guard"). Absent = no such limit. */
   catchLevelByBadges?: number[];
+  /** Area tags whose wild levels scale with your badges (SwSh Isle of Armor):
+   * those zones get no 'wild-area-unlocks' steps. */
+  levelScalingAreaTags?: string[];
+  /** When to visit optional DLC content, by gym badges (shown on the progress card). */
+  dlcAdvice?: { tag: string; name: string; afterBadges: number; note: string }[];
   mechanics: GameMechanics;
 }
 

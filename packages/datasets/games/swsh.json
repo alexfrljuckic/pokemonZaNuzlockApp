@@ -66351,6 +66351,23 @@
     55,
     100
   ],
+  "levelScalingAreaTags": [
+    "dlc:isle-of-armor"
+  ],
+  "dlcAdvice": [
+    {
+      "tag": "dlc:isle-of-armor",
+      "name": "Isle of Armor",
+      "afterBadges": 2,
+      "note": "Wild levels scale with your badges, so it's open any time; the dojo story fits best mid-game."
+    },
+    {
+      "tag": "dlc:crown-tundra",
+      "name": "Crown Tundra",
+      "afterBadges": 8,
+      "note": "Wild Pokémon are Lv 60+, catchable only once you have all 8 badges."
+    }
+  ],
   "mechanics": {
     "heldItems": true,
     "wildBattles": true,

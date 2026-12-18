@@ -10,6 +10,10 @@ import type {
   SpecialEncounter,
   Violation,
 } from '../types.js';
+import { catchLevelLimit, gymsCleared } from '../gyms.js';
+import { baseUnlockSpecies } from '../unlocks-core.js';
+
+export { catchLevelLimit, gymsCleared };
 
 // ---------- Rule definitions (data). UI renders these; engine interprets them. ----------
 
@@ -50,6 +54,18 @@ export const RULES: Record<string, RuleDef> = {
     enforcement: 'enforced',
     defaultEnabled: true,
     defaultParams: {},
+    hooks: ['filterEncounterPool'],
+  },
+  'wild-area-unlocks': {
+    id: 'wild-area-unlocks',
+    name: 'Wild Area Unlocks',
+    description:
+      "One extra Wild Area encounter whenever your badges make 5 or more new Pokémon catchable in a zone (smaller unlocks add up). Each extra encounter rolls from only those newly catchable Pokémon, and a zone's first encounter is limited to what's catchable at the start. Isle of Armor zones are left out because their wild levels scale with your badges.",
+    category: 'encounter',
+    appliesTo: ['swsh'],
+    enforcement: 'enforced',
+    defaultEnabled: true,
+    defaultParams: { threshold: 5 },
     hooks: ['filterEncounterPool'],
   },
   'quest-reward-pokemon': {
@@ -455,6 +471,11 @@ export function classifyEncounterPool(
       !slot.methods.every((m) => m === 'max-raid'),
   );
 
+  // 'wild-area-unlocks': the zone's own encounter is limited to its first
+  // badge step (virtual unlock areas carry only their own species already)
+  const unlockBase = baseUnlockSpecies(area, state, ctx);
+  if (unlockBase) base = base.filter((slot) => unlockBase.has(slot.species));
+
   // Method-gating toggle rules (PLA's guaranteed Alphas, SV's Tera Pokémon):
   // a rule that is present and OFF removes its method's slots. ABSENT rule =
   // included — runs started before the rule existed keep the pools they had.
@@ -746,20 +767,6 @@ export function validateTeam(state: RunState, ctx: EngineContext): Violation[] {
 }
 
 // ---------- Tera Raids ('raid-encounters' rule) ----------
-
-/** Gym badges held = gym-type milestones cleared. */
-export function gymsCleared(state: RunState, ctx: EngineContext): number {
-  return ctx.dataset.milestones.filter((m) => m.type === 'gym' && state.milestonesCleared.includes(m.id)).length;
-}
-
-/** The highest wild level the run can catch right now under the
- * 'badge-catch-limit' rule, or null when the rule is off or the game has no
- * such limit. */
-export function catchLevelLimit(state: RunState, ctx: EngineContext): number | null {
-  const caps = ctx.dataset.catchLevelByBadges;
-  if (!caps?.length || !state.ruleset.rules['badge-catch-limit']?.enabled) return null;
-  return caps[Math.min(gymsCleared(state, ctx), caps.length - 1)];
-}
 
 /** The highest raid star tier the run has unlocked, with its catch level, or
  * null when the game has no raid data. Gym count = gym-type milestones cleared. */

@@ -88,13 +88,11 @@ describe('SwSh dataset', () => {
 
     // weather is authored data for the app/UI layer; filterEncounterPool does not
     // filter on weather today, so the slot still appears in the raw pool.
-    const events: RunEvent[] = [
-      ev('run_started', {
-        gameId: 'swsh',
-        version: 'sword',
-        ruleset: buildRuleset('standard', 'swsh'),
-      }),
-    ];
+    // 'wild-area-unlocks' now limits a zone's own pool to its first badge step
+    // (Electrike unlocks later), so check the raw pool with the rule absent.
+    const ruleset = buildRuleset('standard', 'swsh');
+    delete ruleset.rules['wild-area-unlocks'];
+    const events: RunEvent[] = [ev('run_started', { gameId: 'swsh', version: 'sword', ruleset })];
     const state = deriveState(events, ctx);
     const pool = filterEncounterPool(state, dustyBowl, ctx);
     expect(pool.map((s) => s.species)).toContain('electrike');
