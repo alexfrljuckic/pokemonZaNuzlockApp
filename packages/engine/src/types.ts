@@ -254,6 +254,8 @@ export interface GameMechanics {
   setModeOption: boolean;
   raids: boolean;
   overworldAggro: boolean;
+  /** the encounter roll offers a "Weather now" choice where spawns depend on weather */
+  rollWeather?: boolean;
 }
 
 // ---------- Rules ----------

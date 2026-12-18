@@ -578,7 +578,7 @@ export function encounterRollInfo(
   // Weather: only offered when some catchable slot is weather-restricted. A
   // slot with no weather list spawns in any weather.
   const slotWeather = (slot: EncounterSlot) => (slot.conditions as { weather?: string[] } | undefined)?.weather;
-  const weathers = catchableSlots.some((e) => slotWeather(e.slot)?.length)
+  const weathers = ctx.dataset.mechanics?.rollWeather && catchableSlots.some((e) => slotWeather(e.slot)?.length)
     ? [...new Set(catchableSlots.flatMap((e) => slotWeather(e.slot) ?? []))]
     : [];
   const rolledIn = roll && openSpecies.includes(roll.species) ? (roll.weather ?? null) : null;

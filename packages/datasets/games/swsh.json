@@ -66373,6 +66373,7 @@
     "wildBattles": true,
     "setModeOption": true,
     "raids": true,
-    "overworldAggro": false
+    "overworldAggro": false,
+    "rollWeather": true
   }
 }

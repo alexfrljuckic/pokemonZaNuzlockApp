@@ -296,7 +296,10 @@ describe('random-encounter-roll: declared weather', () => {
       { species: 'shinx', methods: ['walk'], rate: 20, conditions: { weather: ['rain'] } },
     ] as Area['encounters'],
   };
-  const wctx: EngineContext = { ...ctx, dataset: { ...dataset, areas: [area, other, wz] } };
+  const wctx: EngineContext = {
+    ...ctx,
+    dataset: { ...dataset, areas: [area, other, wz], mechanics: { ...dataset.mechanics, rollWeather: true } },
+  };
 
   it('offers the weathers that matter and filters candidates by the declared one', () => {
     const s = deriveState([start()], wctx);
@@ -322,7 +325,12 @@ describe('random-encounter-roll: declared weather', () => {
     expect(s.encounterRolls['cloudy-zone']).toMatchObject({ species: 'bidoof', rerollsUsed: 1, weather: 'cloudy' });
   });
 
-  it('offers no weather choice where weather does not matter', () => {
+  it('offers no weather choice where weather does not matter, or where the game does not opt in', () => {
     expect(encounterRollInfo(deriveState([start()], ctx), area, ctx).weathers).toEqual([]);
+    const noFlag: EngineContext = { ...ctx, dataset: { ...dataset, areas: [area, other, wz] } };
+    const info = encounterRollInfo(deriveState([start()], noFlag), wz, noFlag, { weather: 'cloudy' });
+    expect(info.weathers).toEqual([]);
+    expect(info.weather).toBeNull();
+    expect(info.candidates.sort()).toEqual(['bidoof', 'shinx', 'starly']);
   });
 });

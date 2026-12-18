@@ -792,6 +792,10 @@
         },
         "overworldAggro": {
           "type": "boolean"
+        },
+        "rollWeather": {
+          "type": "boolean",
+          "description": "The encounter roll offers a 'Weather now' choice in areas whose spawns depend on weather."
         }
       }
     }
