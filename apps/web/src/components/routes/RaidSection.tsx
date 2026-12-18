@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { raidInfo, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
 import { appendEvent } from '../../lib/db';
+import { startingMoves } from '../../lib/levelUp';
 import { typesFor } from '../../lib/speciesData';
 import { CatchFields, clampLevel } from '../CatchFields';
 import { ConfirmAction } from '../ConfirmAction';
@@ -48,7 +49,10 @@ export function RaidSection({
       type: 'raid_resolved',
       payload:
         outcome === 'caught'
-          ? { areaId: area.id, species, outcome, pokemonId: crypto.randomUUID(), nickname: nickname || species, level: level ? clampLevel(level) : info.level, ...(shiny ? { shiny: true } : {}) }
+          ? (() => {
+              const lvl = level ? clampLevel(level) : info.level;
+              return { areaId: area.id, species, outcome, pokemonId: crypto.randomUUID(), nickname: nickname || species, level: lvl, ...(shiny ? { shiny: true } : {}), ...startingMoves(species, lvl, ctx.dataset.gameId) };
+            })()
           : { areaId: area.id, species: '', outcome },
     });
     setNickname('');

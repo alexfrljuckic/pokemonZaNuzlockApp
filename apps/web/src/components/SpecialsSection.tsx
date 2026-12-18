@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { RunState, SpecialEncounter } from '@nuzlocke/engine';
 import { appendEvent } from '../lib/db';
 import { typesFor } from '../lib/speciesData';
+import { startingMoves } from '../lib/levelUp';
 import { CatchFields, clampLevel } from './CatchFields';
 import { ConfirmAction } from './ConfirmAction';
 import { SpriteImg } from './SpriteImg';
@@ -115,6 +116,8 @@ export function SpecialCard({
         level,
         ...(shiny ? { shiny: true } : {}),
         ...(claimAreaId ? { areaId: claimAreaId } : {}),
+        // starts knowing its last four level-up moves at the claim level
+        ...(gameId ? startingMoves(s.species, level, gameId) : {}),
       },
     });
     setOpen(false);

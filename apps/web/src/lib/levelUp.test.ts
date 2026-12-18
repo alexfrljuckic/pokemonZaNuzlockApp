@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PokemonInstance } from '@nuzlocke/engine';
-import { levelUpOnce } from './levelUp';
+import { levelUpOnce, startingMoves } from './levelUp';
 
 const mon = (over: Partial<PokemonInstance>): PokemonInstance => ({
   id: 'm1',
@@ -48,5 +48,18 @@ describe('levelUpOnce', () => {
 
   it('stops at level 100', () => {
     expect(levelUpOnce(mon({ level: 100 }), 'bdsp')).toBeNull();
+  });
+});
+
+describe('startingMoves', () => {
+  it('is the last four level-up moves at the given level', () => {
+    // BDSP Bulbasaur: growl/tackle 1, vine-whip 3, growth 6, leech-seed 9, razor-leaf 12
+    expect(startingMoves('bulbasaur', 12, 'bdsp')).toEqual({ moves: ['vine-whip', 'growth', 'leech-seed', 'razor-leaf'] });
+    expect(startingMoves('bulbasaur', 1, 'bdsp')).toEqual({ moves: ['growl', 'tackle'] });
+  });
+
+  it('invents nothing when the level or the learnset is unknown', () => {
+    expect(startingMoves('bulbasaur', undefined, 'bdsp')).toEqual({});
+    expect(startingMoves('not-a-mon', 10, 'bdsp')).toEqual({});
   });
 });
