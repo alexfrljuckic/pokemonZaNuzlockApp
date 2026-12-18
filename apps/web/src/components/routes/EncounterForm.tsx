@@ -317,9 +317,10 @@ export function EncounterForm({
                       {floorLabel}
                     </span>
                   )}
-                  {disabled ? (
-                    <span className="encounter-slot-unavailable-tag muted">{entry.unavailable}</span>
-                  ) : time ? (
+                  {/* a dimmed slot (not your roll, dupe, …) still shows its
+                      rate / time / level / weather — the tag is added, not swapped in */}
+                  {disabled && <span className="encounter-slot-unavailable-tag muted">{entry.unavailable}</span>}
+                  {time ? (
                     // time-varying / time-exclusive: the chip carries the per-period
                     // rates, so it replaces the plain rate line
                     <span
@@ -331,7 +332,7 @@ export function EncounterForm({
                   ) : (
                     rateLabel && <span className="encounter-slot-method muted">{rateLabel}</span>
                   )}
-                  {!disabled && (lvl || wx) && (
+                  {(lvl || wx) && (
                     <span className="encounter-slot-meta">
                       {lvl && <span className="encounter-slot-level muted">{lvl}</span>}
                       {wx && (

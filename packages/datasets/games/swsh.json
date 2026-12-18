@@ -562,6 +562,233 @@
       ]
     },
     {
+      "id": "slumbering-weald",
+      "name": "Slumbering Weald",
+      "unlockAfter": "rival-hop-1",
+      "tags": [
+        "forest"
+      ],
+      "encounters": [
+        {
+          "species": "skwovet",
+          "methods": [
+            "walk"
+          ],
+          "rate": 40,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "rookidee",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "blipbug",
+          "methods": [
+            "walk"
+          ],
+          "rate": 20,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "grubbin",
+          "methods": [
+            "walk"
+          ],
+          "rate": 10,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "skwovet",
+          "methods": [
+            "grass"
+          ],
+          "rate": 50,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "rookidee",
+          "methods": [
+            "grass"
+          ],
+          "rate": 20,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "hoothoot",
+          "methods": [
+            "grass"
+          ],
+          "rate": 15,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "blipbug",
+          "methods": [
+            "grass"
+          ],
+          "rate": 10,
+          "levelMin": 2,
+          "levelMax": 3
+        },
+        {
+          "species": "grubbin",
+          "methods": [
+            "grass"
+          ],
+          "rate": 5,
+          "levelMin": 2,
+          "levelMax": 3
+        }
+      ]
+    },
+    {
+      "id": "slumbering-weald-post-game",
+      "name": "Slumbering Weald (post-game)",
+      "unlockAfter": "champion-leon",
+      "tags": [
+        "forest",
+        "post-game"
+      ],
+      "encounters": [
+        {
+          "species": "weezing-galar",
+          "methods": [
+            "walk"
+          ],
+          "rate": 50,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "munna",
+          "methods": [
+            "walk"
+          ],
+          "rate": 30,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "orbeetle",
+          "methods": [
+            "walk"
+          ],
+          "rate": 15,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "corviknight",
+          "methods": [
+            "walk"
+          ],
+          "rate": 5,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "weezing-galar",
+          "methods": [
+            "grass"
+          ],
+          "rate": 30,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "munna",
+          "methods": [
+            "grass"
+          ],
+          "rate": 25,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "corviknight",
+          "methods": [
+            "grass"
+          ],
+          "rate": 20,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "orbeetle",
+          "methods": [
+            "grass"
+          ],
+          "rate": 15,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "butterfree",
+          "methods": [
+            "grass"
+          ],
+          "rate": 5,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "stunfisk-galar",
+          "methods": [
+            "grass"
+          ],
+          "rate": 5,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "whiscash",
+          "methods": [
+            "fish"
+          ],
+          "rate": 60,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "barboach",
+          "methods": [
+            "fish"
+          ],
+          "rate": 20,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "magikarp",
+          "methods": [
+            "fish"
+          ],
+          "rate": 20,
+          "levelMin": 45,
+          "levelMax": 47
+        },
+        {
+          "species": "stunfisk-galar",
+          "methods": [
+            "strong"
+          ],
+          "levelMin": 48,
+          "levelMax": 48
+        }
+      ]
+    },
+    {
       "id": "route-3",
       "name": "Route 3",
       "unlockAfter": "rival-hop-motostoke-2",

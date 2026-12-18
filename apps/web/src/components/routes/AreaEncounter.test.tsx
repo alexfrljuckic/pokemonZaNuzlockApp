@@ -64,4 +64,26 @@ describe('AreaEncounter after a roll', () => {
     await act(async () => root.render(<AreaEncounter {...props} state={rerolled} />));
     expect(names(c)).toEqual(['fletchling']);
   });
+
+  it('"show all" keeps each Pokémon\'s rate and level next to the "Not your roll" tag', async () => {
+    const detailed: Area = {
+      ...area,
+      encounters: [
+        { species: 'lechonk', methods: ['walk'], rate: 40, levelMin: 2, levelMax: 5 },
+        { species: 'pawmi', methods: ['walk'], rate: 20, levelMin: 3, levelMax: 6 },
+      ],
+    };
+    const dctx = { ...ctx, dataset: { ...ctx.dataset, areas: [detailed] } };
+    const st = deriveState([
+      ev(1, 'run_started', { gameId: 'sv', version: 'scarlet', ruleset: buildRuleset('standard', 'sv') }),
+      ev(2, 'encounter_rolled', { areaId: detailed.id, species: 'pawmi' }),
+    ], dctx);
+    const { c } = await render(<AreaEncounter {...props} area={detailed} ctx={dctx} state={st} />);
+    await act(async () => c.querySelector<HTMLButtonElement>('.encounter-roll-toggle')!.click());
+    const lechonk = [...c.querySelectorAll('.encounter-slot')].find((s) => s.querySelector('.encounter-slot-name')?.textContent === 'lechonk')!;
+    expect(lechonk.querySelector('.encounter-slot-unavailable-tag')).not.toBeNull();
+    expect(lechonk.textContent).toContain('40%');
+    expect(lechonk.querySelector('.encounter-slot-level')?.textContent).toMatch(/2.*5/);
+  });
 });
+

@@ -169,10 +169,10 @@ describe('SwSh dataset', () => {
     const zapdos = dataset.specials.find((s) => s.id === 'dlc-static-zapdos-galar')!;
     expect(dataset.areas.find((a) => a.id === zapdos.area)!.tags.some((t) => t.startsWith('dlc:'))).toBe(false);
 
-    // area filtering: 43 base areas (Giant's Mirror + the added Wild Area
-    // sub-zones) vs 73 with DLC
-    expect(areasFor(dataset, base)).toHaveLength(43);
-    expect(areasFor(dataset, withDlc)).toHaveLength(73);
+    // area filtering: 45 base areas (Giant's Mirror, the added Wild Area
+    // sub-zones, and Slumbering Weald first-visit + post-game) vs 75 with DLC
+    expect(areasFor(dataset, base)).toHaveLength(45);
+    expect(areasFor(dataset, withDlc)).toHaveLength(75);
   });
 
   it('flags an area as version-dead only when every documented slot is locked to the other version', () => {

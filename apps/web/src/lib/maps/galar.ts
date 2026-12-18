@@ -14,6 +14,10 @@ export const GALAR_MAP: GameMap = {
     // — south: Postwick / Wedgehurst / Route 1-2 into the South Wild Area —
     { id: 'postwick', x: 207, y: 893, w: 55, h: 45, kind: 'town' },
     { id: 'wedgehurst', x: 247, y: 846, w: 55, h: 42, kind: 'town' },
+    // Slumbering Weald: the blue "1" circle west of Postwick (first visit), and
+    // the same forest's post-game spawns as a second box beside it
+    { id: 'slumbering-weald', x: 101, y: 910, w: 30, h: 28, kind: 'forest' },
+    { id: 'slumbering-weald-post-game', x: 72, y: 910, w: 28, h: 28, kind: 'forest' },
     { id: 'route-1', x: 182, y: 883, w: 45, h: 35, kind: 'route' },
     { id: 'route-2', x: 222, y: 800, w: 55, h: 42, kind: 'route' },
     // — South Wild Area: the lakes cluster, calibrated onto the official map's
