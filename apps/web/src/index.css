@@ -4586,3 +4586,10 @@ button.link-danger:hover:not(:disabled) {
 .wa-detail { margin: 0.25rem 0 0; font-size: 0.8rem; overflow-wrap: anywhere; }
 .wa-detail-zones { color: var(--text); }
 .wa-dlc-tip { margin: 0.25rem 0 0; font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
+
+/* declared weather before an encounter roll */
+.roll-weather { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 0.35rem 0 0.2rem; }
+.roll-weather-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 0.15rem; }
+.roll-weather button.roll-weather-chip { margin-top: 0; box-shadow: none; transform: none; filter: none; padding: 0.2rem 0.6rem; font-size: 0.78rem; font-weight: 600; border-radius: 999px; background: var(--bg-chip); color: var(--text); border: 1px solid var(--border); }
+.roll-weather button.roll-weather-chip.active { background: var(--highlight); border-color: var(--highlight); color: var(--bg); }
+.roll-weather-note { flex-basis: 100%; font-size: 0.78rem; }

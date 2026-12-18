@@ -254,6 +254,8 @@ export interface GameMechanics {
   setModeOption: boolean;
   raids: boolean;
   overworldAggro: boolean;
+  /** the encounter roll offers a "Weather now" choice where spawns depend on weather */
+  rollWeather?: boolean;
 }
 
 // ---------- Rules ----------
@@ -319,7 +321,7 @@ export type RunEvent =
    * catch. The species is chosen when the event is created (never re-rolled on
    * replay), so state stays deterministic. reroll: true spends a reroll. */
   | { seq: number; at: string; type: 'encounter_pool_update_handled'; payload: { areaId: string; revisionId: string; /** true = undo the area's encounter (and any Pokémon from it) so it can be rerolled */ reroll: boolean } }
-  | { seq: number; at: string; type: 'encounter_rolled'; payload: { areaId: string; species: string; reroll?: boolean } }
+  | { seq: number; at: string; type: 'encounter_rolled'; payload: { areaId: string; species: string; reroll?: boolean; /** weather the player declared before rolling (rolls only drew from Pokémon out in it) */ weather?: string } }
   | { seq: number; at: string; type: 'special_claimed'; payload: { specialId: string; species: string; pokemonId: string; nickname?: string; level?: number; shiny?: boolean; /** set when this claim uses up that area's encounter (quest-reward rule 'area-encounter') */ areaId?: string; /** starting moves (last four level-up moves at the claim level) */ moves?: string[] } }
   | { seq: number; at: string; type: 'special_reset'; payload: { specialId: string } }
   /** Side quest marked done / undone (display only; never affects caps). */
@@ -395,7 +397,7 @@ export interface RunState {
   raidOutcomes: Record<string, 'caught' | 'failed' | 'skipped'>;
   /** areaId -> the rolled target species ('random-encounter-roll' rule) and
    * how many rerolls have been spent on it. Cleared by encounter_reset. */
-  encounterRolls: Record<string, { species: string; rerollsUsed: number }>;
+  encounterRolls: Record<string, { species: string; rerollsUsed: number; weather?: string }>;
   /** areaId -> `at` of the first roll/resolve/area-claim since the area was
    * last reset — compared against an area's encountersRevision.at. */
   encounterUsedAt: Record<string, string>;

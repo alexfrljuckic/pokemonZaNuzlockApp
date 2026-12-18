@@ -3,7 +3,7 @@ import { classifyEncounterPool, encounterRollInfo, rollEncounterSpecies, type Ar
 import { appendEvent } from '../../lib/db';
 import { SpriteImg } from '../SpriteImg';
 import { AllFilteredOut, hasDocumentedEncounters } from './AllFilteredOut';
-import { EncounterForm, dupesScope, type Outcome } from './EncounterForm';
+import { EncounterForm, dupesScope, weatherLabel, type Outcome } from './EncounterForm';
 
 /** The unresolved-area encounter body, shared by the map panel (RoutesTab)
  * and the area list. Open-world games (PLA, Z-A) with the Random Encounter
@@ -28,7 +28,9 @@ export function AreaEncounter({
   onSkip: () => void;
 }) {
   const pool = classifyEncounterPool(state, area, ctx);
-  const roll = encounterRollInfo(state, area, ctx);
+  // weather the player declares before rolling (null = any weather)
+  const [weather, setWeather] = useState<string | null>(null);
+  const roll = encounterRollInfo(state, area, ctx, { weather });
   const canRoll = runId != null && onChange != null;
   // After a roll only one species is catchable, so the list collapses to it by
   // default; "show all" is remembered per roll target, so a reroll collapses again.
@@ -40,7 +42,7 @@ export function AreaEncounter({
     if (!species) return;
     await appendEvent(runId, {
       type: 'encounter_rolled',
-      payload: { areaId: area.id, species, ...(reroll ? { reroll: true } : {}) },
+      payload: { areaId: area.id, species, ...(reroll ? { reroll: true } : {}), ...(!reroll && roll.weather ? { weather: roll.weather } : {}) },
     });
     await onChange();
   }
@@ -79,7 +81,10 @@ export function AreaEncounter({
                 <div>
                   <span className="muted encounter-roll-label">Your roll</span>
                   <strong className="encounter-roll-species">{roll.target}</strong>
-                  <span className="muted">The only Pokémon you may catch here.</span>
+                  <span className="muted">
+                    The only Pokémon you may catch here.
+                    {roll.weather && <> Rolled in {weatherLabel(roll.weather)}.</>}
+                  </span>
                 </div>
               </div>
               {canRoll &&
@@ -99,6 +104,28 @@ export function AreaEncounter({
                   {roll.candidates.length} possible · {roll.rerollsLeft} reroll{roll.rerollsLeft === 1 ? '' : 's'}
                 </span>
               </p>
+              {roll.weathers.length > 0 && canRoll && (
+                <div className="roll-weather" role="radiogroup" aria-label="Weather here right now">
+                  <span className="roll-weather-label muted">Weather now</span>
+                  {[null, ...roll.weathers].map((w) => (
+                    <button
+                      key={w ?? 'any'}
+                      type="button"
+                      role="radio"
+                      aria-checked={roll.weather === w}
+                      className={`roll-weather-chip${roll.weather === w ? ' active' : ''}`}
+                      onClick={() => setWeather(w)}
+                    >
+                      {w ? weatherLabel(w) : 'Any'}
+                    </button>
+                  ))}
+                  {roll.weather && roll.outOfWeather > 0 && (
+                    <span className="muted roll-weather-note">
+                      {roll.outOfWeather} not out in {weatherLabel(roll.weather)}
+                    </span>
+                  )}
+                </div>
+              )}
               {roll.aboveLimit > 0 && roll.catchLimit != null && (
                 <p className="muted encounter-roll-limit">
                   {roll.aboveLimit} more here {roll.aboveLimit === 1 ? 'is' : 'are'} above your badge catch limit (Lv{' '}

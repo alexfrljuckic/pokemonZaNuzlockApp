@@ -87,7 +87,7 @@ describe('random-encounter-roll', () => {
   it('before a roll: offers each distinct legal species once, nothing restricted yet', () => {
     const state = deriveState([start()], ctx);
     const info = encounterRollInfo(state, area, ctx);
-    expect(info).toEqual({ enabled: true, target: null, rerollsLeft: 1, candidates: ['bidoof', 'starly', 'shinx'], aboveLimit: 0, catchLimit: null });
+    expect(info).toEqual({ enabled: true, target: null, rerollsLeft: 1, candidates: ['bidoof', 'starly', 'shinx'], aboveLimit: 0, catchLimit: null, weathers: [], weather: null, outOfWeather: 0 });
     expect(available([start()])).toEqual(['bidoof', 'starly', 'shinx']);
   });
 
@@ -283,3 +283,54 @@ describe('badge catch limit (Sword/Shield)', () => {
   });
 });
 
+
+describe('random-encounter-roll: declared weather', () => {
+  const wz: Area = {
+    id: 'cloudy-zone',
+    name: 'Cloudy Zone',
+    unlockAfter: null,
+    tags: [],
+    encounters: [
+      { species: 'bidoof', methods: ['walk'], rate: 40 },
+      { species: 'starly', methods: ['walk'], rate: 30, conditions: { weather: ['cloudy', 'rain'] } },
+      { species: 'shinx', methods: ['walk'], rate: 20, conditions: { weather: ['rain'] } },
+    ] as Area['encounters'],
+  };
+  const wctx: EngineContext = {
+    ...ctx,
+    dataset: { ...dataset, areas: [area, other, wz], mechanics: { ...dataset.mechanics, rollWeather: true } },
+  };
+
+  it('offers the weathers that matter and filters candidates by the declared one', () => {
+    const s = deriveState([start()], wctx);
+    const any = encounterRollInfo(s, wz, wctx);
+    expect(any.weathers).toEqual(['cloudy', 'rain']);
+    expect(any.weather).toBeNull();
+    expect(any.candidates.sort()).toEqual(['bidoof', 'shinx', 'starly']);
+    const cloudy = encounterRollInfo(s, wz, wctx, { weather: 'cloudy' });
+    expect(cloudy.candidates.sort()).toEqual(['bidoof', 'starly']);
+    expect(cloudy.outOfWeather).toBe(1);
+    // an unknown weather is ignored
+    expect(encounterRollInfo(s, wz, wctx, { weather: 'snow' }).weather).toBeNull();
+  });
+
+  it('records the weather with the roll and keeps it for rerolls', () => {
+    const events = [start(2), ev('encounter_rolled', { areaId: 'cloudy-zone', species: 'starly', weather: 'cloudy' })];
+    let s = deriveState(events, wctx);
+    expect(s.encounterRolls['cloudy-zone']).toMatchObject({ species: 'starly', weather: 'cloudy' });
+    // once rolled, the recorded weather wins over a new declaration
+    expect(encounterRollInfo(s, wz, wctx, { weather: 'rain' }).weather).toBe('cloudy');
+    expect(encounterRollInfo(s, wz, wctx).candidates.sort()).toEqual(['bidoof', 'starly']);
+    s = deriveState([...events, ev('encounter_rolled', { areaId: 'cloudy-zone', species: 'bidoof', reroll: true })], wctx);
+    expect(s.encounterRolls['cloudy-zone']).toMatchObject({ species: 'bidoof', rerollsUsed: 1, weather: 'cloudy' });
+  });
+
+  it('offers no weather choice where weather does not matter, or where the game does not opt in', () => {
+    expect(encounterRollInfo(deriveState([start()], ctx), area, ctx).weathers).toEqual([]);
+    const noFlag: EngineContext = { ...ctx, dataset: { ...dataset, areas: [area, other, wz] } };
+    const info = encounterRollInfo(deriveState([start()], noFlag), wz, noFlag, { weather: 'cloudy' });
+    expect(info.weathers).toEqual([]);
+    expect(info.weather).toBeNull();
+    expect(info.candidates.sort()).toEqual(['bidoof', 'shinx', 'starly']);
+  });
+});
