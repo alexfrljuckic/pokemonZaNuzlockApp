@@ -311,7 +311,7 @@ export type RunEvent =
    * replay), so state stays deterministic. reroll: true spends a reroll. */
   | { seq: number; at: string; type: 'encounter_pool_update_handled'; payload: { areaId: string; revisionId: string; /** true = undo the area's encounter (and any Pokémon from it) so it can be rerolled */ reroll: boolean } }
   | { seq: number; at: string; type: 'encounter_rolled'; payload: { areaId: string; species: string; reroll?: boolean } }
-  | { seq: number; at: string; type: 'special_claimed'; payload: { specialId: string; species: string; pokemonId: string; nickname?: string; level?: number; shiny?: boolean; /** set when this claim uses up that area's encounter (quest-reward rule 'area-encounter') */ areaId?: string } }
+  | { seq: number; at: string; type: 'special_claimed'; payload: { specialId: string; species: string; pokemonId: string; nickname?: string; level?: number; shiny?: boolean; /** set when this claim uses up that area's encounter (quest-reward rule 'area-encounter') */ areaId?: string; /** starting moves (starters: the last four level-up moves at the claim level) */ moves?: string[] } }
   | { seq: number; at: string; type: 'special_reset'; payload: { specialId: string } }
   /** Side quest marked done / undone (display only; never affects caps). */
   | { seq: number; at: string; type: 'quest_completed'; payload: { questId: string } }

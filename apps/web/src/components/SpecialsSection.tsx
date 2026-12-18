@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { RunState, SpecialEncounter } from '@nuzlocke/engine';
 import { appendEvent } from '../lib/db';
-import { typesFor } from '../lib/speciesData';
+import { expectedMovesAt, typesFor } from '../lib/speciesData';
 import { CatchFields, clampLevel } from './CatchFields';
 import { ConfirmAction } from './ConfirmAction';
 import { SpriteImg } from './SpriteImg';
@@ -105,6 +105,9 @@ export function SpecialCard({
   const mon = claimedSpecial(s.id, state);
 
   async function claim(nickname: string, level: number, shiny: boolean) {
+    // A starter comes knowing its last four level-up moves at the claim level
+    // (what the games give it); nothing is invented when the learnset is unknown.
+    const moves = s.id.startsWith('starter-') ? expectedMovesAt(s.species, level, gameId) : null;
     await appendEvent(runId, {
       type: 'special_claimed',
       payload: {
@@ -115,6 +118,7 @@ export function SpecialCard({
         level,
         ...(shiny ? { shiny: true } : {}),
         ...(claimAreaId ? { areaId: claimAreaId } : {}),
+        ...(moves?.length ? { moves } : {}),
       },
     });
     setOpen(false);
