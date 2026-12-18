@@ -3,10 +3,13 @@ import { createPortal } from 'react-dom';
 import { isKnownMissing, markMissing } from '../lib/missingImages';
 
 /** Lightweight autocomplete: a text input with a filtered suggestion list.
- * The list is portaled to <body> with fixed positioning so it can never be
- * clipped or painted behind following sections (native <datalist> and plain
- * absolute lists both broke here). Free text is always allowed — options are
- * suggestions, not a constraint. */
+ * The list is portaled to <body> so it can never be clipped or painted behind
+ * following sections (native <datalist> and in-place absolute lists both broke
+ * here). It's placed in PAGE coordinates (absolute + scroll offset), not
+ * `position: fixed`: on phones the on-screen keyboard shifts the visible area,
+ * and a fixed list stayed behind while the input moved; a page-positioned list
+ * moves with the input like any other content. Free text is always allowed —
+ * options are suggestions, not a constraint. */
 export interface ComboboxBadge {
   text: string; // shown in the pill, e.g. "TM" or "Lv 12"
   kind: string; // styling key -> .badge-<kind>
@@ -116,7 +119,12 @@ export function Combobox({
             id={listId}
             className="combobox-list"
             role="listbox"
-            style={{ position: 'fixed', top: rect.bottom + 2, left: rect.left, width: rect.width }}
+            style={{
+              position: 'absolute',
+              top: rect.bottom + window.scrollY + 2,
+              left: rect.left + window.scrollX,
+              width: rect.width,
+            }}
           >
             {matches.map((o, i) => (
               <li
