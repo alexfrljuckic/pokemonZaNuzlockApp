@@ -59,7 +59,11 @@ export function AreaEncounter({
   const collapsible = roll.enabled && roll.target != null;
   const expanded = collapsible && expandedFor === roll.target;
   const otherSpecies = collapsible ? new Set(pool.map((e) => e.slot.species).filter((s) => s !== roll.target)).size : 0;
-  const shownPool = collapsible && !expanded ? pool.filter((e) => e.slot.species === roll.target) : pool;
+  // After a roll the form holds just the rolled species, so its catch details
+  // and buttons sit right under its card; "show all" lists the others below
+  // the toggle, read-only.
+  const shownPool = collapsible ? pool.filter((e) => e.slot.species === roll.target) : pool;
+  const otherPool = collapsible ? pool.filter((e) => e.slot.species !== roll.target) : [];
 
   return (
     <>
@@ -132,6 +136,18 @@ export function AreaEncounter({
         >
           {expanded ? 'Hide the other Pokémon here' : `Show all ${otherSpecies + 1} Pokémon here`}
         </button>
+      )}
+      {expanded && otherPool.length > 0 && (
+        <EncounterForm
+          key={`others:${roll.target ?? ''}`}
+          pool={otherPool}
+          scope={dupesScope(state)}
+          gameId={ctx.dataset.gameId}
+          onResolve={onResolve}
+          onSkip={onSkip}
+          preview
+          hint="Other Pokémon here:"
+        />
       )}
     </>
   );

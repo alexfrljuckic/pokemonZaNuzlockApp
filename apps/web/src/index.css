@@ -1311,8 +1311,10 @@ button.item-chip.item-picked .item-access {
   animation: fadeUp 0.25s ease both;
 }
 
-.encounter-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
-.encounter-actions button { margin-top: 0; flex: 1; }
+/* Caught / Failed / Skipped: share the row, shrink on phones (min-width 0 so a
+   button never pushes past the card) and wrap if they still don't fit */
+.encounter-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.encounter-actions button { margin-top: 0; flex: 1 1 5.5rem; min-width: 0; padding-left: 0.5rem; padding-right: 0.5rem; }
 
 .encounter-hint { margin: 0 0 0.5rem; font-size: 0.85rem; color: var(--muted); }
 /* Time-of-day key for the glyphs on each slot's time chip. Shown only when the

@@ -49,8 +49,17 @@ describe('AreaEncounter after a roll', () => {
     const toggle = c.querySelector<HTMLButtonElement>('.encounter-roll-toggle')!;
     expect(toggle.textContent).toBe('Show all 4 Pokémon here');
     await act(async () => toggle.click());
-    expect(names(c)).toEqual(['lechonk', 'pawmi', 'fletchling', 'tarountula']);
+    // rolled one first, then the others
+    expect(names(c)).toEqual(['pawmi', 'lechonk', 'fletchling', 'tarountula']);
     expect(c.querySelector('.encounter-roll-toggle')!.textContent).toBe('Hide the other Pokémon here');
+    // order on the page: rolled card → its catch buttons → hide toggle → the other Pokémon
+    const order = (el: Element) => [...c.querySelectorAll('*')].indexOf(el);
+    const slots = [...c.querySelectorAll('.encounter-slot')];
+    const caught = [...c.querySelectorAll('button')].find((b) => b.textContent === 'Caught')!;
+    const hide = c.querySelector('.encounter-roll-toggle')!;
+    expect(order(slots[0])).toBeLessThan(order(caught));
+    expect(order(caught)).toBeLessThan(order(hide));
+    expect(order(hide)).toBeLessThan(order(slots[1]));
   });
 
   it('a reroll collapses the list again', async () => {

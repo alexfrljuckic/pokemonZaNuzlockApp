@@ -240,6 +240,7 @@ export function EncounterForm({
   onResolve,
   onSkip,
   preview = false,
+  hint,
 }: {
   /** Classified base pool: available species plus dupes-dimmed ones. */
   pool: ClassifiedEncounter[];
@@ -255,6 +256,8 @@ export function EncounterForm({
    * levels/time/weather) but no selection or catch controls. Used to preview
    * the candidates alongside the open-world encounter roll. */
   preview?: boolean;
+  /** heading over the list (defaults by mode) */
+  hint?: string;
 }) {
   const groups = groupEntries(pool, scope);
   // Show the time-of-day key only when some spawn here is time-gated, so the
@@ -276,7 +279,7 @@ export function EncounterForm({
 
   return (
     <div className="encounter-form">
-      <p className="encounter-hint">{preview ? 'Possible encounters here:' : 'Tap what you encountered:'}</p>
+      <p className="encounter-hint">{hint ?? (preview ? 'Possible encounters here:' : 'Tap what you encountered:')}</p>
       {showTimeLegend && (
         <div className="encounter-legend" aria-label="Time-of-day key">
           {PERIODS.map((p) => (
