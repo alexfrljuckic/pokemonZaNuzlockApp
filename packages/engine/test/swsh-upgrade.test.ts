@@ -62,8 +62,10 @@ describe('Sword/Shield Wild Area (rebuilt from Serebii, cross-checked with Gamer
   });
 
   it("Dappled Grove matches both sources: Skwovet/Cherubi only from berry trees, Oddish 60% overworld in clear weather", () => {
-    expect(slot('dappled-grove', 'skwovet').map((e) => e.methods[0])).toEqual(['berry-tree']);
-    expect(slot('dappled-grove', 'cherubi').map((e) => e.methods[0])).toEqual(['berry-tree']);
+    // (raid-den slots are separate: Max Raid catches, not wild spawns)
+    const wild = (id: string, sp: string) => slot(id, sp).filter((e) => e.methods[0] !== 'max-raid');
+    expect(wild('dappled-grove', 'skwovet').map((e) => e.methods[0])).toEqual(['berry-tree']);
+    expect(wild('dappled-grove', 'cherubi').map((e) => e.methods[0])).toEqual(['berry-tree']);
     const oddish = slot('dappled-grove', 'oddish').find((e) => e.methods[0] === 'walk')!;
     expect(oddish.rate).toBe(60);
     expect(oddish.conditions?.weather).toContain('clear');
@@ -71,7 +73,8 @@ describe('Sword/Shield Wild Area (rebuilt from Serebii, cross-checked with Gamer
 
   it("no longer lists trainers' or raid-den Pokémon as wild spawns", () => {
     expect(slot('motostoke-outskirts', 'growlithe')).toEqual([]); // Police Officer Raymond's
-    expect(slot('challenge-beach', 'drifloon')).toEqual([]); // raid den only
+    // raid den only: listed as a Max Raid den Pokémon, never as a wild spawn
+    expect(slot('challenge-beach', 'drifloon').map((e) => e.methods)).toEqual([['max-raid']]);
   });
 
   it('keeps forms and the curated raid dens', () => {

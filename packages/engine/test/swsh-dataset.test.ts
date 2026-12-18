@@ -108,7 +108,8 @@ describe('SwSh dataset', () => {
 
     const lakeOfOutrage = dataset.areas.find((a) => a.id === 'lake-of-outrage')!;
     const outrageRaidSlots = lakeOfOutrage.encounters.filter((e) => e.methods.includes('max-raid'));
-    expect(outrageRaidSlots.map((s) => s.species)).toContain('dreepy');
+    // from Serebii's den tables for the zone (Dreepy is a wild spawn there, not a den raid)
+    expect(outrageRaidSlots.map((s) => s.species)).toContain('yamper');
   });
 
   it('gives every roster Pokémon a moveset and an ability (SwSh has abilities)', () => {

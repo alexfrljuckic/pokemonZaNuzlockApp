@@ -1,4 +1,4 @@
-import { classifyEncounterPool, frontierAreas, poolUpdateOffer, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
+import { classifyEncounterPool, frontierAreas, poolUpdateOffer, usesDenRaids, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
 import { ConfirmAction } from '../ConfirmAction';
 import { AreaEncounter } from './AreaEncounter';
 import { RaidSection } from './RaidSection';
@@ -68,7 +68,7 @@ export function AreaList({
                 !outcome && <span className="muted">{availableCount} available</span>
               )}
               {(() => {
-                const raid = areaProgress(area, state).raid;
+                const raid = areaProgress(area, state, usesDenRaids(ctx.dataset.areas)).raid;
                 return raid ? (
                   <span className={`raid-chip raid-chip-${raid}`} title={raid === 'pending' ? 'Raid catch still to do' : `Raid: ${raid}`}>
                     {RAID_GLYPH[raid]} raid

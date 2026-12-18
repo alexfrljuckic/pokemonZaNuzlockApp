@@ -206,3 +206,30 @@ function parseSwshSection(segment) {
   }
   return out;
 }
+
+/**
+ * Sword/Shield area page "Max Raid Battle Dens" section → one row per species
+ * per version: { dexSlug, sprite, version }. The section is a table of den
+ * pairs (common | rare), each with a Sword and a Shield column of species, so
+ * the species cells cycle Sword, Shield, Sword, Shield. Gigantamax raids
+ * (icon suffix "-gi") are returned with the suffix stripped: a Gigantamax
+ * Pokémon is caught as its base species. [] when the page has no dens.
+ */
+export function parseSwshDens(html) {
+  const out = [];
+  // every den table opens with its picture (alt "<Area> - Pokémon Den"); read
+  // each one up to the next table or section heading
+  const parts = html.split(/alt="[^"]*- Pok(?:é|&eacute;)mon Den"[^>]*>/).slice(1);
+  for (const part of parts) {
+    const end = part.search(/<table align="center"|<h3>|class="trainer"/);
+    const body = end < 0 ? part : part.slice(0, end);
+    const cells = [...body.matchAll(/<td class="fooinfo" valign="top"><table>([\s\S]*?)<\/table><\/td>/g)];
+    cells.forEach(([, cell], i) => {
+      const version = i % 2 === 0 ? 'sword' : 'shield';
+      for (const [, dexSlug, icon] of cell.matchAll(/<a href="\/pokedex-swsh\/([^"/]+)"><img src="\/pokedex-swsh\/icon\/([0-9a-z-]+)\.png"/g)) {
+        out.push({ dexSlug, sprite: icon.replace(/-gi$/, ''), version });
+      }
+    });
+  }
+  return out;
+}

@@ -215,3 +215,43 @@ describe('rule conflicts', () => {
     }
   });
 });
+
+describe('Sword/Shield Max Raid dens (raid-encounters, den mode)', async () => {
+  const { buildRuleset, classifyEncounterPool, deriveState, hasRaidSlot, raidInfo, usesDenRaids } = await import('../src/index.js');
+  const zone = {
+    id: 'rolling-fields', name: 'Rolling Fields', unlockAfter: null, tags: ['wild-area'],
+    encounters: [
+      { species: 'bunnelby', methods: ['walk'], rate: 40 },
+      { species: 'wooloo', methods: ['max-raid'] },
+      { species: 'sizzlipede', methods: ['max-raid'], conditions: { version: ['sword'] } },
+      { species: 'vulpix', methods: ['max-raid'], conditions: { version: ['shield'] } },
+    ],
+  };
+  const route = { id: 'route-1', name: 'Route 1', unlockAfter: null, tags: ['route'], encounters: [{ species: 'skwovet', methods: ['walk'] }] };
+  const ctx = {
+    dataset: { schemaVersion: 1, gameId: 'swsh', name: 't', versions: ['sword', 'shield'], areas: [zone, route], specials: [], milestones: [], mechanics: {} },
+    speciesToLine: {},
+  } as never;
+  const rs = buildRuleset('standard', 'swsh');
+  rs.rules['raid-encounters'] = { enabled: true, params: {} };
+  const ev = (type: string, payload: unknown, seq: number) => ({ seq, at: new Date(1e12 + seq).toISOString(), type, payload }) as never;
+  const state = deriveState([ev('run_started', { gameId: 'swsh', version: 'sword', ruleset: rs }, 1)], ctx);
+
+  it('only areas with dens get a raid slot', () => {
+    expect(usesDenRaids([zone, route] as never)).toBe(true);
+    expect(hasRaidSlot(zone as never, true)).toBe(true);
+    expect(hasRaidSlot(route as never, true)).toBe(false);
+    expect(raidInfo(state, route as never, ctx).enabled).toBe(false);
+  });
+
+  it("offers this zone's den species for the run's version, with no fixed level", () => {
+    const info = raidInfo(state, zone as never, ctx);
+    expect(info.enabled).toBe(true);
+    expect(info.candidates.map((c) => c.species)).toEqual(['wooloo', 'sizzlipede']);
+    expect(info.level).toBe(0);
+  });
+
+  it('keeps den Pokémon out of the normal encounter pool', () => {
+    expect(classifyEncounterPool(state, zone as never, ctx).map((e) => e.slot.species)).toEqual(['bunnelby']);
+  });
+});

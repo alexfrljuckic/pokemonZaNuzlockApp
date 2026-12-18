@@ -47,6 +47,7 @@ export {
   gymsCleared,
   raidRegionFor,
   hasRaidSlot,
+  usesDenRaids,
   raidInfo,
   type RaidInfo,
 } from './rules/index.js';

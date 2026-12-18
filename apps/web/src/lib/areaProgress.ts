@@ -19,10 +19,10 @@ export interface AreaProgress {
 }
 
 /** One place that decides how an area reads on the map and in the area list. */
-export function areaProgress(area: Area, state: RunState): AreaProgress {
+export function areaProgress(area: Area, state: RunState, denRaids = false): AreaProgress {
   const rules = state.ruleset.rules;
   const encounter = state.encounterOutcomes[area.id];
-  const raidsOn = Boolean(rules['raid-encounters']?.enabled) && hasRaidSlot(area);
+  const raidsOn = Boolean(rules['raid-encounters']?.enabled) && hasRaidSlot(area, denRaids);
   const raidOutcome = state.raidOutcomes?.[area.id] as RaidMark | undefined; // index lookups can miss
   const raid: RaidMark | null = raidsOn ? (raidOutcome ?? 'pending') : null;
   const rolled = Boolean(rules['random-encounter-roll']?.enabled) && !encounter && Boolean(state.encounterRolls?.[area.id]);

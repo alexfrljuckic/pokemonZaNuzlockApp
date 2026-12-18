@@ -4535,3 +4535,7 @@ button.link-danger:hover:not(:disabled) {
 .encounter-roll-toggle {
   margin-top: 0.6rem;
 }
+
+/* Sword/Shield Max Raid den picker: a zone can list 150+ species */
+.raid-search { margin: 0.4rem 0 0.6rem; max-width: 22rem; }
+

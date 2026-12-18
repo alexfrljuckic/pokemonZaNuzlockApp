@@ -35,11 +35,18 @@ export function RaidSection({
   const [nickname, setNickname] = useState('');
   const [level, setLevel] = useState('');
   const [shiny, setShiny] = useState(false);
+  const [query, setQuery] = useState('');
   if (!info.enabled) return null;
+  // Sword/Shield Max Raid dens: no star tier or fixed level (it depends on
+  // the raid's stars), and a zone can have 150+ den species, so a search box
+  const den = info.stars === 0;
 
   const editable = runId != null && onChange != null;
-  const available = info.candidates.filter((c) => c.available).map((c) => c.species);
-  // the panel stays mounted across areas: a pick from another area falls back
+  const q = query.trim().toLowerCase();
+  const shown = q ? info.candidates.filter((c) => c.species.includes(q)) : info.candidates;
+  // only what's on screen can be the pick: a pick from another area, or one
+  // the search hides, falls back to the first visible available species
+  const available = shown.filter((c) => c.available).map((c) => c.species);
   const species = available.includes(picked) ? picked : (available[0] ?? '');
   const caughtHere = Object.values(state.pokemon).filter((p) => p.origin?.areaId === area.id && p.origin.raid);
 
@@ -50,7 +57,7 @@ export function RaidSection({
       payload:
         outcome === 'caught'
           ? (() => {
-              const lvl = level ? clampLevel(level) : info.level;
+              const lvl = level ? clampLevel(level) : den ? undefined : info.level;
               return { areaId: area.id, species, outcome, pokemonId: crypto.randomUUID(), nickname: nickname || species, level: lvl, ...(shiny ? { shiny: true } : {}), ...startingMoves(species, lvl, ctx.dataset.gameId) };
             })()
           : { areaId: area.id, species: '', outcome },
@@ -71,8 +78,14 @@ export function RaidSection({
   return (
     <div className="raid-section">
       <h3 className="route-offmap-title">
-        Tera Raid <span className="raid-stars" aria-label={`${info.stars} star`}>{stars}</span>{' '}
-        <span className="muted">· Lv {info.level}</span>
+        {den ? (
+          'Max Raid den'
+        ) : (
+          <>
+            Tera Raid <span className="raid-stars" aria-label={`${info.stars} star`}>{stars}</span>{' '}
+            <span className="muted">· Lv {info.level}</span>
+          </>
+        )}
       </h3>
 
       {info.outcome ? (
@@ -92,10 +105,27 @@ export function RaidSection({
         </div>
       ) : (
         <>
-          <p className="muted">
-            One raid catch for this area, on top of its encounter. Raids pop up anywhere, so pick what you actually raided —
-            your highest unlocked tier ({info.stars}★) in this region.
-          </p>
+          {den ? (
+            <p className="muted">
+              One Max Raid catch for this area, on top of its encounter. Pick what you caught from one of its dens and
+              enter its level.
+            </p>
+          ) : (
+            <p className="muted">
+              One raid catch for this area, on top of its encounter. Raids pop up anywhere, so pick what you actually
+              raided — your highest unlocked tier ({info.stars}★) in this region.
+            </p>
+          )}
+          {info.candidates.length > 30 && (
+            <input
+              type="search"
+              className="raid-search"
+              placeholder={`Search ${info.candidates.length} Pokémon`}
+              aria-label="Search raid Pokémon"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          )}
           {info.overCap != null && (
             <p className="raid-overcap" role="note">
               ⚠ {info.stars}★ raid Pokémon are Lv {info.level} — above your level cap of {info.overCap}. Allowed, but it can't
@@ -103,7 +133,7 @@ export function RaidSection({
             </p>
           )}
           <div className="encounter-grid">
-            {info.candidates.map((c) => (
+            {shown.map((c) => (
               <button
                 key={c.species}
                 type="button"
@@ -126,7 +156,7 @@ export function RaidSection({
                   species={species}
                   nickname={nickname}
                   onNickname={setNickname}
-                  level={level || String(info.level)}
+                  level={level || (den ? '' : String(info.level))}
                   onLevel={setLevel}
                   shiny={shiny}
                   onShiny={setShiny}
@@ -134,7 +164,12 @@ export function RaidSection({
                 />
               )}
               <div className="encounter-actions">
-                <button type="button" disabled={!species} onClick={() => record('caught')}>
+                <button
+                  type="button"
+                  disabled={!species || (den && !level)}
+                  title={den && !level ? 'Enter the level it was caught at' : undefined}
+                  onClick={() => record('caught')}
+                >
                   ★ Caught from raid
                 </button>
                 <button type="button" className="secondary" onClick={() => record('failed')}>
