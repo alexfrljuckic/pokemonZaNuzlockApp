@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { frontierAreas, type Area, type Milestone, type RunState } from '@nuzlocke/engine';
+import { frontierAreas, usesDenRaids, type Area, type Milestone, type RunState } from '@nuzlocke/engine';
 import { mapHelpers, type GameMap, type MapNode } from '../lib/maps';
 import { SpriteImg } from './SpriteImg';
 import { previewSpecies } from '../lib/previewSpecies';
@@ -45,6 +45,7 @@ export function RouteMap({
   onSelect,
   zones,
   onSelectZone,
+  openUnlocks,
 }: {
   map: GameMap;
   areas: Area[];
@@ -56,6 +57,8 @@ export function RouteMap({
   /** zone-id → summary, for maps whose nodes are zone groups (PLA) */
   zones?: Map<string, ZoneSummary>;
   onSelectZone?: (zoneId: string) => void;
+  /** area-id → open, unused Wild Area unlock encounters ('wild-area-unlocks') */
+  openUnlocks?: Record<string, number>;
 }) {
   const [hovered, setHovered] = useState<string | null>(null);
   // On touch there is no hover, so the first tap opens the preview tip and a
@@ -71,6 +74,8 @@ export function RouteMap({
 
   const { mapNode } = useMemo(() => mapHelpers(map), [map]);
   const areaById = useMemo(() => new Map(areas.map((a) => [a.id, a])), [areas]);
+  // Sword/Shield raid slots come from per-area dens, so only den areas get one
+  const denRaids = useMemo(() => usesDenRaids(areas), [areas]);
   // "up next" window: progresses as areas resolve, not just on milestones
   // Scope the "up next" window to areas that are ON THIS MAP — otherwise off-map
   // areas (BDSP's Grand Underground, on a separate toggled map) flood the window
@@ -276,7 +281,7 @@ export function RouteMap({
   const hoveredArea = hovered ? areaById.get(hovered) : null;
   const hoveredZone = hovered && !hoveredArea ? zones?.get(hovered) : null;
   const hoveredNode = hovered ? mapNode(hovered) : null;
-  const hoveredState = hoveredArea ? areaProgress(hoveredArea, state).node : null;
+  const hoveredState = hoveredArea ? areaProgress(hoveredArea, state, denRaids, openUnlocks?.[hoveredArea.id]).node : null;
 
   const vw = fw / view.scale;
   const vh = fh / view.scale;
@@ -395,7 +400,7 @@ export function RouteMap({
               </g>
             );
           }
-          const progress = areaProgress(area, state);
+          const progress = areaProgress(area, state, denRaids, openUnlocks?.[area.id]);
           const st = progress.node;
           // any unlocked area is clickable — available opens the encounter
           // picker, a resolved one opens its outcome + reset.
@@ -503,7 +508,7 @@ export function RouteMap({
         {state.ruleset.rules['raid-encounters']?.enabled && (
           <>
             <li>
-              <span className="rlg-swatch rlg-partial" aria-hidden="true" /> Partly done (encounter or raid left)
+              <span className="rlg-swatch rlg-partial" aria-hidden="true" /> Partly done (raid or extra encounter left)
             </li>
             <li>
               <span className="rlg-swatch rlg-raid" aria-hidden="true">

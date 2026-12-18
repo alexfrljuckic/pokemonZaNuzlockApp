@@ -56,6 +56,9 @@ export function AreaEncounter({
   }
 
   const needsRoll = roll.enabled && !roll.target && roll.candidates.length > 0;
+  // everything here is above the badge catch limit: nothing to roll yet, and
+  // the list stays read-only (not a free pick) until the next gym
+  const allAboveLimit = roll.enabled && !roll.target && roll.candidates.length === 0 && roll.aboveLimit > 0;
   const collapsible = roll.enabled && roll.target != null;
   const expanded = collapsible && expandedFor === roll.target;
   const otherSpecies = collapsible ? new Set(pool.map((e) => e.slot.species).filter((s) => s !== roll.target)).size : 0;
@@ -96,6 +99,12 @@ export function AreaEncounter({
                   {roll.candidates.length} possible · {roll.rerollsLeft} reroll{roll.rerollsLeft === 1 ? '' : 's'}
                 </span>
               </p>
+              {roll.aboveLimit > 0 && roll.catchLimit != null && (
+                <p className="muted encounter-roll-limit">
+                  {roll.aboveLimit} more here {roll.aboveLimit === 1 ? 'is' : 'are'} above your badge catch limit (Lv{' '}
+                  {roll.catchLimit}) and won't be rolled. Roll this area later if you'd rather wait for them.
+                </p>
+              )}
               {canRoll ? (
                 <div className="encounter-roll-actions">
                   <button type="button" onClick={() => doRoll(false)}>
@@ -118,14 +127,28 @@ export function AreaEncounter({
       {/* Keyed on the roll: the form picks its default species when it mounts,
           so a roll/reroll must remount it or it keeps the pre-roll default
           (first species in the area) and records the wrong Pokémon. */}
+      {allAboveLimit && (
+        <div className="encounter-roll">
+          <p className="encounter-roll-intro">
+            Everything here is above your badge catch limit (Lv {roll.catchLimit}). Come back after your next gym.
+          </p>
+          {canRoll && (
+            <div className="encounter-roll-actions">
+              <button type="button" className="secondary" onClick={onSkip}>
+                Skip area
+              </button>
+            </div>
+          )}
+        </div>
+      )}
       <EncounterForm
-        key={`${needsRoll ? 'preview' : 'form'}:${roll.target ?? ''}`}
+        key={`${needsRoll || allAboveLimit ? 'preview' : 'form'}:${roll.target ?? ''}`}
         pool={shownPool}
         scope={dupesScope(state)}
         gameId={ctx.dataset.gameId}
         onResolve={onResolve}
         onSkip={onSkip}
-        preview={needsRoll}
+        preview={needsRoll || allAboveLimit}
       />
       {collapsible && otherSpecies > 0 && (
         <button

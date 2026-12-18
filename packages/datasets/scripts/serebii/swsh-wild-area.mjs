@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchPage, readCached } from './lib/cache.mjs';
-import { parseSwshTables } from './lib/pokearth.mjs';
+import { parseSwshDens, parseSwshTables } from './lib/pokearth.mjs';
 
 const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const flag = (n) => process.argv.includes(`--${n}`);
@@ -142,7 +142,24 @@ for (const area of d.areas) {
     derived.push(e);
   }
   derived.sort((x, y) => METHOD_ORDER.indexOf(x.methods[0]) - METHOD_ORDER.indexOf(y.methods[0]) || (y.rate ?? 0) - (x.rate ?? 0));
-  const raids = area.encounters.filter((e) => e.methods.includes('max-raid'));
+  // Max Raid den species from the page's den tables (union of the zone's dens;
+  // Sword/Shield-only where the two versions differ). Falls back to whatever
+  // max-raid slots the area already had when the page lists no dens.
+  const denRows = parseSwshDens(html);
+  let raids = area.encounters.filter((e) => e.methods.includes('max-raid'));
+  if (denRows.length) {
+    const byDen = new Map();
+    for (const r of denRows) {
+      const species = speciesFor(r);
+      if (!species) continue;
+      (byDen.get(species) ?? byDen.set(species, new Set()).get(species)).add(r.version);
+    }
+    raids = [...byDen].map(([species, vs]) => ({
+      species,
+      methods: ['max-raid'],
+      ...(vs.size === 1 ? { conditions: { version: [...vs] } } : {}),
+    }));
+  }
   const before = area.encounters.length - raids.length;
   const methods = [...new Set(derived.map((e) => e.methods[0]))].join('/');
   report.push(`  ${area.id}: ${before} → ${derived.length} slots (${methods})`);

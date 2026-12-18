@@ -1,4 +1,4 @@
-import { classifyEncounterPool, frontierAreas, poolUpdateOffer, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
+import { classifyEncounterPool, frontierAreas, poolUpdateOffer, unlockAreas, usesDenRaids, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
 import { ConfirmAction } from '../ConfirmAction';
 import { AreaEncounter } from './AreaEncounter';
 import { RaidSection } from './RaidSection';
@@ -11,6 +11,7 @@ import { SpecialsHere } from './SpecialsHere';
 import { TrainersHere } from './TrainersHere';
 import { QuestsHere } from './QuestsHere';
 import { PoolUpdateNotice } from './PoolUpdateNotice';
+import { MoreEncounters } from './MoreEncounters';
 
 /** Flat expandable list of areas — the fallback for games without a map, and
  * the supplemental view for map-less areas (e.g. Grand Underground). */
@@ -23,6 +24,8 @@ export function AreaList({
   setOpenAreaId,
   onResolve,
   onReset,
+  onResolveUnlock,
+  onResetUnlock,
   onShinyCatch,
   onChange,
 }: {
@@ -34,6 +37,9 @@ export function AreaList({
   setOpenAreaId: (id: string | null) => void;
   onResolve: (area: Area, species: string, outcome: Outcome, nickname?: string, level?: number, shiny?: boolean) => void;
   onReset: (area: Area) => void;
+  /** Wild Area unlock encounters (virtual areas); default to onResolve/onReset */
+  onResolveUnlock?: (area: Area, species: string, outcome: Outcome, nickname?: string, level?: number, shiny?: boolean) => void;
+  onResetUnlock?: (area: Area) => void;
   /** Shiny Clause bonus catch (doesn't use the area's encounter) */
   onShinyCatch: (area: Area, species: string, nickname: string, level: number) => void;
   onChange: () => Promise<void>;
@@ -68,12 +74,16 @@ export function AreaList({
                 !outcome && <span className="muted">{availableCount} available</span>
               )}
               {(() => {
-                const raid = areaProgress(area, state).raid;
+                const raid = areaProgress(area, state, usesDenRaids(ctx.dataset.areas)).raid;
                 return raid ? (
                   <span className={`raid-chip raid-chip-${raid}`} title={raid === 'pending' ? 'Raid catch still to do' : `Raid: ${raid}`}>
                     {RAID_GLYPH[raid]} raid
                   </span>
                 ) : null;
+              })()}
+              {(() => {
+                const n = unlockAreas(area, state, ctx).filter((u) => u.open && !u.outcome).length;
+                return n > 0 ? <span className="raid-chip raid-chip-pending" title="An extra encounter is open here">＋{n} more</span> : null;
               })()}
             </button>
             {openAreaId === area.id && <PoolUpdateNotice area={area} state={state} runId={runId} onChange={onChange} />}
@@ -106,6 +116,15 @@ export function AreaList({
               ))}
             {openAreaId === area.id && (
               <>
+                <MoreEncounters
+                  zone={area}
+                  state={state}
+                  ctx={ctx}
+                  runId={runId}
+                  onChange={onChange}
+                  onResolve={onResolveUnlock ?? onResolve}
+                  onReset={onResetUnlock ?? onReset}
+                />
                 <RaidSection area={area} state={state} ctx={ctx} runId={runId} onChange={onChange} />
                 <ShinyClauseCatch
                   area={area}

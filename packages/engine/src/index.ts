@@ -43,8 +43,12 @@ export {
   pendingWipeDecision,
   currentLevelCap,
   raidTier,
+  catchLevelLimit,
+  gymsCleared,
   raidRegionFor,
   hasRaidSlot,
+  usesDenRaids,
   raidInfo,
   type RaidInfo,
 } from './rules/index.js';
+export * from './unlocks.js';

@@ -10,6 +10,10 @@ import type {
   SpecialEncounter,
   Violation,
 } from '../types.js';
+import { catchLevelLimit, gymsCleared } from '../gyms.js';
+import { baseUnlockSpecies } from '../unlocks-core.js';
+
+export { catchLevelLimit, gymsCleared };
 
 // ---------- Rule definitions (data). UI renders these; engine interprets them. ----------
 
@@ -38,6 +42,30 @@ export const RULES: Record<string, RuleDef> = {
     enforcement: 'enforced',
     defaultEnabled: true,
     defaultParams: { rerolls: 1 },
+    hooks: ['filterEncounterPool'],
+  },
+  'badge-catch-limit': {
+    id: 'badge-catch-limit',
+    name: 'Rolls Respect the Badge Catch Limit',
+    description:
+      "The game won't let you catch a wild Pokémon above a level set by your gym badges (Sword/Shield: Lv 20 with none, +5 per badge, no limit after the 8th). With this on, an encounter roll only lands on Pokémon you could actually catch now; higher-level ones stay listed. Roll an area when you're ready to use it.",
+    category: 'encounter',
+    appliesTo: ['swsh'],
+    enforcement: 'enforced',
+    defaultEnabled: true,
+    defaultParams: {},
+    hooks: ['filterEncounterPool'],
+  },
+  'wild-area-unlocks': {
+    id: 'wild-area-unlocks',
+    name: 'Wild Area Unlocks',
+    description:
+      "One extra Wild Area encounter whenever your badges make 5 or more new Pokémon catchable in a zone (smaller unlocks add up). Each extra encounter rolls from only those newly catchable Pokémon, and a zone's first encounter is limited to what's catchable at the start. Isle of Armor zones are left out because their wild levels scale with your badges.",
+    category: 'encounter',
+    appliesTo: ['swsh'],
+    enforcement: 'enforced',
+    defaultEnabled: true,
+    defaultParams: { threshold: 5 },
     hooks: ['filterEncounterPool'],
   },
   'quest-reward-pokemon': {
@@ -138,9 +166,9 @@ export const RULES: Record<string, RuleDef> = {
     id: 'raid-encounters',
     name: 'Raid Encounters',
     description:
-      "One Tera Raid catch per area, on top of the area's normal encounter. Raids appear at random anywhere in the region, so you pick what you actually raided — from your region's pool at the highest star tier you've unlocked (2★ at the start, 3★ at 3 badges, 4★ at 6 badges, 5★ after the finale). Dupes still apply. Raid Pokémon come in at a fixed level that can be above your level cap: allowed, but flagged.",
+      "One raid catch per area, on top of the area's normal encounter; you pick what you actually raided. Scarlet/Violet: Tera Raids appear anywhere in the region, so the pick is your region's pool at the highest star tier you've unlocked (2★ at the start, 3★ at 3 badges, 4★ at 6 badges, 5★ after the finale); their fixed level can be above your level cap (allowed, flagged). Sword/Shield: one Max Raid catch per Wild Area zone with dens, picked from that zone's dens. Dupes still apply.",
     category: 'encounter',
-    appliesTo: ['sv'],
+    appliesTo: ['sv', 'swsh'],
     enforcement: 'enforced',
     defaultEnabled: false,
     conflictsWith: ['sv-no-raid-encounters'],
@@ -436,8 +464,17 @@ export function classifyEncounterPool(
   }
 
   let base = area.encounters.filter(
-    (slot) => !slot.conditions?.version || slot.conditions.version.includes(state.version),
+    (slot) =>
+      (!slot.conditions?.version || slot.conditions.version.includes(state.version)) &&
+      // Max Raid den Pokémon aren't wild encounters: they're caught through the
+      // 'raid-encounters' raid slot, never as the area's first encounter
+      !slot.methods.every((m) => m === 'max-raid'),
   );
+
+  // 'wild-area-unlocks': the zone's own encounter is limited to its first
+  // badge step (virtual unlock areas carry only their own species already)
+  const unlockBase = baseUnlockSpecies(area, state, ctx);
+  if (unlockBase) base = base.filter((slot) => unlockBase.has(slot.species));
 
   // Method-gating toggle rules (PLA's guaranteed Alphas, SV's Tera Pokémon):
   // a rule that is present and OFF removes its method's slots. ABSENT rule =
@@ -495,10 +532,19 @@ export function encounterRollInfo(
   state: RunState,
   area: Area,
   ctx: EngineContext,
-): { enabled: boolean; target: string | null; rerollsLeft: number; candidates: string[] } {
+): {
+  enabled: boolean;
+  target: string | null;
+  rerollsLeft: number;
+  candidates: string[];
+  /** species left out of the roll because they're above the badge catch limit */
+  aboveLimit: number;
+  /** the badge catch limit in force, or null */
+  catchLimit: number | null;
+} {
   const rule = state.ruleset.rules['random-encounter-roll'];
   const enabled = Boolean(rule?.enabled) && !state.encounterOutcomes[area.id];
-  if (!enabled) return { enabled: false, target: null, rerollsLeft: 0, candidates: [] };
+  if (!enabled) return { enabled: false, target: null, rerollsLeft: 0, candidates: [], aboveLimit: 0, catchLimit: null };
   // Candidates come from the pool WITHOUT the roll applied.
   const withoutRoll = { ...state, encounterRolls: {} };
   // Raid-den slots (SwSh 'max-raid') aren't wild encounters you walk into, so a
@@ -508,21 +554,26 @@ export function encounterRollInfo(
   const rollStrong = rule!.params.rollStrong !== false;
   const rollable = (methods: string[]) =>
     !methods.every((m) => m === 'max-raid' || (!rollStrong && m === 'strong'));
-  const candidates = [
-    ...new Set(
-      classifyEncounterPool(withoutRoll, area, ctx)
-        .filter((e) => e.available && rollable(e.slot.methods))
-        .map((e) => e.slot.species),
-    ),
-  ];
+  // 'badge-catch-limit': a slot whose lowest level is above what the badges
+  // allow can't be caught yet, so a roll never lands on it
+  const limit = catchLevelLimit(state, ctx);
+  const catchable = (slot: EncounterSlot) => limit == null || slot.levelMin == null || slot.levelMin <= limit;
+  const open = classifyEncounterPool(withoutRoll, area, ctx).filter((e) => e.available && rollable(e.slot.methods));
+  const candidates = [...new Set(open.filter((e) => catchable(e.slot)).map((e) => e.slot.species))];
+  const openSpecies = [...new Set(open.map((e) => e.slot.species))];
+  const aboveLimit = openSpecies.filter((s) => !candidates.includes(s)).length;
   const roll = state.encounterRolls[area.id];
-  const live = roll && candidates.includes(roll.species) ? roll : null;
+  // an existing roll stays valid even if it's above the limit (e.g. the rule
+  // was switched on after rolling): the limit only shapes NEW rolls
+  const live = roll && openSpecies.includes(roll.species) ? roll : null;
   const allowed = Number(rule!.params.rerolls ?? 1);
   return {
     enabled: true,
     target: live?.species ?? null,
     rerollsLeft: live ? Math.max(0, allowed - live.rerollsUsed) : allowed,
     candidates,
+    aboveLimit,
+    catchLimit: limit,
   };
 }
 
@@ -723,7 +774,7 @@ export function raidTier(state: RunState, ctx: EngineContext): { stars: number; 
   const raids = ctx.dataset.raids;
   if (!raids) return null;
   const params = state.ruleset.rules['raid-encounters']?.params ?? {};
-  const gyms = ctx.dataset.milestones.filter((m) => m.type === 'gym' && state.milestonesCleared.includes(m.id)).length;
+  const gyms = gymsCleared(state, ctx);
   let stars = 0;
   for (const u of raids.unlocks) {
     const ok =
@@ -737,8 +788,16 @@ export function raidTier(state: RunState, ctx: EngineContext): { stars: number; 
 }
 
 /** Whether an area gets a raid slot: only areas with wild encounters do. */
-export function hasRaidSlot(area: Area): boolean {
-  return area.encounters.length > 0;
+export function hasRaidSlot(area: Area, denRaids = false): boolean {
+  // den-based raids (Sword/Shield): only areas with Max Raid dens get a slot
+  return denRaids ? area.encounters.some((e) => e.methods.includes('max-raid')) : area.encounters.length > 0;
+}
+
+/** Whether a game's raids come from per-area Max Raid dens (Sword/Shield: the
+ * areas carry 'max-raid' slots) rather than a region-wide pool (Scarlet/Violet's
+ * `raids` data). Pass the game's areas. */
+export function usesDenRaids(areas: Area[]): boolean {
+  return areas.some((a) => a.encounters.some((e) => e.methods.includes('max-raid')));
 }
 
 /** Which raid region an area belongs to (SV: Paldea, or a DLC region by tag). */
@@ -763,17 +822,12 @@ export type RaidInfo = {
   overCap: number | null;
 };
 
-/** Everything the raid UI needs for one area. */
-export function raidInfo(state: RunState, area: Area, ctx: EngineContext): RaidInfo {
-  const off: RaidInfo = { enabled: false, stars: 0, level: 0, region: '', candidates: [], overCap: null };
-  if (!state.ruleset.rules['raid-encounters']?.enabled) return off;
-  // one raid per ENCOUNTER area — towns/buildings with no wild Pokémon get none
-  if (!hasRaidSlot(area)) return off;
-  const tier = raidTier(state, ctx);
-  const region = raidRegionFor(area, ctx);
-  const pool = tier && region ? ctx.dataset.raids?.pools[region]?.[String(tier.stars)] : undefined;
-  if (!tier || !region || !pool) return off;
-
+/** A raid pool for this version, one entry per species, dupes marked unavailable. */
+function markDupes(
+  state: RunState,
+  ctx: EngineContext,
+  pool: { species: string; version?: string[] }[],
+): RaidInfo['candidates'] {
   const dupes = state.ruleset.rules['dupes-clause'];
   const byLine = dupes?.enabled && dupes.params.scope === 'evolution-line';
   const bySpecies = dupes?.enabled && !byLine;
@@ -788,6 +842,30 @@ export function raidInfo(state: RunState, area: Area, ctx: EngineContext): RaidI
     const dupe = (lines && lines.has(ctx.speciesToLine[m.species] ?? m.species)) || (owned && owned.has(m.species));
     candidates.push(dupe ? { species: m.species, available: false, reason: 'dupes-clause' } : { species: m.species, available: true });
   }
+  return candidates;
+}
+
+/** Everything the raid UI needs for one area. */
+export function raidInfo(state: RunState, area: Area, ctx: EngineContext): RaidInfo {
+  const off: RaidInfo = { enabled: false, stars: 0, level: 0, region: '', candidates: [], overCap: null };
+  if (!state.ruleset.rules['raid-encounters']?.enabled) return off;
+  const denRaids = !ctx.dataset.raids && usesDenRaids(ctx.dataset.areas);
+  // one raid per ENCOUNTER area — towns/buildings with no wild Pokémon get none
+  if (!hasRaidSlot(area, denRaids)) return off;
+  if (denRaids) {
+    // Sword/Shield: pick from this area's own dens; the raid's level depends on
+    // its star rank, so there's no fixed catch level here
+    const pool = area.encounters
+      .filter((e) => e.methods.includes('max-raid'))
+      .map((e) => ({ species: e.species, version: e.conditions?.version }));
+    return { enabled: true, outcome: state.raidOutcomes[area.id], stars: 0, level: 0, region: '', candidates: markDupes(state, ctx, pool), overCap: null };
+  }
+  const tier = raidTier(state, ctx);
+  const region = raidRegionFor(area, ctx);
+  const pool = tier && region ? ctx.dataset.raids?.pools[region]?.[String(tier.stars)] : undefined;
+  if (!tier || !region || !pool) return off;
+
+  const candidates = markDupes(state, ctx, pool);
   const cap = currentLevelCap(state, ctx);
   return {
     enabled: true,
