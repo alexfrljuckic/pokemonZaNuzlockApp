@@ -87,8 +87,18 @@ export function AreaList({
               })()}
             </button>
             {openAreaId === area.id && <PoolUpdateNotice area={area} state={state} runId={runId} onChange={onChange} />}
-            {openAreaId === area.id &&
-              (outcome ? (
+            {openAreaId === area.id && (
+              <MoreEncounters
+                zone={area}
+                state={state}
+                ctx={ctx}
+                runId={runId}
+                onChange={onChange}
+                onResolve={onResolveUnlock ?? onResolve}
+                onReset={onResetUnlock ?? onReset}
+                mainOutcome={outcome ?? undefined}
+              >
+                {outcome ? (
                 <div className="route-resolved-body">
                   <p>
                     Resolved — <span className={`outcome-${outcome}`}>{outcome}</span>.
@@ -113,18 +123,11 @@ export function AreaList({
                   onResolve={(sp, out, nick, lvl, sh) => onResolve(area, sp, out, nick, lvl, sh)}
                   onSkip={() => onResolve(area, '', 'skipped')}
                 />
-              ))}
+              )}
+              </MoreEncounters>
+            )}
             {openAreaId === area.id && (
               <>
-                <MoreEncounters
-                  zone={area}
-                  state={state}
-                  ctx={ctx}
-                  runId={runId}
-                  onChange={onChange}
-                  onResolve={onResolveUnlock ?? onResolve}
-                  onReset={onResetUnlock ?? onReset}
-                />
                 <RaidSection area={area} state={state} ctx={ctx} runId={runId} onChange={onChange} />
                 <ShinyClauseCatch
                   area={area}

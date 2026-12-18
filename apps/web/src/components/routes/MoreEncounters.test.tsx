@@ -52,29 +52,47 @@ async function render(node: React.ReactElement) {
 }
 const base = { zone, ctx, runId: 'r', onChange: async () => {}, onResolve: vi.fn(), onReset: vi.fn() };
 
-describe('MoreEncounters', () => {
-  it('locked: names the badge count and new species, with a read-only preview', async () => {
-    const c = await render(<MoreEncounters {...base} state={stateWith(0)} />);
-    expect(c.textContent).toContain('Encounter at 1 badge · 5 new Pokémon');
-    expect(c.textContent).toContain('opens after your 1st badge');
-    expect([...c.querySelectorAll('.more-encounter-preview li')].map((l) => l.textContent?.split(' ')[0])).toEqual(['d', 'e', 'f', 'g', 'h']);
-    expect(c.querySelector('.encounter-slot')).toBeNull();
-    expect(c.querySelector('button')).toBeNull();
+const tabs = (c: HTMLElement) => [...c.querySelectorAll<HTMLButtonElement>('.zone-enc-tab')];
+const clickTab = async (c: HTMLElement, i: number) => act(async () => tabs(c)[i].click());
+
+describe('MoreEncounters (zone encounter tabs)', () => {
+  it('shows a Main tab plus one tab per badge step, opening on Main while it is unused', async () => {
+    const c = await render(
+      <MoreEncounters {...base} state={stateWith(0)}>
+        <p id="main-body">main encounter</p>
+      </MoreEncounters>,
+    );
+    expect(tabs(c).map((t) => t.querySelector('.zone-enc-tab-label')?.textContent)).toEqual(['Main', '1 badge']);
+    expect(tabs(c)[0].getAttribute('aria-selected')).toBe('true');
+    expect(tabs(c)[1].className).toContain('status-locked');
+    expect(c.querySelector('#main-body')).not.toBeNull();
   });
 
-  it('open: renders a rollable encounter limited to the new species', async () => {
-    const c = await render(<MoreEncounters {...base} state={stateWith(1)} />);
-    expect(c.textContent).toContain('Encounter unlocked at 1 badge');
+  it('locked tab: says when it opens and previews the new species read-only', async () => {
+    const c = await render(<MoreEncounters {...base} state={stateWith(0)} />);
+    await clickTab(c, 1);
+    expect(c.textContent).toContain('Opens after your 1st badge (catch limit Lv 25) · 5 new Pokémon');
+    expect([...c.querySelectorAll('.zone-enc-preview-name')].map((l) => l.textContent)).toEqual(['d', 'e', 'f', 'g', 'h']);
+    expect(c.querySelector('.encounter-slot')).toBeNull();
+  });
+
+  it('open tab: renders a rollable encounter limited to the new species, and is the default once Main is used', async () => {
+    const s = stateWith(1, [ev(10, 'encounter_resolved', { areaId: 'rolling-fields', species: 'a', outcome: 'caught', pokemonId: 'p0', level: 5 })]);
+    const c = await render(<MoreEncounters {...base} state={s} mainOutcome="caught" />);
+    expect(tabs(c)[1].getAttribute('aria-selected')).toBe('true');
+    expect(tabs(c)[0].className).toContain('status-caught');
+    expect(c.textContent).toContain('Unlocked at 1 badge');
     expect([...c.querySelectorAll('.encounter-slot-name')].map((n) => n.textContent).sort()).toEqual(['d', 'e', 'f', 'g', 'h']);
     expect([...c.querySelectorAll('button')].some((b) => /roll/i.test(b.textContent ?? ''))).toBe(true);
   });
 
-  it('resolved: shows the outcome and a confirm-guarded reset on the virtual id', async () => {
+  it('resolved tab: shows the outcome and a confirm-guarded reset on the virtual id', async () => {
     const onReset = vi.fn();
     const s = stateWith(1, [
       ev(10, 'encounter_resolved', { areaId: 'rolling-fields~b1', species: 'd', outcome: 'caught', pokemonId: 'p1', nickname: 'Dee', level: 22 }),
     ]);
     const c = await render(<MoreEncounters {...base} onReset={onReset} state={s} />);
+    await clickTab(c, 1);
     expect(c.querySelector('.outcome-caught')).not.toBeNull();
     expect(c.textContent).toContain('Dee');
     await act(async () => c.querySelector<HTMLButtonElement>('button[aria-label="Reset 1 badge encounter"]')!.click());
@@ -83,11 +101,17 @@ describe('MoreEncounters', () => {
     expect(onReset).toHaveBeenCalledWith(expect.objectContaining({ id: 'rolling-fields~b1' }));
   });
 
-  it('renders nothing when the rule is off or the zone has no unlocks', async () => {
+  it('renders just the main body (no tabs) when the rule is off', async () => {
     const ruleset = buildRuleset('standard', 'swsh');
     delete ruleset.rules['wild-area-unlocks'];
     const off = deriveState([ev(1, 'run_started', { gameId: 'swsh', version: 'sword', ruleset })], ctx);
-    expect((await render(<MoreEncounters {...base} state={off} />)).innerHTML).toBe('');
+    const c = await render(
+      <MoreEncounters {...base} state={off}>
+        <p id="main-body">main</p>
+      </MoreEncounters>,
+    );
+    expect(tabs(c)).toHaveLength(0);
+    expect(c.querySelector('#main-body')).not.toBeNull();
   });
 
   it('CaughtHere lists Pokémon from the zone\'s unlock encounters', () => {
@@ -97,22 +121,30 @@ describe('MoreEncounters', () => {
   });
 });
 
-describe('EncountersCard', () => {
-  it('shows open-now zones, the next badge, the timeline and DLC advice at its badge point', async () => {
+describe('EncountersCard (Wild Area strip)', () => {
+  it('shows the open count, a badge track and the next badge in one compact strip', async () => {
+    const c = await render(<EncountersCard areas={[zone]} state={stateWith(0)} ctx={ctx} onOpenArea={() => {}} />);
+    expect(c.querySelector('.wa-open-pill')?.textContent).toContain('1 open');
+    expect(c.querySelectorAll('.wa-track li')).toHaveLength(9);
+    expect(c.querySelector('.wa-track li:nth-child(2) .wa-gain')?.textContent).toBe('+1');
+    expect(c.querySelector('.wa-detail')?.textContent).toContain('Next badge · catch limit Lv 25 · 1 encounter: Rolling Fields');
+    expect(c.querySelector('.wa-open-list')).toBeNull();
+  });
+
+  it('lists open zones on demand as shortcuts, and shows DLC advice for its badge', async () => {
     const onOpen = vi.fn();
     const c = await render(<EncountersCard areas={[zone]} state={stateWith(0)} ctx={ctx} onOpenArea={onOpen} />);
-    expect(c.textContent).toContain('1 open now');
-    expect(c.textContent).toContain('Next badge (1) · catch limit Lv 25');
-    expect(c.textContent).toContain('Rolling Fields (+5)');
-    expect(c.textContent).toContain('After 2 badges: Isle of Armor recommended — Open any time.');
-    await act(async () => c.querySelector<HTMLButtonElement>('.encounters-chips button')!.click());
+    await act(async () => c.querySelector<HTMLButtonElement>('.wa-open-pill')!.click());
+    await act(async () => c.querySelector<HTMLButtonElement>('.wa-zone-chip')!.click());
     expect(onOpen).toHaveBeenCalledWith('rolling-fields');
+    await act(async () => c.querySelector<HTMLButtonElement>('.wa-track li:nth-child(3) button')!.click());
+    expect(c.textContent).toContain('Isle of Armor suggested from here — Open any time.');
   });
 
   it('counts the unlock encounter once its badge is held; hides DLC advice when DLC is off', async () => {
     const c = await render(<EncountersCard areas={[zone]} state={stateWith(1, [], false)} ctx={ctx} onOpenArea={() => {}} />);
-    expect(c.textContent).toContain('2 open now');
-    expect(c.textContent).not.toContain('Isle of Armor');
+    expect(c.querySelector('.wa-open-pill')?.textContent).toContain('2 open');
+    expect(c.querySelector('.wa-dlc-dot')).toBeNull();
   });
 
   it('renders nothing when the rule is off', async () => {

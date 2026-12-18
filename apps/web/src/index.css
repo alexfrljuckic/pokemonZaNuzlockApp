@@ -4541,22 +4541,48 @@ button.link-danger:hover:not(:disabled) {
 
 
 /* Wild Area unlocks: extra encounters inside a zone panel */
-.more-encounters { margin: 0.75rem 0; min-width: 0; }
-.more-encounters-title { margin: 0 0 0.4rem; font-size: 0.95rem; }
-.more-encounter { border: 1px solid var(--border, rgba(128, 128, 128, 0.35)); border-radius: 8px; padding: 0.5rem 0.65rem; margin-bottom: 0.5rem; min-width: 0; overflow-wrap: anywhere; }
-.more-encounter-open { border-color: var(--accent, #4a8); }
-.more-encounter-head { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; align-items: baseline; justify-content: space-between; margin-bottom: 0.35rem; }
-.more-encounter-locked summary { cursor: pointer; }
-.more-encounter-preview { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; list-style: none; margin: 0.4rem 0 0; padding: 0; font-size: 0.85rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Wild Area unlocks: progress card on the Routes tab */
-.encounters-card { border: 1px solid var(--border, rgba(128, 128, 128, 0.35)); border-radius: 10px; padding: 0.55rem 0.75rem; margin: 0 0 0.75rem; min-width: 0; }
-.encounters-card > summary { cursor: pointer; font-weight: 600; }
-.encounters-card section { margin-top: 0.5rem; }
-.encounters-card h4 { margin: 0 0 0.25rem; font-size: 0.85rem; }
-.encounters-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
-.encounters-chips button { padding: 0.15rem 0.55rem; font-size: 0.8rem; }
-.encounters-timeline { list-style: none; margin: 0; padding: 0; font-size: 0.82rem; }
-.encounters-timeline li { padding: 0.15rem 0; overflow-wrap: anywhere; }
-.encounters-timeline li.reached { opacity: 0.6; }
-.encounters-dlc { font-size: 0.82rem; overflow-wrap: anywhere; }
+/* Wild Area unlocks — zone encounter tabs */
+.zone-encounters { min-width: 0; }
+.zone-enc-tabs { display: flex; gap: 0.3rem; overflow-x: auto; scrollbar-width: none; margin: 0.25rem 0 0.6rem; padding-bottom: 2px; }
+.zone-enc-tabs::-webkit-scrollbar { display: none; }
+.zone-enc-tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.65rem; font-size: 0.8rem; font-weight: 600; border-radius: 999px; background: var(--bg-chip); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+.zone-enc-tab.active { background: var(--highlight); border-color: var(--highlight); color: var(--bg); }
+.zone-enc-tab-icon { font-size: 0.7rem; line-height: 1; }
+.zone-enc-tab.status-open:not(.active) .zone-enc-tab-icon { color: var(--highlight); }
+.zone-enc-tab.status-caught:not(.active) .zone-enc-tab-icon { color: var(--success); }
+.zone-enc-tab.status-failed:not(.active) .zone-enc-tab-icon { color: var(--danger); }
+.zone-enc-tab.status-locked { opacity: 0.75; }
+.zone-enc-body { min-width: 0; }
+.zone-enc-note { margin: 0 0 0.5rem; font-size: 0.85rem; overflow-wrap: anywhere; }
+.zone-enc-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+.zone-enc-preview li { display: flex; flex-direction: column; align-items: center; padding: 0.3rem 0.2rem; border-radius: var(--radius-sm); background: var(--bg-inset); font-size: 0.75rem; text-align: center; min-width: 0; opacity: 0.85; }
+.zone-enc-preview-name { overflow-wrap: anywhere; text-transform: capitalize; }
+
+/* Wild Area unlocks — progress strip */
+.wa-strip { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-panel); padding: 0.55rem 0.7rem 0.5rem; margin: 0 0 0.75rem; min-width: 0; }
+.wa-strip button, .zone-enc-tabs button { margin-top: 0; box-shadow: none; transform: none; filter: none; }
+.wa-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.wa-strip-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.wa-open-pill { padding: 0.15rem 0.6rem; font-size: 0.8rem; font-weight: 700; border-radius: 999px; background: var(--highlight); color: var(--bg); border: none; }
+.wa-open-pill.empty { background: var(--bg-chip); color: var(--muted); }
+.wa-open-list { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.45rem; }
+.wa-zone-chip { padding: 0.2rem 0.55rem; font-size: 0.78rem; border-radius: 999px; background: var(--bg-chip); border: 1px solid var(--border); color: var(--text); }
+.wa-zone-count { margin-left: 0.25rem; color: var(--highlight); font-weight: 700; }
+.wa-track { display: flex; justify-content: space-between; list-style: none; margin: 0.55rem 0 0.15rem; padding: 0; position: relative; }
+.wa-track::before { content: ''; position: absolute; left: 12px; right: 12px; top: 11px; height: 2px; background: var(--border); }
+.wa-track li { position: relative; flex: 0 0 auto; }
+.wa-track button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 0; background: transparent; border: none; color: var(--muted); min-width: 26px; position: relative; }
+.wa-track button:hover, .wa-track button:focus, .wa-track button:active { background: transparent; }
+.wa-node { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 0.72rem; font-weight: 700; background: var(--bg-inset); border: 2px solid var(--border); position: relative; z-index: 1; }
+.wa-track li.reached .wa-node { background: var(--highlight); border-color: var(--highlight); color: var(--bg); }
+.wa-track li.current .wa-node { box-shadow: 0 0 0 3px color-mix(in srgb, var(--highlight) 35%, transparent); }
+.wa-track li.focus .wa-node { border-color: var(--text); }
+.wa-track li.none .wa-node { opacity: 0.55; }
+.wa-gain { font-size: 0.68rem; font-weight: 700; color: var(--success); min-height: 0.9em; line-height: 1.1; }
+.wa-dlc-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--warning); }
+.wa-track .wa-dlc-dot { position: absolute; top: -3px; right: 0; z-index: 2; }
+.wa-detail { margin: 0.25rem 0 0; font-size: 0.8rem; overflow-wrap: anywhere; }
+.wa-detail-zones { color: var(--text); }
+.wa-dlc-tip { margin: 0.25rem 0 0; font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
