@@ -17,6 +17,10 @@ export interface GameDataset {
   quests?: Quest[];
   /** Tera Raid pools (Scarlet/Violet) — see RaidData. */
   raids?: RaidData;
+  /** Highest wild level the game lets you catch, indexed by gym badges held
+   * (Sword/Shield: [20, 25, … 55, 100] — a Pokémon above it "won't drop its
+   * guard"). Absent = no such limit. */
+  catchLevelByBadges?: number[];
   mechanics: GameMechanics;
 }
 

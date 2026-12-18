@@ -42744,6 +42744,17 @@
       ]
     }
   ],
+  "catchLevelByBadges": [
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    100
+  ],
   "mechanics": {
     "heldItems": true,
     "wildBattles": true,

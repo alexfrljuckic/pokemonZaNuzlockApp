@@ -87,7 +87,7 @@ describe('random-encounter-roll', () => {
   it('before a roll: offers each distinct legal species once, nothing restricted yet', () => {
     const state = deriveState([start()], ctx);
     const info = encounterRollInfo(state, area, ctx);
-    expect(info).toEqual({ enabled: true, target: null, rerollsLeft: 1, candidates: ['bidoof', 'starly', 'shinx'] });
+    expect(info).toEqual({ enabled: true, target: null, rerollsLeft: 1, candidates: ['bidoof', 'starly', 'shinx'], aboveLimit: 0, catchLimit: null });
     expect(available([start()])).toEqual(['bidoof', 'starly', 'shinx']);
   });
 
@@ -237,3 +237,49 @@ describe('random-encounter-roll in Sword/Shield', () => {
     expect(encounterRollInfo(off, swArea, swCtx).candidates).toEqual(['roggenrola']);
   });
 });
+
+describe('badge catch limit (Sword/Shield)', () => {
+  const zone: Area = {
+    id: 'rolling-fields',
+    name: 'Rolling Fields',
+    unlockAfter: null,
+    tags: ['wild-area'],
+    encounters: [
+      { species: 'bunnelby', methods: ['walk'], rate: 40, levelMin: 3, levelMax: 6 },
+      { species: 'nickit', methods: ['grass'], rate: 30, levelMin: 18, levelMax: 22 },
+      { species: 'onix', methods: ['strong'], levelMin: 26, levelMax: 26 },
+    ],
+  };
+  const gyms = ['gym-1', 'gym-2'].map((id, i) => ({ id, name: id, type: 'gym', order: i + 1, aceLevel: 20 + i }));
+  const swCtx: EngineContext = {
+    dataset: { ...dataset, gameId: 'swsh', versions: ['sword'], areas: [zone], milestones: gyms, catchLevelByBadges: [20, 25, 30, 35, 40, 45, 50, 55, 100] },
+    speciesToLine: {},
+  };
+  const start = ev('run_started', { gameId: 'swsh', version: 'sword', ruleset: buildRuleset('standard', 'swsh') });
+
+  it('is on by default for new Sword/Shield runs', () => {
+    expect(buildRuleset('standard', 'swsh').rules['badge-catch-limit']?.enabled).toBe(true);
+    expect(buildRuleset('standard', 'pla').rules['badge-catch-limit']).toBeUndefined();
+  });
+
+  it('with no badges (Lv 20) the roll skips the Lv 26 strong Onix, and says so', () => {
+    const r = encounterRollInfo(deriveState([start], swCtx), zone, swCtx);
+    expect(r.candidates).toEqual(['bunnelby', 'nickit']);
+    expect(r.aboveLimit).toBe(1);
+    expect(r.catchLimit).toBe(20);
+  });
+
+  it('each badge raises the limit (2 badges: Lv 30) and Onix becomes rollable', () => {
+    const s = deriveState([start, ev('milestone_cleared', { milestoneId: 'gym-1' }), ev('milestone_cleared', { milestoneId: 'gym-2' })], swCtx);
+    const r = encounterRollInfo(s, zone, swCtx);
+    expect(r.catchLimit).toBe(30);
+    expect(r.candidates).toEqual(['bunnelby', 'nickit', 'onix']);
+    expect(r.aboveLimit).toBe(0);
+  });
+
+  it('an existing roll stays valid even if it is above the limit', () => {
+    const s = deriveState([start, ev('encounter_rolled', { areaId: zone.id, species: 'onix' })], swCtx);
+    expect(encounterRollInfo(s, zone, swCtx).target).toBe('onix');
+  });
+});
+

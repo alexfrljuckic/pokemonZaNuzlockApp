@@ -43,6 +43,8 @@ export {
   pendingWipeDecision,
   currentLevelCap,
   raidTier,
+  catchLevelLimit,
+  gymsCleared,
   raidRegionFor,
   hasRaidSlot,
   raidInfo,

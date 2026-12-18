@@ -40,6 +40,18 @@ export const RULES: Record<string, RuleDef> = {
     defaultParams: { rerolls: 1 },
     hooks: ['filterEncounterPool'],
   },
+  'badge-catch-limit': {
+    id: 'badge-catch-limit',
+    name: 'Rolls Respect the Badge Catch Limit',
+    description:
+      "The game won't let you catch a wild Pokémon above a level set by your gym badges (Sword/Shield: Lv 20 with none, +5 per badge, no limit after the 8th). With this on, an encounter roll only lands on Pokémon you could actually catch now; higher-level ones stay listed. Roll an area when you're ready to use it.",
+    category: 'encounter',
+    appliesTo: ['swsh'],
+    enforcement: 'enforced',
+    defaultEnabled: true,
+    defaultParams: {},
+    hooks: ['filterEncounterPool'],
+  },
   'quest-reward-pokemon': {
     id: 'quest-reward-pokemon',
     name: 'Quest Reward Pokémon',
@@ -495,10 +507,19 @@ export function encounterRollInfo(
   state: RunState,
   area: Area,
   ctx: EngineContext,
-): { enabled: boolean; target: string | null; rerollsLeft: number; candidates: string[] } {
+): {
+  enabled: boolean;
+  target: string | null;
+  rerollsLeft: number;
+  candidates: string[];
+  /** species left out of the roll because they're above the badge catch limit */
+  aboveLimit: number;
+  /** the badge catch limit in force, or null */
+  catchLimit: number | null;
+} {
   const rule = state.ruleset.rules['random-encounter-roll'];
   const enabled = Boolean(rule?.enabled) && !state.encounterOutcomes[area.id];
-  if (!enabled) return { enabled: false, target: null, rerollsLeft: 0, candidates: [] };
+  if (!enabled) return { enabled: false, target: null, rerollsLeft: 0, candidates: [], aboveLimit: 0, catchLimit: null };
   // Candidates come from the pool WITHOUT the roll applied.
   const withoutRoll = { ...state, encounterRolls: {} };
   // Raid-den slots (SwSh 'max-raid') aren't wild encounters you walk into, so a
@@ -508,21 +529,26 @@ export function encounterRollInfo(
   const rollStrong = rule!.params.rollStrong !== false;
   const rollable = (methods: string[]) =>
     !methods.every((m) => m === 'max-raid' || (!rollStrong && m === 'strong'));
-  const candidates = [
-    ...new Set(
-      classifyEncounterPool(withoutRoll, area, ctx)
-        .filter((e) => e.available && rollable(e.slot.methods))
-        .map((e) => e.slot.species),
-    ),
-  ];
+  // 'badge-catch-limit': a slot whose lowest level is above what the badges
+  // allow can't be caught yet, so a roll never lands on it
+  const limit = catchLevelLimit(state, ctx);
+  const catchable = (slot: EncounterSlot) => limit == null || slot.levelMin == null || slot.levelMin <= limit;
+  const open = classifyEncounterPool(withoutRoll, area, ctx).filter((e) => e.available && rollable(e.slot.methods));
+  const candidates = [...new Set(open.filter((e) => catchable(e.slot)).map((e) => e.slot.species))];
+  const openSpecies = [...new Set(open.map((e) => e.slot.species))];
+  const aboveLimit = openSpecies.filter((s) => !candidates.includes(s)).length;
   const roll = state.encounterRolls[area.id];
-  const live = roll && candidates.includes(roll.species) ? roll : null;
+  // an existing roll stays valid even if it's above the limit (e.g. the rule
+  // was switched on after rolling): the limit only shapes NEW rolls
+  const live = roll && openSpecies.includes(roll.species) ? roll : null;
   const allowed = Number(rule!.params.rerolls ?? 1);
   return {
     enabled: true,
     target: live?.species ?? null,
     rerollsLeft: live ? Math.max(0, allowed - live.rerollsUsed) : allowed,
     candidates,
+    aboveLimit,
+    catchLimit: limit,
   };
 }
 
@@ -717,13 +743,27 @@ export function validateTeam(state: RunState, ctx: EngineContext): Violation[] {
 
 // ---------- Tera Raids ('raid-encounters' rule) ----------
 
+/** Gym badges held = gym-type milestones cleared. */
+export function gymsCleared(state: RunState, ctx: EngineContext): number {
+  return ctx.dataset.milestones.filter((m) => m.type === 'gym' && state.milestonesCleared.includes(m.id)).length;
+}
+
+/** The highest wild level the run can catch right now under the
+ * 'badge-catch-limit' rule, or null when the rule is off or the game has no
+ * such limit. */
+export function catchLevelLimit(state: RunState, ctx: EngineContext): number | null {
+  const caps = ctx.dataset.catchLevelByBadges;
+  if (!caps?.length || !state.ruleset.rules['badge-catch-limit']?.enabled) return null;
+  return caps[Math.min(gymsCleared(state, ctx), caps.length - 1)];
+}
+
 /** The highest raid star tier the run has unlocked, with its catch level, or
  * null when the game has no raid data. Gym count = gym-type milestones cleared. */
 export function raidTier(state: RunState, ctx: EngineContext): { stars: number; level: number } | null {
   const raids = ctx.dataset.raids;
   if (!raids) return null;
   const params = state.ruleset.rules['raid-encounters']?.params ?? {};
-  const gyms = ctx.dataset.milestones.filter((m) => m.type === 'gym' && state.milestonesCleared.includes(m.id)).length;
+  const gyms = gymsCleared(state, ctx);
   let stars = 0;
   for (const u of raids.unlocks) {
     const ok =
