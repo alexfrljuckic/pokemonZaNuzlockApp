@@ -58,15 +58,17 @@ describe('pokemon_updated event', () => {
     expect(deriveState(cleared, ctx).pokemon['p1'].traits).toBeUndefined();
   });
 
-  it('a special claim can carry starting moves (starters)', () => {
+  it('catches and claims can carry starting moves; without them none are recorded', () => {
     const events = [
       base[0],
       ev('special_claimed', { specialId: 'starter-turtwig', species: 'turtwig', pokemonId: 's1', level: 5, moves: ['tackle', 'withdraw'] }),
       ev('special_claimed', { specialId: 'gift-x', species: 'eevee', pokemonId: 's2', level: 5 }),
+      ev('encounter_resolved', { areaId: 'route-201', species: 'starly', outcome: 'caught', pokemonId: 'w1', level: 3, moves: ['tackle', 'growl'] }),
     ];
     const st = deriveState(events, ctx);
     expect(st.pokemon['s1'].moves).toEqual(['tackle', 'withdraw']);
     expect(st.pokemon['s2'].moves).toBeUndefined();
+    expect(st.pokemon['w1'].moves).toEqual(['tackle', 'growl']);
   });
 
   it('null clears an optional field; unknown pokemonId is a no-op', () => {

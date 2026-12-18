@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { areasForVersion, specialAppliesToVersion, type Area, type EngineContext, type RunState } from '@nuzlocke/engine';
 import { appendEvent } from '../../lib/db';
+import { startingMoves } from '../../lib/levelUp';
 import { ALT_MAPS, GAME_MAPS, MAP_NAME, ZONE_MAPS, mapHelpers } from '../../lib/maps';
 import { ConfirmAction } from '../../components/ConfirmAction';
 import { RouteMap, type ZoneSummary } from '../../components/RouteMap';
@@ -91,6 +92,8 @@ export function RoutesTab({
         outcome,
         pokemonId: outcome === 'caught' ? crypto.randomUUID() : undefined,
         ...extra,
+        // a catch starts knowing its last four level-up moves at the catch level
+        ...(outcome === 'caught' ? startingMoves(species, extra.level as number | undefined, ctx.dataset.gameId) : {}),
       },
     });
 

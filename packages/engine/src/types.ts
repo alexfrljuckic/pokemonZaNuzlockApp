@@ -297,13 +297,13 @@ export interface Ruleset {
 
 export type RunEvent =
   | { seq: number; at: string; type: 'run_started'; payload: { gameId: string; version: string; ruleset: Ruleset } }
-  | { seq: number; at: string; type: 'encounter_resolved'; payload: { areaId: string; species: string; outcome: 'caught' | 'failed' | 'skipped'; pokemonId?: string; nickname?: string; level?: number; shiny?: boolean; /** Shiny Clause bonus catch: adds the Pokémon WITHOUT using up the area's first-encounter (so it works even in a resolved area). */ shinyClause?: boolean } }
+  | { seq: number; at: string; type: 'encounter_resolved'; payload: { areaId: string; species: string; outcome: 'caught' | 'failed' | 'skipped'; pokemonId?: string; nickname?: string; level?: number; shiny?: boolean; /** Shiny Clause bonus catch: adds the Pokémon WITHOUT using up the area's first-encounter (so it works even in a resolved area). */ shinyClause?: boolean; /** starting moves (last four level-up moves at the catch level) */ moves?: string[] } }
   | { seq: number; at: string; type: 'encounter_reset'; payload: { areaId: string } }
   | {
       seq: number;
       at: string;
       type: 'raid_resolved';
-      payload: { areaId: string; species: string; outcome: 'caught' | 'failed' | 'skipped'; pokemonId?: string; nickname?: string; level?: number; shiny?: boolean };
+      payload: { areaId: string; species: string; outcome: 'caught' | 'failed' | 'skipped'; pokemonId?: string; nickname?: string; level?: number; shiny?: boolean; /** starting moves (last four level-up moves at the catch level) */ moves?: string[] };
     }
   | { seq: number; at: string; type: 'raid_reset'; payload: { areaId: string } }
   /** Open-world roll: the app picked which species is this area's one legal
@@ -311,7 +311,7 @@ export type RunEvent =
    * replay), so state stays deterministic. reroll: true spends a reroll. */
   | { seq: number; at: string; type: 'encounter_pool_update_handled'; payload: { areaId: string; revisionId: string; /** true = undo the area's encounter (and any Pokémon from it) so it can be rerolled */ reroll: boolean } }
   | { seq: number; at: string; type: 'encounter_rolled'; payload: { areaId: string; species: string; reroll?: boolean } }
-  | { seq: number; at: string; type: 'special_claimed'; payload: { specialId: string; species: string; pokemonId: string; nickname?: string; level?: number; shiny?: boolean; /** set when this claim uses up that area's encounter (quest-reward rule 'area-encounter') */ areaId?: string; /** starting moves (starters: the last four level-up moves at the claim level) */ moves?: string[] } }
+  | { seq: number; at: string; type: 'special_claimed'; payload: { specialId: string; species: string; pokemonId: string; nickname?: string; level?: number; shiny?: boolean; /** set when this claim uses up that area's encounter (quest-reward rule 'area-encounter') */ areaId?: string; /** starting moves (last four level-up moves at the claim level) */ moves?: string[] } }
   | { seq: number; at: string; type: 'special_reset'; payload: { specialId: string } }
   /** Side quest marked done / undone (display only; never affects caps). */
   | { seq: number; at: string; type: 'quest_completed'; payload: { questId: string } }

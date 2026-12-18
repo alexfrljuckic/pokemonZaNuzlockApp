@@ -59,6 +59,7 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
             status: inParty < 6 ? 'party' : 'box',
             origin: { areaId: ev.payload.areaId, ...(ev.payload.shinyClause ? { shinyClause: true } : {}) },
             ...(ev.payload.shiny ? { shiny: true } : {}),
+            ...(ev.payload.moves?.length ? { moves: ev.payload.moves } : {}),
           };
         }
         break;
@@ -97,6 +98,7 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
             status: inParty < 6 ? 'party' : 'box',
             origin: { areaId, raid: true },
             ...(ev.payload.shiny ? { shiny: true } : {}),
+            ...(ev.payload.moves?.length ? { moves: ev.payload.moves } : {}),
           };
         }
         break;

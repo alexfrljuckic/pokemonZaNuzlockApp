@@ -1,5 +1,5 @@
 import type { PokemonInstance, RunEvent } from '@nuzlocke/engine';
-import { levelUpMovesFor } from './speciesData';
+import { expectedMovesAt, levelUpMovesFor } from './speciesData';
 
 export const MAX_LEVEL = 100;
 const MOVE_SLOTS = 4;
@@ -32,4 +32,14 @@ export function levelUpOnce(p: PokemonInstance, gameId: string): LevelUpResult |
   const payload: LevelUpResult['payload'] = { pokemonId: p.id, level };
   if (learned.length) payload.moves = [...known, ...learned];
   return { payload, level, learned, skipped };
+}
+
+/** The moves a newly caught or obtained Pokémon starts with: its last four
+ * level-up moves at that level in this game (the rule the games use). An empty
+ * object when the level or the game's learnset is unknown, so nothing is
+ * invented. Spread it into a catch/claim payload. */
+export function startingMoves(species: string, level: number | undefined, gameId: string): { moves?: string[] } {
+  if (!level) return {};
+  const moves = expectedMovesAt(species, level, gameId);
+  return moves?.length ? { moves } : {};
 }

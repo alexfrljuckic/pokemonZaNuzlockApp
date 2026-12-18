@@ -36,15 +36,15 @@ async function claim(specialId: string, species: string) {
   return (appendEvent.mock.calls[0] as unknown[])[1] as { payload: { moves?: string[]; level: number } };
 }
 
-describe('claiming a starter', () => {
-  it('gives it its last four level-up moves at the claim level', async () => {
+describe('claiming a special', () => {
+  it('gives a starter its last four level-up moves at the claim level', async () => {
     // BDSP Turtwig: tackle 1, withdraw 5, leafage 6, …
     const ev = await claim('starter-turtwig', 'turtwig');
     expect(ev.payload.level).toBe(5);
     expect(ev.payload.moves).toEqual(['tackle', 'withdraw']);
   });
 
-  it('leaves other specials as before (no moves recorded)', async () => {
-    expect((await claim('gift-turtwig', 'turtwig')).payload.moves).toBeUndefined();
+  it('does the same for gifts and other specials', async () => {
+    expect((await claim('gift-turtwig', 'turtwig')).payload.moves).toEqual(['tackle', 'withdraw']);
   });
 });
