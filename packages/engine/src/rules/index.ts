@@ -532,6 +532,10 @@ export function encounterRollInfo(
   state: RunState,
   area: Area,
   ctx: EngineContext,
+  /** weather the player says is active in the area right now: a NEW roll only
+   * draws from Pokémon out in it (slots with no weather list spawn in any).
+   * Ignored once rolled — a reroll keeps the weather recorded with the roll. */
+  opts: { weather?: string | null } = {},
 ): {
   enabled: boolean;
   target: string | null;
@@ -541,10 +545,17 @@ export function encounterRollInfo(
   aboveLimit: number;
   /** the badge catch limit in force, or null */
   catchLimit: number | null;
+  /** weathers that change what can be rolled here (empty when weather doesn't matter) */
+  weathers: string[];
+  /** the weather the candidates are filtered by (declared, or recorded with the roll) */
+  weather: string | null;
+  /** catchable species left out because they aren't out in that weather */
+  outOfWeather: number;
 } {
   const rule = state.ruleset.rules['random-encounter-roll'];
   const enabled = Boolean(rule?.enabled) && !state.encounterOutcomes[area.id];
-  if (!enabled) return { enabled: false, target: null, rerollsLeft: 0, candidates: [], aboveLimit: 0, catchLimit: null };
+  if (!enabled)
+    return { enabled: false, target: null, rerollsLeft: 0, candidates: [], aboveLimit: 0, catchLimit: null, weathers: [], weather: null, outOfWeather: 0 };
   // Candidates come from the pool WITHOUT the roll applied.
   const withoutRoll = { ...state, encounterRolls: {} };
   // Raid-den slots (SwSh 'max-raid') aren't wild encounters you walk into, so a
@@ -559,10 +570,23 @@ export function encounterRollInfo(
   const limit = catchLevelLimit(state, ctx);
   const catchable = (slot: EncounterSlot) => limit == null || slot.levelMin == null || slot.levelMin <= limit;
   const open = classifyEncounterPool(withoutRoll, area, ctx).filter((e) => e.available && rollable(e.slot.methods));
-  const candidates = [...new Set(open.filter((e) => catchable(e.slot)).map((e) => e.slot.species))];
+  const catchableSlots = open.filter((e) => catchable(e.slot));
+  const inLimit = [...new Set(catchableSlots.map((e) => e.slot.species))];
   const openSpecies = [...new Set(open.map((e) => e.slot.species))];
-  const aboveLimit = openSpecies.filter((s) => !candidates.includes(s)).length;
+  const aboveLimit = openSpecies.filter((s) => !inLimit.includes(s)).length;
   const roll = state.encounterRolls[area.id];
+  // Weather: only offered when some catchable slot is weather-restricted. A
+  // slot with no weather list spawns in any weather.
+  const slotWeather = (slot: EncounterSlot) => (slot.conditions as { weather?: string[] } | undefined)?.weather;
+  const weathers = catchableSlots.some((e) => slotWeather(e.slot)?.length)
+    ? [...new Set(catchableSlots.flatMap((e) => slotWeather(e.slot) ?? []))]
+    : [];
+  const rolledIn = roll && openSpecies.includes(roll.species) ? (roll.weather ?? null) : null;
+  const weather = roll && openSpecies.includes(roll.species) ? rolledIn : opts.weather && weathers.includes(opts.weather) ? opts.weather : null;
+  const candidates = weather
+    ? [...new Set(catchableSlots.filter((e) => { const w = slotWeather(e.slot); return !w?.length || w.includes(weather); }).map((e) => e.slot.species))]
+    : inLimit;
+  const outOfWeather = inLimit.length - candidates.length;
   // an existing roll stays valid even if it's above the limit (e.g. the rule
   // was switched on after rolling): the limit only shapes NEW rolls
   const live = roll && openSpecies.includes(roll.species) ? roll : null;
@@ -574,6 +598,9 @@ export function encounterRollInfo(
     candidates,
     aboveLimit,
     catchLimit: limit,
+    weathers,
+    weather,
+    outOfWeather,
   };
 }
 

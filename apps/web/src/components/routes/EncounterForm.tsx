@@ -105,6 +105,9 @@ const WEATHER_LABEL: Record<string, string> = {
   clear: 'Clear', overcast: 'Overcast', raining: 'Rain', thunderstorm: 'Thunderstorm',
   snowing: 'Snow', 'intense-sun': 'Harsh sun', sandstorm: 'Sandstorm', 'heavy-fog': 'Fog',
 };
+/** Display name for one weather id (e.g. 'intense-sun' → 'Harsh sun'). */
+export const weatherLabel = (w: string) => WEATHER_LABEL[w] ?? w;
+
 /** Weather-restriction label for a species card, or null when any-weather.
  * e.g. ["cloudy","snow"] → { text: "Cloudy/Snow", title: "Only in Cloudy/Snow" }. */
 export function weatherChip(weather: string[]): { text: string; title: string } | null {

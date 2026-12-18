@@ -67,9 +67,12 @@ export function deriveState(events: RunEvent[], ctx: EngineContext): RunState {
       case 'encounter_rolled': {
         const prev = state.encounterRolls[ev.payload.areaId];
         state.encounterUsedAt[ev.payload.areaId] ??= ev.at;
+        // a reroll keeps the weather declared for the original roll
+        const weather = ev.payload.weather ?? (ev.payload.reroll ? prev?.weather : undefined);
         state.encounterRolls[ev.payload.areaId] = {
           species: ev.payload.species,
           rerollsUsed: ev.payload.reroll ? (prev?.rerollsUsed ?? 0) + 1 : 0,
+          ...(weather ? { weather } : {}),
         };
         break;
       }
