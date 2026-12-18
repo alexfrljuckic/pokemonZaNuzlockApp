@@ -244,7 +244,21 @@ const TRAINER_NAME_SPRITE: Record<string, string> = {
   amarys: 'amarys',
   drayton: 'drayton',
   kieran: 'kieran',
+  // "Pokémon Trainer" / "Pokémon Professor" characters (no class sprite)
+  carmine: 'carmine',
+  piers: 'piers',
+  sordward: 'sordward',
+  shielbert: 'shielbert',
+  sycamore: 'sycamore',
+  tierno: 'tierno',
+  trevor: 'trevor',
 };
+
+/** A dataset "trainer" that is really a lone Pokémon fight (Legends: Arceus's
+ * "Alpha Pokémon" / "Story Pokémon"): its class ENDS in "Pokémon". A class that
+ * merely contains the word ("Pokémon Ranger", "Pokémon Breeder", "Pokémon
+ * Trainer") is a person and gets a trainer sprite. */
+export const isPokemonFightClass = (cls?: string): boolean => /\bpok[eé]mon$/i.test((cls ?? '').trim());
 
 /** Character-name key: drop any "(w/ Barry)" parenthetical, then squash like a
  * class name. "Mars (w/ Barry)" → "mars". */

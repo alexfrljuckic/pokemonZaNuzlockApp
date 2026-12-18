@@ -941,6 +941,18 @@ a.run-list-open {
 }
 .trainer-row-main .trainer-row-head { flex: 1 1 40%; min-width: 0; }
 .trainer-row-main .trainer-row-team { justify-content: flex-end; }
+/* phones: the middle team strip was squeezed to one Pokémon per line and its
+   sprites ran over the trainer's name. Wrap instead: name + Defeated on the
+   first line, the team on its own full-width line below. */
+@media (max-width: 560px) {
+  .trainer-row-main { flex-wrap: wrap; row-gap: 0.4rem; }
+  .trainer-row-main .trainer-row-team {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+  .trainer-row-title { min-width: 0; overflow-wrap: anywhere; }
+}
 
 .trainer-row:hover {
   background: color-mix(in srgb, var(--accent) 8%, var(--bg-inset));

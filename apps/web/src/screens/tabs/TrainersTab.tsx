@@ -3,7 +3,7 @@ import { areasFor } from '@nuzlocke/engine';
 import type { Area, AreaTrainer, EngineContext, MilestoneRosterMember, Ruleset, RunState } from '@nuzlocke/engine';
 import { appendEvent } from '../../lib/db';
 import { trainerKey } from '../../lib/openTrainer';
-import { trainerSpriteKeyFor } from '../../lib/sprites';
+import { isPokemonFightClass, trainerSpriteKeyFor } from '../../lib/sprites';
 import { MilestoneCard } from '../../components/MilestoneCard';
 import { OpponentFilter, type OpponentView } from '../../components/OpponentFilter';
 
@@ -100,7 +100,7 @@ export function TrainersTab({
 
   const card = ({ area, t, index, ace }: TrainerListEntry, open: boolean) => {
     const key = trainerKey(area.id, index);
-    const isPokemonFight = /pok[eé]mon/i.test(t.class ?? '');
+    const isPokemonFight = isPokemonFightClass(t.class);
     return (
       <MilestoneCard
         key={`${key}-${open}`}

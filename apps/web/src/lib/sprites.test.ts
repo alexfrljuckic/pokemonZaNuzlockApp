@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GAMES } from '../games';
 import {
+  isPokemonFightClass,
   spriteFallbackUrl,
   spriteUrl,
   trainerKeyFromClass,
@@ -141,3 +142,19 @@ describe('boss sprite keys across every game', () => {
     expect(spriteUrl('urshifu-rapid-strike')).toMatch(/\/gen5\/urshifu-rapidstrike\.png$/);
   });
 });
+
+describe('isPokemonFightClass', () => {
+  it('only treats a class ENDING in "Pokémon" as a lone Pokémon fight', () => {
+    expect(isPokemonFightClass('Alpha Pokémon')).toBe(true);
+    expect(isPokemonFightClass('Story Pokémon')).toBe(true);
+    for (const cls of ['Pokémon Trainer', 'Pokémon Ranger', 'Pokemon Ranger', 'Pokémon Breeder', 'Pokémon Professor', 'Youngster', undefined]) {
+      expect(isPokemonFightClass(cls), String(cls)).toBe(false);
+    }
+  });
+
+  it('gives named "Pokémon Trainer" characters their own sprite', () => {
+    expect(trainerSpriteKeyFor({ name: 'Sordward', class: 'Pokémon Trainer' })).toBe('sordward');
+    expect(trainerSpriteKeyFor({ name: 'Tierno', class: 'Pokémon Trainer' })).toBe('tierno');
+  });
+});
+

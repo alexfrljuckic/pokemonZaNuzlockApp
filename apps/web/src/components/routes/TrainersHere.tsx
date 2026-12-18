@@ -3,7 +3,7 @@ import type { Area, AreaTrainer, RunState } from '@nuzlocke/engine';
 import { appendEvent } from '../../lib/db';
 import { trainerKey, useOpenTrainer } from '../../lib/openTrainer';
 import { resolveTrainerMoves, typesFor } from '../../lib/speciesData';
-import { trainerSpriteKeyFor } from '../../lib/sprites';
+import { isPokemonFightClass, trainerSpriteKeyFor } from '../../lib/sprites';
 import { MoveChips } from '../MoveChips';
 import { SpriteImg } from '../SpriteImg';
 import { StatBars } from '../StatBars';
@@ -77,6 +77,9 @@ function TrainerCard({
       <div className="trainer-row-main">
         <div className="trainer-row-head">
           {(() => {
+            // a lone Pokémon fight (PLA Alpha / Story Pokémon) shows the Pokémon
+            if (isPokemonFightClass(t.class) && t.team[0])
+              return <SpriteImg species={t.team[0].species} size={44} className="trainer-row-sprite" />;
             const spriteKey = trainerSpriteKeyFor(t);
             return spriteKey ? (
               <TrainerSprite trainerKey={spriteKey} size={44} className="trainer-row-sprite" />
