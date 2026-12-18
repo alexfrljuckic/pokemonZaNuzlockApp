@@ -156,12 +156,16 @@ function EditForm({
         {hasAbilitiesFor(gameId) && (
           <label>
             Ability
-            <Combobox
-              value={ability}
-              onChange={setAbility}
-              options={abilitiesFor(p.species, gameId)}
-              placeholder="none"
-            />
+            {/* a species has only a few abilities, so a plain select (native
+                picker on phones) beats a type-ahead list */}
+            <select value={ability} onChange={(e) => setAbility(e.target.value)}>
+              <option value="">—</option>
+              {[...new Set([...abilitiesFor(p.species, gameId), ...(ability ? [ability] : [])])].map((a) => (
+                <option key={a} value={a}>
+                  {a.replace(/-/g, ' ')}
+                </option>
+              ))}
+            </select>
           </label>
         )}
         {traitDefs.map((t) =>
@@ -545,7 +549,17 @@ export function MonCard({
           {/* key re-seeds the form when the mon changes outside it (evolution
               changes species/nickname/level while the card stays expanded) */}
           {editable && (
-            <EditForm key={`${p.id}:${p.species}:${p.level}`} p={p} runId={runId} gameId={gameId} onSaved={onChange} />
+            <EditForm
+              key={`${p.id}:${p.species}:${p.level}`}
+              p={p}
+              runId={runId}
+              gameId={gameId}
+              onSaved={async () => {
+                await onChange();
+                // done editing: fold the card back to its condensed row
+                setExpanded(false);
+              }}
+            />
           )}
         </div>
       )}
