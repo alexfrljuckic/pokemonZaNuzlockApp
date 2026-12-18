@@ -564,7 +564,7 @@
     {
       "id": "route-3",
       "name": "Route 3",
-      "unlockAfter": "gym-1-milo",
+      "unlockAfter": "rival-hop-motostoke-2",
       "tags": [
         "route"
       ],
@@ -825,7 +825,7 @@
     {
       "id": "galar-mine",
       "name": "Galar Mine",
-      "unlockAfter": "gym-1-milo",
+      "unlockAfter": "rival-bede-galar-mine",
       "tags": [
         "cave"
       ],
@@ -5189,7 +5189,7 @@
     {
       "id": "rolling-fields",
       "name": "Wild Area: Rolling Fields",
-      "unlockAfter": "gym-1-milo",
+      "unlockAfter": "rival-hop-route-2",
       "tags": [
         "wild-area"
       ],
@@ -6021,7 +6021,7 @@
     {
       "id": "motostoke-riverbank",
       "name": "Wild Area: Motostoke Riverbank",
-      "unlockAfter": "gym-1-milo",
+      "unlockAfter": "rival-hop-motostoke-1",
       "tags": [
         "wild-area"
       ],
@@ -13737,7 +13737,7 @@
     {
       "id": "dappled-grove",
       "name": "Wild Area: Dappled Grove",
-      "unlockAfter": "gym-1-milo",
+      "unlockAfter": "rival-hop-route-2",
       "tags": [
         "wild-area"
       ],
@@ -14449,7 +14449,7 @@
     {
       "id": "watchtower-ruins",
       "name": "Wild Area: Watchtower Ruins",
-      "unlockAfter": "gym-1-milo",
+      "unlockAfter": "rival-hop-route-2",
       "tags": [
         "wild-area"
       ],
@@ -15847,7 +15847,7 @@
     {
       "id": "west-lake-axewell",
       "name": "Wild Area: West Lake Axewell",
-      "unlockAfter": "gym-1-milo",
+      "unlockAfter": "rival-hop-route-2",
       "tags": [
         "wild-area"
       ],
@@ -17452,7 +17452,7 @@
     {
       "id": "south-lake-miloch",
       "name": "Wild Area: South Lake Miloch",
-      "unlockAfter": "gym-1-milo",
+      "unlockAfter": "rival-hop-route-2",
       "tags": [
         "wild-area"
       ],
@@ -18480,7 +18480,7 @@
     {
       "id": "east-lake-axewell",
       "name": "Wild Area: East Lake Axewell",
-      "unlockAfter": "gym-1-milo",
+      "unlockAfter": "rival-hop-route-2",
       "tags": [
         "wild-area"
       ],

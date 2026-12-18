@@ -85,3 +85,20 @@ describe('Sword/Shield Wild Area (rebuilt from Serebii, cross-checked with Gamer
     for (const e of strong) expect(e.levelMax).toBeGreaterThanOrEqual(e.levelMin!);
   });
 });
+
+describe('Sword/Shield early-game "up next" order', () => {
+  it('goes Route 1, Route 2, the South Wild Area, then Route 3 and Galar Mine (story order)', async () => {
+    const { buildRuleset, deriveState, frontierAreas } = await import('../src/index.js');
+    const d = JSON.parse(readFileSync(new URL('../../datasets/games/swsh.json', import.meta.url), 'utf8'));
+    const ctx = { dataset: d, speciesToLine: {} };
+    const s = deriveState([{ seq: 1, at: new Date(1e12).toISOString(), type: 'run_started', payload: { gameId: 'swsh', version: 'sword', ruleset: buildRuleset('standard', 'swsh') } }], ctx);
+    const base = d.areas.filter((a: { tags: string[] }) => !a.tags.some((t) => t.startsWith('dlc:')));
+    const order = [...frontierAreas(base, s, d.milestones, 20)];
+    expect(order.slice(0, 2)).toEqual(['route-1', 'route-2']);
+    expect(order.indexOf('rolling-fields')).toBeLessThan(order.indexOf('route-3'));
+    expect(order.indexOf('motostoke-riverbank')).toBeLessThan(order.indexOf('route-3'));
+    expect(order.indexOf('route-3')).toBeLessThan(order.indexOf('galar-mine'));
+    expect(order.indexOf('galar-mine')).toBeLessThan(order.indexOf('route-4'));
+  });
+});
+
