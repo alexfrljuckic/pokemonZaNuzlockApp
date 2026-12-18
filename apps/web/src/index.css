@@ -3327,6 +3327,12 @@ button.back-icon:hover:not(:disabled) {
   text-overflow: ellipsis;
   max-width: 100%;
 }
+/* "+1 Lv" result on the glance row: new level, moves learned / waiting */
+.mon-level-note {
+  font-size: 0.75rem;
+  color: var(--accent);
+  white-space: normal;
+}
 /* per-game option on the glance row (Tera type, G-Max, Alpha) */
 .mon-trait-chip {
   font-size: 0.68rem;
