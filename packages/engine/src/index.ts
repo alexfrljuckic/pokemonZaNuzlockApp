@@ -38,6 +38,7 @@ export {
   dlcEnabled,
   specialAppliesToVersion,
   chosenStarter,
+  trainerShown,
   milestoneRoster,
   difficultyForPreset,
   pendingWipeDecision,

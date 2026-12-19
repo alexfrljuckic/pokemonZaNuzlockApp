@@ -116,3 +116,28 @@ describe('Sword/Shield Wild Area trainers', () => {
   });
 });
 
+
+describe('Sword/Shield trainer duplicates', () => {
+  const data = JSON.parse(readFileSync(new URL('../../datasets/games/swsh.json', import.meta.url), 'utf8')) as GameDataset;
+  const team = (t: { team: { species: string; level: number }[] }) => t.team.map((p) => `${p.species}:${p.level}`).join(',');
+
+  it('no shown trainer repeats another shown trainer in the same area', () => {
+    for (const a of data.areas) {
+      const shown = (a.trainers ?? []).filter((t) => !t.duplicateOf).map(team);
+      expect(new Set(shown).size, a.id).toBe(shown.length);
+    }
+  });
+
+  it('Motostoke shows the two Budew Drop Inn grunts and their multi battle once each', () => {
+    const moto = data.areas.find((a) => a.id === 'motostoke')!.trainers!;
+    const grunts = moto.filter((t) => !t.duplicateOf && /yell/i.test(`${t.class} ${t.name}`));
+    expect(grunts.map((t) => t.name)).toEqual([
+      'Grunt (Budew Drop Inn)',
+      'Grunt (Budew Drop Inn)',
+      'Grunt Duo (Budew Drop Inn, Multi Battle with Hop)',
+    ]);
+    // the hidden copies stay in place so saved defeated marks keep their indices
+    expect(moto[3].duplicateOf).toBe('motostoke#0');
+    expect(moto[4].duplicateOf).toBe('motostoke#1');
+  });
+});

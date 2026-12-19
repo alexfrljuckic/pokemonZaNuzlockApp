@@ -140,6 +140,9 @@ export interface AreaTrainer {
   name: string;
   /** Trainer class, e.g. "Youngster", "Ace Trainer". */
   class?: string;
+  /** A duplicate of another listed trainer ('<areaId>#<index>'): hidden
+   * everywhere, kept only so the indices saved defeated marks use stay stable. */
+  duplicateOf?: string;
   team: {
     species: string;
     level: number;

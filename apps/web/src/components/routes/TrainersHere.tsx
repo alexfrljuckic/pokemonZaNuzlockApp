@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Area, AreaTrainer, RunState } from '@nuzlocke/engine';
+import { trainerShown, type Area, type AreaTrainer, type RunState } from '@nuzlocke/engine';
 import { appendEvent } from '../../lib/db';
 import { trainerKey, useOpenTrainer } from '../../lib/openTrainer';
 import { resolveTrainerMoves, typesFor } from '../../lib/speciesData';
@@ -10,11 +10,6 @@ import { StatBars } from '../StatBars';
 import { TrainerSprite } from '../TrainerSprite';
 import { TypeBadges } from '../TypeBadge';
 import { WeaknessRow } from '../WeaknessRow';
-
-/** Whether a trainer exists in the active version (most are unconditional). */
-function appliesTo(t: AreaTrainer, version: string): boolean {
-  return !t.conditions?.version || t.conditions.version.includes(version);
-}
 
 /** One trainer as an expandable card matching the Boss Fights treatment:
  * class sprite + team strip collapsed; expanded, full per-mon detail with
@@ -187,7 +182,7 @@ export function TrainersHere({
 }) {
   const trainers = (area.trainers ?? [])
     .map((t, index) => ({ t, index }))
-    .filter(({ t }) => appliesTo(t, version));
+    .filter(({ t }) => trainerShown(t, version));
   if (trainers.length === 0) return null;
   const battled = (index: number) => state?.trainersBattled.includes(`${area.id}#${index}`) ?? false;
   const battledCount = trainers.filter(({ index }) => battled(index)).length;

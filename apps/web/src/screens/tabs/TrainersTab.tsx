@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { areasFor } from '@nuzlocke/engine';
+import { areasFor, trainerShown } from '@nuzlocke/engine';
 import type { Area, AreaTrainer, EngineContext, MilestoneRosterMember, Ruleset, RunState } from '@nuzlocke/engine';
 import { appendEvent } from '../../lib/db';
 import { trainerKey } from '../../lib/openTrainer';
@@ -8,7 +8,6 @@ import { MilestoneCard } from '../../components/MilestoneCard';
 import { OpponentFilter, type OpponentView } from '../../components/OpponentFilter';
 
 /** Whether a trainer exists in the active version (most are unconditional). */
-const appliesTo = (t: AreaTrainer, version: string) => !t.conditions?.version || t.conditions.version.includes(version);
 
 /** Ace (highest) level of a trainer's team — the ordering key. */
 export const aceLevel = (t: AreaTrainer) => (t.team.length ? Math.max(...t.team.map((p) => p.level)) : 0);
@@ -27,7 +26,7 @@ export function trainerList(ctx: EngineContext, version: string, ruleset?: Rules
     .flatMap((area, areaOrder) =>
       (area.trainers ?? [])
         .map((t, index) => ({ area, t, index, ace: aceLevel(t), areaOrder }))
-        .filter(({ t }) => appliesTo(t, version)),
+        .filter(({ t }) => trainerShown(t, version)),
     )
     .sort((a, b) => a.ace - b.ace || a.areaOrder - b.areaOrder || a.index - b.index)
     .map(({ areaOrder: _o, ...e }) => e);
