@@ -727,10 +727,14 @@ export function specialAppliesToVersion(
   return !special.conditions?.version || special.conditions.version.includes(version);
 }
 
-/** The player's chosen starter species (from a claimed `starter-*` special), or null. */
+/** The player's chosen starter species (from a claimed `starter-*` special), or null.
+ * Read from the special's id (`starter-<species>`), NOT the Pokémon's current
+ * species: once the starter evolves (Sobble → Drizzile) the current species no
+ * longer matches the per-starter roster keys, and rivals fell back to their
+ * default team. */
 export function chosenStarter(state: RunState): string | null {
-  const mon = Object.values(state.pokemon).find((p) => p.origin?.specialId?.startsWith('starter-'));
-  return mon?.species ?? null;
+  const id = Object.values(state.pokemon).find((p) => p.origin?.specialId?.startsWith('starter-'))?.origin?.specialId;
+  return id ? id.slice('starter-'.length) : null;
 }
 
 /** Map a run's presetId to a `rosterByDifficulty` key. Radical Red's tiers
