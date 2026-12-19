@@ -7467,7 +7467,7 @@
     {
       "id": "motostoke-riverbank",
       "name": "Wild Area: Motostoke Riverbank",
-      "unlockAfter": "rival-hop-motostoke-1",
+      "unlockAfter": "rival-hop-route-2",
       "tags": [
         "wild-area"
       ],
@@ -63948,147 +63948,8 @@
       "trainerSprite": "hop"
     },
     {
-      "id": "rival-hop-motostoke-1",
-      "name": "Hop (Motostoke)",
-      "type": "rival",
-      "order": 7,
-      "aceLevel": 12,
-      "countsForLevelCap": false,
-      "roster": [
-        {
-          "species": "wooloo",
-          "level": 10,
-          "moves": [
-            "tackle",
-            "growl",
-            "defense-curl"
-          ],
-          "ability": "fluffy"
-        },
-        {
-          "species": "rookidee",
-          "level": 11,
-          "moves": [
-            "peck",
-            "leer"
-          ],
-          "ability": "keen-eye"
-        },
-        {
-          "species": "sobble",
-          "level": 12,
-          "moves": [
-            "pound",
-            "growl",
-            "water-gun",
-            "bind"
-          ],
-          "ability": "torrent"
-        }
-      ],
-      "rosterByStarter": {
-        "grookey": [
-          {
-            "species": "wooloo",
-            "level": 10,
-            "moves": [
-              "tackle",
-              "growl",
-              "defense-curl"
-            ],
-            "ability": "fluffy"
-          },
-          {
-            "species": "rookidee",
-            "level": 11,
-            "moves": [
-              "peck",
-              "leer"
-            ],
-            "ability": "keen-eye"
-          },
-          {
-            "species": "sobble",
-            "level": 12,
-            "moves": [
-              "pound",
-              "growl",
-              "water-gun",
-              "bind"
-            ],
-            "ability": "torrent"
-          }
-        ],
-        "scorbunny": [
-          {
-            "species": "wooloo",
-            "level": 10,
-            "moves": [
-              "tackle",
-              "growl",
-              "defense-curl"
-            ],
-            "ability": "fluffy"
-          },
-          {
-            "species": "rookidee",
-            "level": 11,
-            "moves": [
-              "peck",
-              "leer"
-            ],
-            "ability": "keen-eye"
-          },
-          {
-            "species": "grookey",
-            "level": 12,
-            "moves": [
-              "scratch",
-              "growl",
-              "branch-poke",
-              "taunt"
-            ],
-            "ability": "overgrow"
-          }
-        ],
-        "sobble": [
-          {
-            "species": "wooloo",
-            "level": 10,
-            "moves": [
-              "tackle",
-              "growl",
-              "defense-curl"
-            ],
-            "ability": "fluffy"
-          },
-          {
-            "species": "rookidee",
-            "level": 11,
-            "moves": [
-              "peck",
-              "leer"
-            ],
-            "ability": "keen-eye"
-          },
-          {
-            "species": "scorbunny",
-            "level": 12,
-            "moves": [
-              "tackle",
-              "growl",
-              "ember",
-              "quick-attack"
-            ],
-            "ability": "blaze"
-          }
-        ]
-      },
-      "trainerSprite": "hop"
-    },
-    {
       "id": "rival-hop-motostoke-2",
-      "name": "Hop (Motostoke, second battle)",
+      "name": "Hop (Motostoke)",
       "type": "rival",
       "order": 8,
       "aceLevel": 14,

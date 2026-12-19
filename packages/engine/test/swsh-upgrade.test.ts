@@ -26,7 +26,11 @@ describe('Sword/Shield rival battles', () => {
     const typeOf: Record<string, string> = { grookey: 'grass', scorbunny: 'fire', sobble: 'water' };
     const beats: Record<string, string> = { grass: 'water', fire: 'grass', water: 'fire' };
     const hop = rivals.filter((m) => m.rosterByStarter);
-    expect(hop.length).toBeGreaterThanOrEqual(9);
+    expect(hop.length).toBeGreaterThanOrEqual(8);
+    // Serebii's first Motostoke Hop team is Hop as your multi-battle PARTNER
+    // against the Budew Drop Inn grunts, not a battle against him
+    expect(rivals.some((m) => m.id === 'rival-hop-motostoke-1')).toBe(false);
+    expect(rivals.find((m) => m.id === 'rival-hop-motostoke-2')?.name).toBe('Hop (Motostoke)');
     for (const m of hop) {
       expect(Object.keys(m.rosterByStarter!).sort(), m.id).toEqual(['grookey', 'scorbunny', 'sobble']);
       for (const [player, team] of Object.entries(m.rosterByStarter!)) {
