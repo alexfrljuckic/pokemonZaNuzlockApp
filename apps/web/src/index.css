@@ -4593,3 +4593,10 @@ button.link-danger:hover:not(:disabled) {
 .roll-weather button.roll-weather-chip { margin-top: 0; box-shadow: none; transform: none; filter: none; padding: 0.2rem 0.6rem; font-size: 0.78rem; font-weight: 600; border-radius: 999px; background: var(--bg-chip); color: var(--text); border: 1px solid var(--border); }
 .roll-weather button.roll-weather-chip.active { background: var(--highlight); border-color: var(--highlight); color: var(--bg); }
 .roll-weather-note { flex-basis: 100%; font-size: 0.78rem; }
+
+/* Wild Area strip: DLC "time to go" banner */
+.wa-dlc-banner { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.5rem; padding: 0.45rem 0.55rem 0.45rem 0.7rem; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--warning) 14%, var(--bg-inset)); border-left: 3px solid var(--warning); min-width: 0; }
+.wa-dlc-banner p { margin: 0; font-size: 0.82rem; overflow-wrap: anywhere; min-width: 0; }
+.wa-dlc-banner-actions { display: flex; align-items: center; gap: 0.3rem; flex: 0 0 auto; }
+.wa-strip button.wa-dlc-go { padding: 0.25rem 0.7rem; font-size: 0.78rem; border-radius: 999px; background: var(--warning); color: var(--bg); }
+.wa-strip button.wa-dlc-dismiss { padding: 0.2rem 0.45rem; font-size: 0.8rem; background: transparent; color: var(--muted); border: none; }

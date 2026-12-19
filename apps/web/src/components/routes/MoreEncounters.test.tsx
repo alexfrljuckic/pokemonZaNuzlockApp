@@ -147,6 +147,30 @@ describe('EncountersCard (Wild Area strip)', () => {
     expect(c.querySelector('.wa-dlc-dot')).toBeNull();
   });
 
+  const ioa: Area = { id: 'fields-of-honor', name: 'Fields of Honor', unlockAfter: null, tags: ['dlc:isle-of-armor'], encounters: [] };
+
+  it('DLC banner: appears at the suggested badge count and opens that map', async () => {
+    localStorage.clear();
+    const onMap = vi.fn();
+    expect((await render(<EncountersCard areas={[zone, ioa]} state={stateWith(1)} ctx={ctx} onOpenArea={() => {}} onOpenMap={onMap} runId="r1" />)).querySelector('.wa-dlc-banner')).toBeNull();
+    const c = await render(<EncountersCard areas={[zone, ioa]} state={stateWith(2)} ctx={ctx} onOpenArea={() => {}} onOpenMap={onMap} runId="r1" />);
+    expect(c.querySelector('.wa-dlc-banner')?.textContent).toContain('Time for the Isle of Armor · 1 zone');
+    await act(async () => c.querySelector<HTMLButtonElement>('.wa-dlc-go')!.click());
+    expect(onMap).toHaveBeenCalledWith('dlc:isle-of-armor');
+  });
+
+  it('DLC banner: dismissing it sticks for the run; using an encounter there also hides it', async () => {
+    localStorage.clear();
+    const c = await render(<EncountersCard areas={[zone, ioa]} state={stateWith(2)} ctx={ctx} onOpenArea={() => {}} runId="r2" />);
+    expect(c.querySelector('.wa-dlc-go')).toBeNull(); // no map shortcut without onOpenMap
+    await act(async () => c.querySelector<HTMLButtonElement>('.wa-dlc-dismiss')!.click());
+    expect(c.querySelector('.wa-dlc-banner')).toBeNull();
+    expect((await render(<EncountersCard areas={[zone, ioa]} state={stateWith(2)} ctx={ctx} onOpenArea={() => {}} runId="r2" />)).querySelector('.wa-dlc-banner')).toBeNull();
+    const used = stateWith(2, [ev(20, 'encounter_resolved', { areaId: 'fields-of-honor', species: '', outcome: 'skipped' })]);
+    expect((await render(<EncountersCard areas={[zone, ioa]} state={used} ctx={ctx} onOpenArea={() => {}} runId="r3" />)).querySelector('.wa-dlc-banner')).toBeNull();
+    expect((await render(<EncountersCard areas={[zone, ioa]} state={stateWith(2, [], false)} ctx={ctx} onOpenArea={() => {}} runId="r4" />)).querySelector('.wa-dlc-banner')).toBeNull();
+  });
+
   it('renders nothing when the rule is off', async () => {
     const ruleset = buildRuleset('standard', 'swsh');
     delete ruleset.rules['wild-area-unlocks'];

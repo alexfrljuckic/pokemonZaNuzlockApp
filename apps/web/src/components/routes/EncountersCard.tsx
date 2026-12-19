@@ -11,15 +11,22 @@ export function EncountersCard({
   state,
   ctx,
   onOpenArea,
+  onOpenMap,
+  runId,
 }: {
   /** the run's visible areas (DLC zones already dropped when DLC is off) */
   areas: Area[];
   state: RunState;
   ctx: EngineContext;
   onOpenArea: (areaId: string) => void;
+  /** switch the map to the DLC region with this area tag (omit where there's no map) */
+  onOpenMap?: (tag: string) => void;
+  /** remembers dismissed DLC banners per run (this browser only) */
+  runId?: string;
 }) {
   const [showOpen, setShowOpen] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
+  const [dismissed, setDismissed] = useState<string[]>(() => readDismissed(runId));
   const caps = ctx.dataset.catchLevelByBadges;
   if (!caps?.length || unlockThreshold(state.ruleset) == null) return null;
 
@@ -44,6 +51,19 @@ export function EncountersCard({
     openZones.set(zid, cur);
   }
   const short = (name: string) => name.replace(/^Wild Area:\s*/i, '');
+  // DLC banners: shown once you've reached a DLC's suggested badge count, until
+  // you've used an encounter there or dismissed it
+  const banners = advice.filter(
+    (a) =>
+      tl.gyms >= a.afterBadges &&
+      !dismissed.includes(a.tag) &&
+      !areas.some((x) => x.tags.includes(a.tag) && state.encounterOutcomes[x.id]),
+  );
+  const dismiss = (tag: string) => {
+    const next = [...dismissed, tag];
+    setDismissed(next);
+    writeDismissed(runId, next);
+  };
   const zoneNames = (s: typeof step) => {
     const names = [...new Set((s?.opens ?? []).map((o) => short(o.name)))];
     return names.length > 4 ? `${names.slice(0, 4).join(', ')} +${names.length - 4} more` : names.join(', ');
@@ -51,6 +71,30 @@ export function EncountersCard({
 
   return (
     <section className="wa-strip" aria-label="Wild Area encounters">
+      {banners.map((a) => {
+        const zones = areas.filter((x) => x.tags.includes(a.tag)).length;
+        return (
+          <div key={a.tag} className="wa-dlc-banner" role="status">
+            <p>
+              <strong>Time for the {a.name}</strong>
+              <span className="muted">
+                {' '}
+                · {zones} zone{zones === 1 ? '' : 's'}
+              </span>
+            </p>
+            <div className="wa-dlc-banner-actions">
+              {onOpenMap && (
+                <button type="button" className="wa-dlc-go" onClick={() => onOpenMap(a.tag)}>
+                  View map
+                </button>
+              )}
+              <button type="button" className="wa-dlc-dismiss" aria-label={`Dismiss ${a.name} suggestion`} onClick={() => dismiss(a.tag)}>
+                ✕
+              </button>
+            </div>
+          </div>
+        );
+      })}
       <div className="wa-strip-head">
         <span className="wa-strip-title">Wild Area</span>
         <button
@@ -122,4 +166,24 @@ export function EncountersCard({
       ))}
     </section>
   );
+}
+
+const dismissKey = (runId: string) => `nuzlocke-dlc-banner-dismissed:${runId}`;
+function readDismissed(runId?: string): string[] {
+  if (!runId) return [];
+  try {
+    const raw = localStorage.getItem(dismissKey(runId));
+    const v: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+function writeDismissed(runId: string | undefined, tags: string[]) {
+  if (!runId) return;
+  try {
+    localStorage.setItem(dismissKey(runId), JSON.stringify(tags));
+  } catch {
+    /* storage unavailable: the banner just comes back next visit */
+  }
 }
