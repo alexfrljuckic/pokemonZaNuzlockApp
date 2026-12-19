@@ -181,7 +181,7 @@ export function RoutesTab({
           </div>
         )}
         <PoolUpdatesBanner state={state} ctx={ctx} runId={runId} onOpenArea={setOpenAreaId} />
-        <EncountersCard areas={areas} state={state} ctx={ctx} onOpenArea={setOpenAreaId} />
+        <EncountersCard areas={areas} state={state} ctx={ctx} runId={runId} onOpenArea={setOpenAreaId} />
         <AreaList
           areas={areas}
           state={state}
@@ -244,6 +244,15 @@ export function RoutesTab({
     setOpenAreaId(areaId);
   }
 
+  // DLC banner shortcut: show that region's map and bring it into view
+  function openAltMapForTag(tag: string) {
+    const m = altMaps.find((x) => x.tag === tag);
+    if (!m) return;
+    setActiveZone(m.id);
+    setOpenAreaId(null);
+    mapColRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function selectZone(zoneId: string) {
     setActiveZone((cur) => (cur === zoneId ? null : zoneId));
     setOpenAreaId(null);
@@ -261,7 +270,7 @@ export function RoutesTab({
       )}
 
       <PoolUpdatesBanner state={state} ctx={ctx} runId={runId} onOpenArea={openUpdatedArea} />
-      <EncountersCard areas={areas} state={state} ctx={ctx} onOpenArea={openUpdatedArea} />
+      <EncountersCard areas={areas} state={state} ctx={ctx} runId={runId} onOpenArea={openUpdatedArea} onOpenMap={openAltMapForTag} />
 
       {/* plain block wrappers everywhere except desktop portrait mode, where
           .route-stage-body becomes a map | side-content grid */}
