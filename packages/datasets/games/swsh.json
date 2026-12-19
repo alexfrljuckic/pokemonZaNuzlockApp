@@ -1852,11 +1852,23 @@
           "team": [
             {
               "species": "helioptile",
-              "level": 18
+              "level": 18,
+              "moves": [
+                "charge",
+                "quick-attack",
+                "thunder-shock",
+                "mud-slap"
+              ]
             },
             {
               "species": "klink",
-              "level": 18
+              "level": 18,
+              "moves": [
+                "charge-beam",
+                "metal-sound",
+                "bind",
+                "charge"
+              ]
             }
           ]
         },
@@ -1953,6 +1965,7 @@
         {
           "name": "Gillian",
           "class": "Reporter",
+          "duplicateOf": "route-5#0",
           "team": [
             {
               "species": "helioptile",
@@ -1969,6 +1982,7 @@
         {
           "name": "Cam",
           "class": "Cameraman",
+          "duplicateOf": "route-5#0",
           "team": [
             {
               "species": "klink",
@@ -2464,11 +2478,23 @@
           "team": [
             {
               "species": "pawniard",
-              "level": 31
+              "level": 31,
+              "moves": [
+                "metal-claw",
+                "torment",
+                "fury-cutter",
+                "metal-sound"
+              ]
             },
             {
               "species": "togetic",
-              "level": 31
+              "level": 31,
+              "moves": [
+                "fairy-wind",
+                "yawn",
+                "ancient-power",
+                "life-dew"
+              ]
             }
           ]
         },
@@ -2523,6 +2549,7 @@
         {
           "name": "Iwan",
           "class": "Doctor",
+          "duplicateOf": "route-6#3",
           "team": [
             {
               "species": "pawniard",
@@ -2539,6 +2566,7 @@
         {
           "name": "Evelyn",
           "class": "Doctor",
+          "duplicateOf": "route-6#3",
           "team": [
             {
               "species": "togetic",
@@ -3580,11 +3608,22 @@
           "team": [
             {
               "species": "ninetales",
-              "level": 34
+              "level": 34,
+              "moves": [
+                "quick-attack",
+                "incinerate",
+                "nasty-plot"
+              ]
             },
             {
               "species": "kirlia",
-              "level": 34
+              "level": 34,
+              "moves": [
+                "calm-mind",
+                "life-dew",
+                "psybeam",
+                "disarming-voice"
+              ]
             }
           ]
         },
@@ -3605,6 +3644,7 @@
         {
           "name": "Robert",
           "class": "Rail Staff",
+          "duplicateOf": "glimwood-tangle#1",
           "team": [
             {
               "species": "ninetales",
@@ -3620,6 +3660,7 @@
         {
           "name": "Jacqueline",
           "class": "Beauty",
+          "duplicateOf": "glimwood-tangle#1",
           "team": [
             {
               "species": "kirlia",
@@ -3851,17 +3892,28 @@
           "team": [
             {
               "species": "toxtricity-amped",
-              "level": 41
+              "level": 41,
+              "moves": [
+                "venoshock",
+                "toxic",
+                "shock-wave"
+              ]
             },
             {
               "species": "maractus",
-              "level": 41
+              "level": 41,
+              "moves": [
+                "giga-drain",
+                "ingrain",
+                "sweet-scent"
+              ]
             }
           ]
         },
         {
           "name": "Grunt",
           "class": "Team Yell",
+          "duplicateOf": "circhester-bay#0",
           "team": [
             {
               "species": "linoone-galar",
@@ -3886,6 +3938,7 @@
         {
           "name": "Marina",
           "class": "Fisher",
+          "duplicateOf": "circhester-bay#3",
           "team": [
             {
               "species": "qwilfish",
@@ -3909,6 +3962,7 @@
         {
           "name": "Jacob",
           "class": "Swimmer",
+          "duplicateOf": "circhester-bay#4",
           "team": [
             {
               "species": "cloyster",
@@ -3925,6 +3979,7 @@
         {
           "name": "Logan",
           "class": "Swimmer",
+          "duplicateOf": "circhester-bay#5",
           "team": [
             {
               "species": "wishiwashi-solo",
@@ -3949,6 +4004,7 @@
         {
           "name": "Carter",
           "class": "Black Belt",
+          "duplicateOf": "circhester-bay#1",
           "team": [
             {
               "species": "grapploct",
@@ -3965,6 +4021,7 @@
         {
           "name": "Scarlett",
           "class": "Swimmer",
+          "duplicateOf": "circhester-bay#6",
           "team": [
             {
               "species": "remoraid",
@@ -3999,6 +4056,7 @@
         {
           "name": "Layla",
           "class": "Swimmer",
+          "duplicateOf": "circhester-bay#7",
           "team": [
             {
               "species": "toxapex",
@@ -4014,6 +4072,7 @@
         {
           "name": "Reece",
           "class": "Black Belt",
+          "duplicateOf": "circhester-bay#2",
           "team": [
             {
               "species": "sawk",
@@ -4040,6 +4099,7 @@
         {
           "name": "Owen",
           "class": "Musician",
+          "duplicateOf": "route-9#2",
           "team": [
             {
               "species": "toxtricity",
@@ -4055,6 +4115,7 @@
         {
           "name": "Andrea",
           "class": "Dancer",
+          "duplicateOf": "route-9#2",
           "team": [
             {
               "species": "maractus",
@@ -4235,11 +4296,21 @@
           "team": [
             {
               "species": "linoone-galar",
-              "level": 39
+              "level": 39,
+              "moves": [
+                "hone-claws",
+                "night-slash",
+                "counter"
+              ]
             },
             {
               "species": "pangoro",
-              "level": 40
+              "level": 40,
+              "moves": [
+                "crunch",
+                "bullet-punch",
+                "taunt"
+              ]
             }
           ]
         },
@@ -4249,7 +4320,13 @@
           "team": [
             {
               "species": "grapploct",
-              "level": 41
+              "level": 41,
+              "moves": [
+                "bind",
+                "reversal",
+                "taunt",
+                "brick-break"
+              ]
             }
           ]
         },
@@ -4259,11 +4336,23 @@
           "team": [
             {
               "species": "sawk",
-              "level": 41
+              "level": 41,
+              "moves": [
+                "counter",
+                "brick-break",
+                "bulk-up",
+                "low-sweep"
+              ]
             },
             {
               "species": "throh",
-              "level": 41
+              "level": 41,
+              "moves": [
+                "vital-throw",
+                "storm-throw",
+                "bulk-up",
+                "revenge"
+              ]
             }
           ]
         },
@@ -4273,11 +4362,20 @@
           "team": [
             {
               "species": "qwilfish",
-              "level": 39
+              "level": 39,
+              "moves": [
+                "poison-jab",
+                "pin-missile"
+              ]
             },
             {
               "species": "pyukumuku",
-              "level": 40
+              "level": 40,
+              "moves": [
+                "taunt",
+                "counter",
+                "harden"
+              ]
             }
           ]
         },
@@ -4287,7 +4385,13 @@
           "team": [
             {
               "species": "cloyster",
-              "level": 39
+              "level": 39,
+              "moves": [
+                "icicle-spear",
+                "protect",
+                "supersonic",
+                "whirlpool"
+              ]
             }
           ]
         },
@@ -4297,11 +4401,21 @@
           "team": [
             {
               "species": "wishiwashi-solo",
-              "level": 40
+              "level": 40,
+              "moves": [
+                "uproar",
+                "dive",
+                "aqua-tail"
+              ]
             },
             {
               "species": "wailord",
-              "level": 40
+              "level": 40,
+              "moves": [
+                "body-slam",
+                "heavy-slam",
+                "whirlpool"
+              ]
             }
           ]
         },
@@ -4311,15 +4425,31 @@
           "team": [
             {
               "species": "remoraid",
-              "level": 39
+              "level": 39,
+              "moves": [
+                "bubble-beam",
+                "aurora-beam",
+                "lock-on"
+              ]
             },
             {
               "species": "octillery",
-              "level": 40
+              "level": 40,
+              "moves": [
+                "aurora-beam",
+                "psybeam",
+                "focus-energy",
+                "bubble-beam"
+              ]
             },
             {
               "species": "mantine",
-              "level": 40
+              "level": 40,
+              "moves": [
+                "aqua-ring",
+                "air-slash",
+                "bounce"
+              ]
             }
           ]
         },
@@ -4329,7 +4459,12 @@
           "team": [
             {
               "species": "toxapex",
-              "level": 39
+              "level": 39,
+              "moves": [
+                "baneful-bunker",
+                "liquidation",
+                "venoshock"
+              ]
             }
           ]
         }
@@ -31769,7 +31904,11 @@
           "team": [
             {
               "species": "zigzagoon-galar",
-              "level": 9
+              "level": 9,
+              "moves": [
+                "tackle",
+                "lick"
+              ]
             }
           ]
         },
@@ -31779,7 +31918,11 @@
           "team": [
             {
               "species": "nickit",
-              "level": 9
+              "level": 9,
+              "moves": [
+                "quick-attack",
+                "tail-whip"
+              ]
             }
           ]
         },
@@ -31789,17 +31932,26 @@
           "team": [
             {
               "species": "zigzagoon-galar",
-              "level": 9
+              "level": 9,
+              "moves": [
+                "tackle",
+                "lick"
+              ]
             },
             {
               "species": "nickit",
-              "level": 9
+              "level": 9,
+              "moves": [
+                "quick-attack",
+                "tail-whip"
+              ]
             }
           ]
         },
         {
           "name": "Grunt",
           "class": "Team Yell",
+          "duplicateOf": "motostoke#0",
           "team": [
             {
               "species": "zigzagoon-galar",
@@ -31814,6 +31966,7 @@
         {
           "name": "Grunt",
           "class": "Team Yell",
+          "duplicateOf": "motostoke#1",
           "team": [
             {
               "species": "nickit",
@@ -32976,17 +33129,30 @@
           "team": [
             {
               "species": "liepard",
-              "level": 43
+              "level": 43,
+              "moves": [
+                "hone-claws",
+                "slash",
+                "taunt",
+                "assurance"
+              ]
             },
             {
               "species": "drapion",
-              "level": 43
+              "level": 43,
+              "moves": [
+                "poison-fang",
+                "venoshock",
+                "toxic-spikes",
+                "bug-bite"
+              ]
             }
           ]
         },
         {
           "name": "Grunt",
           "class": "Team Yell",
+          "duplicateOf": "spikemuth#4",
           "team": [
             {
               "species": "liepard",
@@ -33003,6 +33169,7 @@
         {
           "name": "Joshua",
           "class": "Gym Trainer",
+          "duplicateOf": "spikemuth#4",
           "team": [
             {
               "species": "drapion",

@@ -182,6 +182,20 @@ for (const file of readdirSync(join(root, 'games')).filter((f) => f.endsWith('.j
     }
   }
 
+  // A trainer marked `duplicateOf` must point at a real trainer that is itself
+  // shown (not another duplicate), so the copy it hides is still listed.
+  const areaById = new Map(data.areas.map((a) => [a.id, a]));
+  for (const a of data.areas) {
+    (a.trainers ?? []).forEach((t, i) => {
+      if (!t.duplicateOf) return;
+      const [aid, idx] = t.duplicateOf.split('#');
+      const target = areaById.get(aid)?.trainers?.[Number(idx)];
+      if (!target) problems.push(`area "${a.id}" trainer #${i} duplicateOf "${t.duplicateOf}" points at no trainer`);
+      else if (target.duplicateOf) problems.push(`area "${a.id}" trainer #${i} duplicateOf "${t.duplicateOf}" points at another duplicate`);
+      else if (aid === a.id && Number(idx) === i) problems.push(`area "${a.id}" trainer #${i} is marked a duplicate of itself`);
+    });
+  }
+
   const referencedSpecies = new Set();
   for (const a of data.areas) {
     for (const e of a.encounters ?? []) referencedSpecies.add(e.species);

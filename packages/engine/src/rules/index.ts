@@ -1,5 +1,6 @@
 import type {
   Area,
+  AreaTrainer,
   EncounterSlot,
   EngineContext,
   GameDataset,
@@ -725,6 +726,12 @@ export function specialAppliesToVersion(
   // starter-dependent specials: hidden only once a non-matching starter is known
   if (special.conditions?.starter && starter && !special.conditions.starter.includes(starter)) return false;
   return !special.conditions?.version || special.conditions.version.includes(version);
+}
+
+/** Whether an area trainer is shown for this version: version-gated trainers
+ * only in their version, and `duplicateOf` copies never. */
+export function trainerShown(t: AreaTrainer, version: string): boolean {
+  return !t.duplicateOf && (!t.conditions?.version || t.conditions.version.includes(version));
 }
 
 /** The player's chosen starter species (from a claimed `starter-*` special), or null.
