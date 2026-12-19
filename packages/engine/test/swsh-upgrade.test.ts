@@ -26,7 +26,7 @@ describe('Sword/Shield rival battles', () => {
     const typeOf: Record<string, string> = { grookey: 'grass', scorbunny: 'fire', sobble: 'water' };
     const beats: Record<string, string> = { grass: 'water', fire: 'grass', water: 'fire' };
     const hop = rivals.filter((m) => m.rosterByStarter);
-    expect(hop.length).toBeGreaterThanOrEqual(8);
+    expect(hop.length).toBeGreaterThanOrEqual(7);
     // Serebii's first Motostoke Hop team is Hop as your multi-battle PARTNER
     // against the Budew Drop Inn grunts, not a battle against him
     expect(rivals.some((m) => m.id === 'rival-hop-motostoke-1')).toBe(false);
@@ -51,6 +51,13 @@ describe('Sword/Shield rival battles', () => {
     const order = (id: string) => swsh.milestones.find((m) => m.id === id)!.order;
     expect(order('rival-hop-route-2')).toBeLessThan(order('gym-1-milo'));
     expect(order('rival-marnie-motostoke')).toBeGreaterThan(order('gym-2-nessa'));
+    // Nessa can be challenged without fighting Hop on Route 5 or Bede in
+    // Galar Mine No. 2 (Hulbury → Motostoke), so both sit after her
+    expect(order('rival-hop-route-5')).toBeGreaterThan(order('gym-2-nessa'));
+    expect(order('rival-bede-galar-mine-2')).toBeGreaterThan(order('gym-2-nessa'));
+    expect(order('rival-bede-galar-mine-2')).toBeLessThan(order('rival-marnie-motostoke'));
+    // Serebii's Galar Mine No. 2 Hop team is a multi-battle PARTNER, not a fight
+    expect(swsh.milestones.some((m) => m.id === 'rival-hop-galar-mine-2')).toBe(false);
     expect(order('rival-marnie-motostoke')).toBeLessThan(order('gym-3-kabu'));
     expect(order('rival-marnie-route-9')).toBeLessThan(order('gym-7-piers'));
   });
