@@ -153,3 +153,16 @@ describe('Sword/Shield trainer duplicates', () => {
     expect(moto[4].duplicateOf).toBe('motostoke#1');
   });
 });
+
+describe('Sword/Shield Galar Mine No. 2 grunts', () => {
+  it('the two grunts at the end of the mine are one multi battle with Hop', () => {
+    const data = JSON.parse(readFileSync(new URL('../../datasets/games/swsh.json', import.meta.url), 'utf8')) as GameDataset;
+    const ts = data.areas.find((a) => a.id === 'galar-mine-no-2')!.trainers!;
+    const grunts = ts.filter((t) => !t.duplicateOf && /yell/i.test(`${t.class} ${t.name}`));
+    expect(grunts).toHaveLength(1);
+    expect(grunts[0].name).toBe('Grunt Duo (Multi Battle with Hop)');
+    expect(grunts[0].team.map((p) => p.species)).toEqual(['linoone-galar', 'pancham', 'thievul', 'liepard']);
+    expect(ts[3].duplicateOf).toBe('galar-mine-no-2#2');
+  });
+});
+
