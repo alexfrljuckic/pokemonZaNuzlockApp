@@ -2176,8 +2176,8 @@
           ]
         },
         {
-          "name": "Grunt",
-          "class": "Team Yell Grunt",
+          "name": "Grunt Duo (Multi Battle with Hop)",
+          "class": "Team Yell Grunts",
           "team": [
             {
               "species": "linoone-galar",
@@ -2186,12 +2186,21 @@
             {
               "species": "pancham",
               "level": 21
+            },
+            {
+              "species": "thievul",
+              "level": 21
+            },
+            {
+              "species": "liepard",
+              "level": 22
             }
           ]
         },
         {
           "name": "Grunt",
           "class": "Team Yell Grunt",
+          "duplicateOf": "galar-mine-no-2#2",
           "team": [
             {
               "species": "thievul",
