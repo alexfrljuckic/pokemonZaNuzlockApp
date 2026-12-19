@@ -64155,7 +64155,7 @@
       "id": "rival-hop-route-5",
       "name": "Hop (Route 5)",
       "type": "rival",
-      "order": 21,
+      "order": 15,
       "aceLevel": 21,
       "countsForLevelCap": false,
       "roster": [

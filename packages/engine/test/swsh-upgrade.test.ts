@@ -51,9 +51,10 @@ describe('Sword/Shield rival battles', () => {
     const order = (id: string) => swsh.milestones.find((m) => m.id === id)!.order;
     expect(order('rival-hop-route-2')).toBeLessThan(order('gym-1-milo'));
     expect(order('rival-marnie-motostoke')).toBeGreaterThan(order('gym-2-nessa'));
-    // Nessa can be challenged without fighting Hop on Route 5 or Bede in
-    // Galar Mine No. 2 (Hulbury → Motostoke), so both sit after her
-    expect(order('rival-hop-route-5')).toBeGreaterThan(order('gym-2-nessa'));
+    // Hop is fought on Route 5 on the way to Hulbury; Bede in Galar Mine
+    // No. 2 (Hulbury → Motostoke) comes after Nessa
+    expect(order('rival-hop-route-5')).toBeGreaterThan(order('gym-1-milo'));
+    expect(order('rival-hop-route-5')).toBeLessThan(order('gym-2-nessa'));
     expect(order('rival-bede-galar-mine-2')).toBeGreaterThan(order('gym-2-nessa'));
     expect(order('rival-bede-galar-mine-2')).toBeLessThan(order('rival-marnie-motostoke'));
     // Serebii's Galar Mine No. 2 Hop team is a multi-battle PARTNER, not a fight
